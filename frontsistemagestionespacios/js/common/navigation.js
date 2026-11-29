@@ -709,6 +709,24 @@ function pintarResultadosGlobales(datos, results) {
             nombre: edificio => edificio.nom_edificio,
             detalle: () => traducir('globalSearch.types.building')
         },
+        {
+            clave: 'plantas',
+            titulo: traducir('globalSearch.groups.floors'),
+            icono: 'layers',
+            nombre: planta => planta.nom_planta,
+            detalle: () => traducir('globalSearch.types.floor')
+        },
+        {
+            clave: 'espacios',
+            titulo: traducir('globalSearch.groups.spaces'),
+            icono: 'space',
+            nombre: espacio => espacio.nom_espacio,
+            detalle: espacio =>
+                [
+                    espacio.num_invent_espacio,
+                    espacio.cat_espacio
+                ].filter(Boolean).join(' · ')
+        }
     ];
 
     let html = '';
@@ -798,10 +816,15 @@ function pintarResultadosGlobales(datos, results) {
 
 function obtenerIdResultado(tipo, elemento) {
 
+    if (tipo === 'plantas') {
+        return `${elemento.id_edificio}_${elemento.id_planta}`;
+    }
+
     const identificadores = {
         usuarios: 'id_usuario',
         facultades: 'id_facultad',
-        edificios: 'id_edificio'
+        edificios: 'id_edificio',
+        espacios: 'id_espacio'
     };
 
     return elemento[identificadores[tipo]] ?? '';
@@ -843,6 +866,18 @@ function navegarResultadoGlobal(tipo, id) {
         facultades: `facultades-detalle.html?id=${encodeURIComponent(id)}`,
         edificios: `edificios-detalle.html?id=${encodeURIComponent(id)}`
     };
+
+    if (tipo === 'plantas') {
+
+        const [idEdificio, idPlanta] = id.split('_');
+
+        if (!idEdificio || !idPlanta) return;
+
+        window.location.href =
+            `plantas-detalle.html?id_edificio=${encodeURIComponent(idEdificio)}&id_planta=${encodeURIComponent(idPlanta)}`;
+
+        return;
+    }
 
     if (destinos[tipo]) {
         window.location.href = destinos[tipo];

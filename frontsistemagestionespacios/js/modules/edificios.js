@@ -151,9 +151,10 @@ function configurarEventos() {
     const panelFiltros = document.getElementById("buildings-filter-panel");
     const botonAplicarFiltros = document.getElementById("buildings-filter-apply");
     const botonLimpiarFiltros = document.getElementById("buildings-filter-reset");
+    const selectorGestores = document.getElementById("buildings-managers");
 
     botonNuevo?.addEventListener("click", abrirFormularioNuevo);
-    botonDuplicar?.addEventListener("click",abrirModalDuplicacionEdificios);
+    botonDuplicar?.addEventListener("click", abrirModalDuplicacionEdificios);
     modoDuplicacion?.addEventListener("change", cambiarModoDuplicacionEdificios);
     selectorEdificios?.addEventListener("change", actualizarResumenDuplicacionEdificios);
     selectorAnho?.addEventListener("change", actualizarResumenDuplicacionEdificios);
@@ -200,6 +201,7 @@ function configurarEventos() {
     paginacion?.addEventListener("click", cambiarPagina);
     tabla?.addEventListener("click", gestionarAccionesTabla);
     botonConfirmar?.addEventListener("click", eliminarEdificio);
+    selectorGestores?.addEventListener("change", limpiarErrorGestorAsignado);
 
     configurarValidacionesCampos();
 }
@@ -367,7 +369,7 @@ function actualizarResumenDuplicacionEdificios() {
 
     // Actualizar contador
     if (contador) {
-    contador.textContent = seleccionados.length;
+        contador.textContent = seleccionados.length;
     }
 
     const textoResumen = resumen.querySelector(
@@ -476,7 +478,7 @@ function validarDuplicacionEdificios() {
 
     if (anhosOrigen.some(Number.isNaN)) {
         mostrarMensajeDuplicacion(
-             traducir("edificios.duplicate.yearInvalid")
+            traducir("edificios.duplicate.yearInvalid")
         );
         return false;
     }
@@ -496,7 +498,7 @@ function validarDuplicacionEdificios() {
 
 
 async function confirmarDuplicacionEdificios() {
-   
+
     const boton = document.getElementById(
         "buildings-duplicate-confirm"
     );
@@ -748,8 +750,8 @@ function actualizarFiltroAnhos() {
     filtro.innerHTML = `
         <option value="">
             ${escaparHTML(
-                traducir("edificios.filter.allYears")
-            )}
+        traducir("edificios.filter.allYears")
+    )}
         </option>
 
         ${anhos.map(anho => `
@@ -910,9 +912,42 @@ function validarFormularioEdificio() {
     return nombreValido && direccionValida && telefonoValido && anhoValido;
 }
 
+function mostrarErrorGestorAsignado() {
+    const selector = document.getElementById("buildings-managers");
+
+    if (!selector) return;
+
+    mostrarErrorCampo(
+        selector,
+        traducir("edificios.errors.managerAlreadyAssigned")
+    );
+}
+
 function limpiarErroresFormularioEdificio() {
     const formulario = document.getElementById("buildings-form");
     limpiarErroresCampos(formulario);
+}
+
+function limpiarErrorGestorAsignado() {
+    const selector = document.getElementById("buildings-managers");
+
+    if (!selector) return;
+
+    selector.classList.remove("is-invalid");
+    selector.removeAttribute("aria-invalid");
+
+    const contenedor = selector.closest(
+        ".form-group, .form-field, .mb-3"
+    ) || selector.parentElement;
+
+    const mensaje = contenedor?.querySelector(
+        ".invalid-feedback, .field-error, .error-message"
+    );
+
+    if (mensaje) {
+        mensaje.textContent = "";
+        mensaje.hidden = true;
+    }
 }
 
 /* =========================================================
@@ -976,8 +1011,8 @@ function renderizarEdificios() {
                             data-action="view"
                             data-buildings-id="${escaparHTML(edificio.id_edificio)}"
                             aria-label="${escaparHTML(
-                                traducir("edificios.actions.view")
-                            )}">
+            traducir("edificios.actions.view")
+        )}">
                             <span data-icon="eye" aria-hidden="true"></span>
                         </button>
 
@@ -988,8 +1023,8 @@ function renderizarEdificios() {
                                 data-action="edit"
                                 data-buildings-id="${escaparHTML(edificio.id_edificio)}"
                                 aria-label="${escaparHTML(
-                                    traducir("edificios.actions.edit")
-                                )}">
+            traducir("edificios.actions.edit")
+        )}">
                                 <span data-icon="edit" aria-hidden="true"></span>
                             </button>
 
@@ -999,8 +1034,8 @@ function renderizarEdificios() {
                                 data-action="delete"
                                 data-buildings-id="${escaparHTML(edificio.id_edificio)}"
                                 aria-label="${escaparHTML(
-                                    traducir("edificios.actions.delete")
-                                )}">
+            traducir("edificios.actions.delete")
+        )}">
                                 <span data-icon="trash" aria-hidden="true"></span>
                             </button>
                         ` : ""}
@@ -1062,8 +1097,8 @@ function renderizarPaginacion(totalPaginas) {
                 data-page="${pagina}"
                 class="${pagina === paginaActual ? "active" : ""}"
                 ${pagina === paginaActual
-                    ? 'aria-current="page"'
-                    : ""}>
+                ? 'aria-current="page"'
+                : ""}>
                 ${pagina}
             </button>
         `;
@@ -1208,7 +1243,7 @@ async function guardarEdificio(evento) {
     evento.preventDefault();
 
     const formulario = evento.currentTarget;
-    
+
     if (!validarFormularioEdificio()) return;
 
     if (!formulario.reportValidity()) return;
@@ -1297,8 +1332,43 @@ async function guardarEdificio(evento) {
             respuesta.ok === false ||
             respuesta.code !== "QUERY_OK"
         ) {
+            const posiblesCodigosError = [
+                respuesta?.error_code,
+                respuesta?.code,
+                respuesta?.message
+            ]
+                .filter(Boolean)
+                .map(valor => String(valor).trim().toUpperCase());
+
+            const gestorNoDisponible = posiblesCodigosError.some(valor =>
+                [
+                    "GESTORES_NO_DISPONIBLES",
+                    "GESTOR_YA_ASIGNADO",
+                    "MANAGER_ALREADY_ASSIGNED"
+                ].some(codigo => valor.includes(codigo))
+            );
+
+            if (gestorNoDisponible) {
+                mostrarErrorGestorAsignado();
+                return;
+            }
+
+            const gestorYaAsignado = posiblesCodigosError.some(valor =>
+                [
+                    "GESTOR_YA_ASIGNADO",
+                    "MANAGER_ALREADY_ASSIGNED"
+                ].some(codigo => valor.includes(codigo))
+            );
+
+            if (gestorYaAsignado) {
+                mostrarErrorGestorAsignado();
+                return;
+            }
+
             throw new Error(
-                respuesta?.code || "EDIFICIO_SAVE_ERROR"
+                respuesta?.message ||
+                respuesta?.code ||
+                "EDIFICIO_SAVE_ERROR"
             );
         }
 
@@ -1319,10 +1389,13 @@ async function guardarEdificio(evento) {
         console.error("Error al guardar edificio:", error);
 
         mostrarMensajeFormulario(
-            traducir("edificios.errors.save")
+            error.message === "EDIFICIO_SAVE_ERROR"
+                ? traducir("edificios.errors.save")
+                : error.message
         );
+    }
 
-    } finally {
+    finally {
         if (botonGuardar) {
             botonGuardar.disabled = false;
         }

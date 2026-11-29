@@ -1,0 +1,792 @@
+
+/* ============================================================
+   DETALLE DE PLANTA
+   Archivo: plantas-detalle.css
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   CONTENEDOR PRINCIPAL
+   ------------------------------------------------------------ */
+
+.plant-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* ------------------------------------------------------------
+   CABECERA
+   ------------------------------------------------------------ */
+
+.plant-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 0;
+    padding: 26px 30px;
+    border-radius: 12px;
+    background: #194878;
+    box-shadow: 0 5px 18px rgba(25, 72, 120, 0.16);
+}
+
+.plant-detail-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    flex: 1;
+}
+
+.plant-detail-header .breadcrumb {
+    margin-bottom: 20px;
+}
+
+.plant-detail-header .breadcrumb a,
+.plant-detail-header .breadcrumb span {
+    color: #DCEAF8;
+}
+
+/* Breadcrumb */
+.breadcrumb ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Elementos del breadcrumb */
+.breadcrumb li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* SGEU y Edificios mantienen su tamaño */
+.breadcrumb li:first-child,
+.breadcrumb li:nth-child(2) {
+    flex-shrink: 0;
+}
+
+/* El nombre del edificio ocupa el espacio restante */
+#plant-detail-breadcrumb {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.plant-detail-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.plant-detail-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+}
+
+.plant-detail-title-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.plant-detail-title-text h1 {
+    margin: 0 0 5px;
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.plant-detail-title-text p {
+    margin: 0;
+    color: #DCEAF8;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.plant-detail-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.plant-detail-header-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #FFFFFF;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #194878;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.plant-detail-header-actions .btn:hover {
+    border-color: #EAF2FA;
+    background: #EAF2FA;
+    color: #12385F;
+}
+
+.plant-detail-header-actions .btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ------------------------------------------------------------
+   TARJETAS
+   ------------------------------------------------------------ */
+
+.plant-detail-card {
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
+    margin-top: 3%;
+}
+
+.plant-detail-information,
+.plant-detail-map,
+.plant-detail-spaces,
+.plant-detail-edit-section {
+    width: 100%;
+}
+
+
+/* ============================================================
+   ESPACIOS ASOCIADOS - TARJETAS CLICABLES
+============================================================ */
+
+.plant-detail-spaces-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    padding: 24px;
+}
+
+/* Tarjeta completa clicable */
+.plant-detail-space-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.plant-detail-space-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color, #194878);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.plant-detail-space-card:focus-visible {
+    outline: 3px solid var(--primary-color, #194878);
+    outline-offset: 3px;
+}
+
+/* Cabecera */
+.plant-detail-space-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.plant-detail-space-card-header [data-icon] {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color, #194878);
+}
+
+.plant-detail-space-card-header svg {
+    width: 23px;
+    height: 23px;
+}
+
+.plant-detail-space-card-id {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Nombre y categoría */
+.plant-detail-space-card h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.plant-detail-space-card-category {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Datos del espacio */
+.plant-detail-space-card-data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.plant-detail-space-card-data-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 12px;
+    background: var(--surface-secondary, #f5f7fa);
+    border-radius: 8px;
+}
+
+.plant-detail-space-card-data-item span {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.plant-detail-space-card-data-item strong {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* Pie */
+.plant-detail-space-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+
+    color: var(--primary-color, #194878);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.plant-detail-space-card-footer svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .plant-detail-spaces-list {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .plant-detail-space-card {
+        padding: 18px;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   CABECERA DE LAS TARJETAS
+   ------------------------------------------------------------ */
+
+.plant-detail-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.plant-detail-card-header h2 {
+    margin: 0 0 6px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.plant-detail-card-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ------------------------------------------------------------
+   DISTRIBUCIÓN INFORMACIÓN GENERAL Y MAPA
+   ------------------------------------------------------------ */
+
+.plant-detail-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.plant-detail-overview > article {
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   INFORMACIÓN GENERAL
+   ------------------------------------------------------------ */
+
+.plant-detail-card-body {
+    padding: 6px 24px;
+}
+
+.plant-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-height: 64px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.plant-detail-row:last-child {
+    border-bottom: none;
+}
+
+.plant-detail-row span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.plant-detail-row strong {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   MAPA CONCEPTUAL
+   ------------------------------------------------------------ */
+
+.plant-detail-map-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 380px;
+    padding: 28px 24px;
+}
+
+/* NODOS DEL MAPA */
+
+.plant-detail-map-node {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 340px;
+    min-height: 90px;
+    padding: 18px 22px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    background: var(--surface-secondary, #f9fafb);
+}
+
+.plant-detail-map-node > .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.plant-detail-map-node > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.plant-detail-map-node small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.plant-detail-map-node strong {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* NODO EDIFICIO */
+
+.plant-detail-map-node.building-node {
+    border-color: #c5d8ed;
+    background: #f0f6fc;
+}
+
+.plant-detail-map-node.building-node > .icon {
+    color: #194878;
+    background: #dceaf8;
+}
+
+/* CONECTOR */
+
+.plant-detail-map-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    color: var(--text-secondary);
+}
+
+.plant-detail-map-connector .icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* NODO PLANTA */
+
+.plant-detail-map-node.floor-node {
+    border-color: #b7dfd0;
+    background: #effaf5;
+}
+
+.plant-detail-map-node.floor-node > .icon {
+    color: #147a52;
+    background: #d7f1e5;
+}
+
+/* ------------------------------------------------------------
+   ESPACIOS ASOCIADOS - ESTADO VACÍO
+   ------------------------------------------------------------ */
+
+.plant-detail-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 190px;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.plant-detail-empty > .icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 4px;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.plant-detail-empty h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.plant-detail-empty p {
+    max-width: 420px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ------------------------------------------------------------
+   FORMULARIO DE EDICIÓN
+   ------------------------------------------------------------ */
+
+.plant-detail-form {
+    padding: 24px;
+}
+
+.plant-detail-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.plant-detail-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plant-detail-form-group label {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.plant-detail-form-group input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plant-detail-form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.plant-detail-form-group input:disabled {
+    background: var(--surface-secondary, #f3f4f6);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.plant-detail-form-group input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* ------------------------------------------------------------
+   BOTONES DEL FORMULARIO
+   ------------------------------------------------------------ */
+
+.plant-detail-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.plant-detail-form-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.plant-detail-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------
+   MENSAJES
+   ------------------------------------------------------------ */
+
+.plant-detail-message {
+    padding: 14px 18px;
+    color: var(--text-primary);
+    background: var(--surface-secondary, #f3f4f6);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.plant-detail-message.is-error {
+    color: var(--danger-color, #b42318);
+    background: #fef3f2;
+    border-color: #fecdca;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE - TABLETS
+   ------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+
+    .plant-detail-page {
+        gap: 20px;
+    }
+
+    .plant-detail-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .plant-detail-header-info {
+        width: 100%;
+    }
+
+    .plant-detail-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .plant-detail-header-actions .btn {
+        flex: 1;
+    }
+
+    .plant-detail-overview {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .plant-detail-card-header {
+        padding: 18px 20px;
+    }
+
+    .plant-detail-card-body {
+        padding: 4px 20px;
+    }
+
+    .plant-detail-map-body {
+        min-height: 300px;
+    }
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE - MÓVILES
+   ------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+
+    .plant-detail-header {
+        padding: 22px 18px;
+    }
+
+    .plant-detail-header .breadcrumb {
+        margin-bottom: 16px;
+    }
+
+    .plant-detail-title-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .plant-detail-title-text h1 {
+        font-size: 22px;
+    }
+
+    .plant-detail-title-text p {
+        font-size: 13px;
+    }
+
+    .plant-detail-header-actions {
+        width: 100%;
+    }
+
+    .plant-detail-header-actions .btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .plant-detail-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .plant-detail-header-actions .btn {
+        width: 100%;
+    }
+
+    .plant-detail-card-header {
+        padding: 16px;
+    }
+
+    .plant-detail-card-body {
+        padding: 4px 16px;
+    }
+
+    .plant-detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        padding: 15px 0;
+    }
+
+    .plant-detail-row strong {
+        text-align: left;
+    }
+
+    .plant-detail-empty {
+        padding: 28px 16px;
+    }
+
+    .plant-detail-form {
+        padding: 18px;
+    }
+
+    .plant-detail-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .plant-detail-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .plant-detail-form-actions .btn {
+        width: 100%;
+    }
+
+    .plant-detail-map-body {
+        min-height: 280px;
+        padding: 24px 16px;
+    }
+
+    .plant-detail-map-node {
+        padding: 14px;
+    }
+}

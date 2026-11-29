@@ -146,8 +146,21 @@ class Data_Test {
         if (!container) return;
 
         const campos = new Map();
+
+        // Campos definidos para las validaciones.
         for (const t of this.array_def_tests) {
-            campos.set(t[1], t[2]); // campo -> tipo
+            campos.set(t[1], t[2]);
+        }
+
+        // Campos auxiliares utilizados en los datos de las pruebas.
+        for (const prueba of this.array_pruebas_nofile) {
+            for (const valores of prueba[5]) {
+                for (const nombrecampo in valores) {
+                    if (!campos.has(nombrecampo)) {
+                        campos.set(nombrecampo, 'input');
+                    }
+                }
+            }
         }
 
         let html = '<div>';
@@ -200,7 +213,9 @@ class Data_Test {
 const mapaEntidades = {
     usuarios,
     facultades,
-    edificios
+    edificios,
+    plantas,
+    espacios
 };
 
 // Traduce un texto con i18n y si no está cargado usa el texto en español

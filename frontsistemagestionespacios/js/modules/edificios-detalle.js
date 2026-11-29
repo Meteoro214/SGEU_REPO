@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", iniciarDetalleEdificio);
 let edificioActual = null;
 let claveErrorActual = null;
 let gestoresDisponibles = [];
+let plantasActuales = [];
 
 const usuarioSesion = JSON.parse(
     sessionStorage.getItem("sgeu_usuario") || "{}"
@@ -67,6 +68,8 @@ function iniciarDetalleEdificio() {
         if (claveErrorActual) {
             mostrarError(claveErrorActual);
         }
+
+        renderizarPlantasAsociadas(plantasActuales);
     });
 
     cargarDetalleEdificio();
@@ -301,6 +304,8 @@ async function cargarDetalleEdificio() {
 
         renderizarDetalleEdificio(edificio);
 
+        await cargarPlantasEdificio(id);
+
     } catch (error) {
         console.error(
             "Error al cargar el detalle del edificio:",
@@ -313,6 +318,205 @@ async function cargarDetalleEdificio() {
 
         mostrarError(mensaje);
     }
+}
+
+/* =========================================================
+   CARGA DE PLANTAS ASOCIADAS
+========================================================= */
+
+async function cargarPlantasEdificio(idEdificio) {
+    const contenedor = document.getElementById(
+        "building-detail-floors-list"
+    );
+
+    const estadoVacio = document.getElementById(
+        "building-detail-floors-empty"
+    );
+
+    const mensajeError = document.getElementById(
+        "building-detail-floors-error"
+    );
+
+    if (!contenedor || !estadoVacio || !mensajeError) return;
+
+    contenedor.innerHTML = "";
+    estadoVacio.hidden = true;
+    mensajeError.hidden = true;
+    mensajeError.textContent = "";
+
+    try {
+        const plantas = [];
+        const filasPorPagina = 25;
+        let empieza = 0;
+        let hayMasResultados = true;
+
+        while (hayMasResultados) {
+            const respuesta = await consultarAPI(
+                "planta",
+                "SEARCH",
+                {
+                    id_edificio: idEdificio,
+                    empieza,
+                    filaspagina: filasPorPagina
+                }
+            );
+
+            if (!respuesta || respuesta.ok === false) {
+                throw new Error(
+                    respuesta?.code || "PLANTAS_LOAD_ERROR"
+                );
+            }
+
+            if (respuesta.code === "RECORDSET_VACIO") {
+                break;
+            }
+
+            const lote = Array.isArray(respuesta.resource)
+                ? respuesta.resource
+                : respuesta.resource
+                    ? [respuesta.resource]
+                    : [];
+
+            plantas.push(...lote);
+
+            empieza += lote.length;
+            hayMasResultados = lote.length === filasPorPagina;
+        }
+
+        plantasActuales = plantas;
+        renderizarPlantasAsociadas(plantasActuales);
+
+    } catch (error) {
+        console.error(
+            "Error al cargar las plantas del edificio:",
+            error
+        );
+
+        mensajeError.textContent = traducir(
+            "edificios.detail.floorsLoadError"
+        );
+
+        mensajeError.hidden = false;
+    }
+}
+
+/**
+ * Muestra las plantas asociadas al edificio.
+ */
+function renderizarPlantasAsociadas(plantas) {
+    const contenedor = document.getElementById(
+        "building-detail-floors-list"
+    );
+
+    const estadoVacio = document.getElementById(
+        "building-detail-floors-empty"
+    );
+
+    if (!contenedor || !estadoVacio) return;
+
+    contenedor.innerHTML = "";
+
+    if (!Array.isArray(plantas) || plantas.length === 0) {
+        estadoVacio.hidden = false;
+        return;
+    }
+
+    estadoVacio.hidden = true;
+
+    plantas.forEach(planta => {
+        const tarjeta = document.createElement("a");
+
+        tarjeta.className = "building-detail-floor-card";
+
+        tarjeta.href =
+            `plantas-detalle.html?id_edificio=${encodeURIComponent(planta.id_edificio)}` +
+            `&id_planta=${encodeURIComponent(planta.id_planta)}`;
+
+        tarjeta.setAttribute(
+            "aria-label",
+            `${planta.nom_planta}, ${traducir("plantas.form.id")} ${planta.id_planta}`
+        );
+
+        const cabecera = document.createElement("div");
+        cabecera.className = "building-detail-floor-card-header";
+
+        const icono = document.createElement("span");
+        icono.setAttribute("data-icon", "layers");
+        icono.setAttribute("aria-hidden", "true");
+
+        const identificador = document.createElement("span");
+        identificador.className = "building-detail-floor-card-id";
+        identificador.textContent = `${traducir("plantas.form.id")}: ${planta.id_planta}`;
+
+        cabecera.append(icono, identificador);
+
+        const nombre = document.createElement("h3");
+        nombre.textContent = planta.nom_planta || "—";
+
+         const anho = document.createElement("p");
+        anho.className = "building-detail-floor-card-year";
+        anho.textContent =
+            `${traducir("plantas.form.academicYear")}: ${planta.anho_acad_planta || "—"}`;
+
+        const superficies = document.createElement("div");
+        superficies.className = "building-detail-floor-card-surfaces";
+
+        superficies.append(
+            crearDatoSuperficie(
+                traducir("plantas.form.totalSurface"),
+                planta.superf_total
+            ),
+            crearDatoSuperficie(
+                traducir("plantas.form.usableSurface"),
+                planta.superf_usable
+            )
+        );
+
+        const pie = document.createElement("div");
+        pie.className = "building-detail-floor-card-footer";
+
+        const texto = document.createElement("span");
+        texto.textContent = traducir("common.viewDetails");
+
+        const flecha = document.createElement("span");
+        flecha.setAttribute("data-icon", "arrow");
+        flecha.setAttribute("aria-hidden", "true");
+
+        pie.append(texto, flecha);
+
+        tarjeta.append(cabecera, nombre,anho, superficies, pie);
+        contenedor.appendChild(tarjeta);
+    });
+
+    if (typeof window.renderIcons === "function") {
+        window.renderIcons(contenedor);
+    }
+}
+
+function crearDatoSuperficie(etiqueta, valor) {
+    const elemento = document.createElement("div");
+    elemento.className = "building-detail-floor-card-surface";
+
+    const titulo = document.createElement("span");
+    titulo.textContent = etiqueta;
+
+    const dato = document.createElement("strong");
+    dato.textContent = formatearSuperficie(valor);
+
+    elemento.append(titulo, dato);
+
+    return elemento;
+}
+
+/**
+ * Formatea una superficie en metros cuadrados.
+ */
+function formatearSuperficie(valor) {
+    if (valor === null || valor === undefined || valor === "") {
+        return "—";
+    }
+
+    return `${valor} m²`;
 }
 
 /* =========================================================

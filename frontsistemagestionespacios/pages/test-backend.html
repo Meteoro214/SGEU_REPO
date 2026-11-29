@@ -64,15 +64,15 @@
 
               <li>
                 <span data-icon="chevron" aria-hidden="true"></span>
-                <span aria-current="page" data-i18n="navigation.backendTest">Test Backend</span>
+                <span aria-current="page" data-i18n="navigation.backendTest"></span>
               </li>
             </ol>
           </nav>
 
           <!-- Cabecera de la página -->
           <div class="page-header">
-            <h1 data-i18n="tests.backendTitle">Backend Test Runner</h1>
-            <p data-i18n="tests.backendDescription">Ejecuta la batería de tests de las entidades del backend</p>
+            <h1 data-i18n="tests.backendTitle"></h1>
+            <p data-i18n="tests.backendDescription"></p>
           </div>
 
           <!-- Panel de ejecución de pruebas -->
@@ -82,33 +82,30 @@
 
                   <div class="test-entity-field">
                       <label for="entidad_select" data-i18n="tests.entityToTest">
-                          Entidad a probar
                       </label>
 
                       <select id="entidad_select" name="entidad_select">
                           <!-- Mantener aquí las opciones propias de cada página -->
                           <option value="usuario" data-i18n="tests.entities.usuario">
-                              usuario
                           </option>
                           <option value="facultad" data-i18n="tests.entities.facultades">
-                              facultad
                           </option>
                           <option value="edificio" data-i18n="tests.entities.edificios">
-                              edificio
+                          </option>
+                          <option value="planta" data-i18n="tests.entities.planta">
                           </option>
                       </select>
                   </div>
 
                   <button type="button" class="btn-primary" id="run-tests">
                       <span data-icon="code" aria-hidden="true"></span>
-                      <span data-i18n="tests.runTests">Ejecutar Tests</span>
+                      <span data-i18n="tests.runTests"></span>
                   </button>
 
               </div>
 
               <!-- Estado de la ejecución -->
               <p class="test-status-message" id="runner_status" role="status" data-i18n="tests.selectEntity">
-                  Selecciona una entidad y pulsa "Ejecutar Tests".
               </p>
 
           </section>

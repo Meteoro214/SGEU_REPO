@@ -778,3 +778,601 @@ let edificios_tests_fields = Array (
 );
 
 let edificios_tests_files = Array();
+
+let plantas_def_tests = Array(
+    
+    // ==================== ADD ====================
+
+    // nombre
+    ['plantas', 'nombre_planta', 'input', 1, 'cumple tamaño mínimo', 'ADD', 'nombre_planta_min_size_KO'],
+    ['plantas', 'nombre_planta', 'input', 2, 'cumple tamaño máximo', 'ADD', 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 'input', 3, 'cumple formato', 'ADD', 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 'input', 4, 'es correcto', 'ADD', true],
+
+    // anho_academico_planta
+    ['plantas', 'anho_academico_planta', 'input', 5, 'cumple tamaño mínimo', 'ADD', 'anho_academico_planta_min_size_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 6, 'cumple tamaño máximo', 'ADD', 'anho_academico_planta_max_size_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 7, 'cumple formato', 'ADD', 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 8, 'es correcto', 'ADD', true],
+
+    // superficie_total
+    ['plantas', 'superficie_total_planta', 'input', 9, 'cumple valor mínimo', 'ADD', 'superficie_total_planta_min_value_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 10, 'cumple valor máximo', 'ADD', 'superficie_total_planta_max_value_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 11, 'cumple formato', 'ADD', 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 12, 'es correcto', 'ADD', true],
+
+    // superficie_usable
+    ['plantas', 'superficie_usable_planta', 'input', 13, 'cumple valor mínimo', 'ADD', 'superficie_usable_planta_min_value_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 14, 'cumple valor máximo', 'ADD', 'superficie_usable_planta_max_value_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 15, 'cumple formato', 'ADD', 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 16, 'es correcto', 'ADD', true],
+
+
+    // ==================== EDIT ====================
+
+    // nombre
+    ['plantas', 'nombre_planta', 'input', 17, 'cumple tamaño mínimo', 'EDIT', 'nombre_planta_min_size_KO'],
+    ['plantas', 'nombre_planta', 'input', 18, 'cumple tamaño máximo', 'EDIT', 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 'input', 19, 'cumple formato', 'EDIT', 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 'input', 20, 'es correcto', 'EDIT', true],
+
+    // anho_academico_planta
+    ['plantas', 'anho_academico_planta', 'input', 21, 'cumple tamaño mínimo', 'EDIT', 'anho_academico_planta_min_size_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 22, 'cumple tamaño máximo', 'EDIT', 'anho_academico_planta_max_size_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 23, 'cumple formato', 'EDIT', 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 24, 'es correcto', 'EDIT', true],
+
+    // superficie_total
+    ['plantas', 'superficie_total_planta', 'input', 25, 'cumple valor mínimo', 'EDIT', 'superficie_total_planta_min_value_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 26, 'cumple valor máximo', 'EDIT', 'superficie_total_planta_max_value_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 27, 'cumple formato', 'EDIT', 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 28, 'es correcto', 'EDIT', true],
+
+    // superficie_usable
+    ['plantas', 'superficie_usable_planta', 'input', 29, 'cumple valor mínimo', 'EDIT', 'superficie_usable_planta_min_value_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 30, 'cumple valor máximo', 'EDIT', 'superficie_usable_planta_max_value_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 31, 'cumple formato', 'EDIT', 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 32, 'es correcto', 'EDIT', true],
+    
+
+    // ==================== SEARCH ====================
+
+    // nombre
+    ['plantas', 'nombre_planta', 'input', 33, 'cumple tamaño máximo', 'SEARCH', 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 'input', 34, 'cumple formato', 'SEARCH', 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 'input', 35, 'es correcto', 'SEARCH', true],
+
+    // anho_academico_planta
+    ['plantas', 'anho_academico_planta', 'input', 36, 'cumple tamaño máximo', 'SEARCH', 'anho_academico_planta_max_size_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 37, 'cumple formato', 'SEARCH', 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 'input', 38, 'es correcto', 'SEARCH', true],
+
+    // superficie_total
+    ['plantas', 'superficie_total_planta', 'input', 39, 'cumple valor máximo', 'SEARCH', 'superficie_total_planta_max_value_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 40, 'cumple formato', 'SEARCH', 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 'input', 41, 'es correcto', 'SEARCH', true],
+
+    // superficie_usable
+    ['plantas', 'superficie_usable_planta', 'input', 42, 'cumple valor máximo', 'SEARCH', 'superficie_usable_planta_max_value_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 43, 'cumple formato', 'SEARCH', 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 'input', 44, 'es correcto', 'SEARCH', true]
+
+);
+
+let plantas_tests_fields = Array (
+    
+    // ==================== ADD ====================
+
+    // nombre
+    ['plantas', 'nombre_planta', 1, 1, 'ADD', [{ nombre_planta: '' }], 'nombre_planta_min_size_KO'],
+    ['plantas', 'nombre_planta', 1, 2, 'ADD', [{ nombre_planta: 'P' }], 'nombre_planta_min_size_KO'],
+    ['plantas', 'nombre_planta', 1, 3, 'ADD', [{ nombre_planta: 'Pl' }], 'nombre_planta_min_size_KO'],
+
+    ['plantas', 'nombre_planta', 2, 4, 'ADD', [{ nombre_planta: 'P'.repeat(101) }], 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 2, 5, 'ADD', [{ nombre_planta: 'P'.repeat(102) }], 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 2, 6, 'ADD', [{ nombre_planta: 'P'.repeat(103) }], 'nombre_planta_max_size_KO'],
+
+    ['plantas', 'nombre_planta', 3, 7, 'ADD', [{ nombre_planta: 'Pl$' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 3, 8, 'ADD', [{ nombre_planta: 'Pl&' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 3, 9, 'ADD', [{ nombre_planta: 'Pl%' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 3, 10, 'ADD', [{ nombre_planta: 'Pl@' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 3, 11, 'ADD', [{ nombre_planta: 'Pl#' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 3, 12, 'ADD', [{ nombre_planta: 'Pl_' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 3, 13, 'ADD', [{ nombre_planta: 'Pl)' }], 'nombre_planta_format_KO'],
+
+    ['plantas', 'nombre_planta', 4, 14, 'ADD', [{ nombre_planta: 'Pla' }], true],
+    ['plantas', 'nombre_planta', 4, 15, 'ADD', [{ nombre_planta: 'Plan' }], true],
+    ['plantas', 'nombre_planta', 4, 16, 'ADD', [{ nombre_planta: 'P'.repeat(99) }], true],
+    ['plantas', 'nombre_planta', 4, 17, 'ADD', [{ nombre_planta: 'P'.repeat(100) }], true],
+    ['plantas', 'nombre_planta', 4, 18, 'ADD', [{ nombre_planta: 'Planta 1' }], true],
+
+    // anho_academico_planta
+    ['plantas', 'anho_academico_planta', 5, 19, 'ADD', [{ anho_academico_planta: '2026' }], 'anho_academico_planta_min_size_KO'],
+    ['plantas', 'anho_academico_planta', 5, 20, 'ADD', [{ anho_academico_planta: '25-26' }], 'anho_academico_planta_min_size_KO'],
+    ['plantas', 'anho_academico_planta', 5, 21, 'ADD', [{ anho_academico_planta: '2026-26' }], 'anho_academico_planta_min_size_KO'],
+
+    ['plantas', 'anho_academico_planta', 6, 22, 'ADD', [{ anho_academico_planta: '2026-2027-2028' }], 'anho_academico_planta_max_size_KO'],
+
+    ['plantas', 'anho_academico_planta', 7, 23, 'ADD', [{ anho_academico_planta: '2025-2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 7, 24, 'ADD', [{ anho_academico_planta: '2026/2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 7, 25, 'ADD', [{ anho_academico_planta: '2026:2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 7, 26, 'ADD', [{ anho_academico_planta: '2026-202a' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 7, 27, 'ADD', [{ anho_academico_planta: '2026-2028' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 7, 28, 'ADD', [{ anho_academico_planta: '2026-2026' }], 'anho_academico_planta_format_KO'],
+
+    ['plantas', 'anho_academico_planta', 8, 29, 'ADD', [{ anho_academico_planta: '2026-2027' }], true],
+    ['plantas', 'anho_academico_planta', 8, 30, 'ADD', [{ anho_academico_planta: '2027-2028' }], true],
+
+    // superficie total
+    ['plantas', 'superficie_total_planta', 9, 31, 'ADD', [{ superficie_total_planta: '0.0' }], 'superficie_total_planta_min_value_KO'],
+
+    ['plantas', 'superficie_total_planta', 10, 32, 'ADD', [{ superficie_total_planta: '100000.0' }], 'superficie_total_planta_max_value_KO'],
+    ['plantas', 'superficie_total_planta', 10, 33, 'ADD', [{ superficie_total_planta: '100000.01' }], 'superficie_total_planta_max_value_KO'],
+    ['plantas', 'superficie_total_planta', 10, 34, 'ADD', [{ superficie_total_planta: '100000.1' }], 'superficie_total_planta_max_value_KO'],
+
+    ['plantas', 'superficie_total_planta', 11, 35, 'ADD', [{ superficie_total_planta: '1,01' }], 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 11, 36, 'ADD', [{ superficie_total_planta: '1.234' }], 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 11, 37, 'ADD', [{ superficie_total_planta: "1'01" }], 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 11, 38, 'ADD', [{ superficie_total_planta: "-0'01" }], 'superficie_total_planta_format_KO'],
+
+    ['plantas', 'superficie_total_planta', 12, 39, 'ADD', [{ superficie_total_planta: "0.01" }], true],
+    ['plantas', 'superficie_total_planta', 12, 40, 'ADD', [{ superficie_total_planta: "1.00" }], true],
+    ['plantas', 'superficie_total_planta', 12, 41, 'ADD', [{ superficie_total_planta: "99999.99" }], true],
+
+    //superficie usable
+    ['plantas', 'superficie_usable_planta', 13, 42, 'ADD', [{ superficie_usable_planta: '0.0' }], 'superficie_usable_planta_min_value_KO'],
+
+    ['plantas', 'superficie_usable_planta', 14, 43, 'ADD', [{ superficie_usable_planta: '100000.0' }], 'superficie_usable_planta_max_value_KO'],
+    ['plantas', 'superficie_usable_planta', 14, 44, 'ADD', [{ superficie_usable_planta: '100000.01' }], 'superficie_usable_planta_max_value_KO'],
+    ['plantas', 'superficie_usable_planta', 14, 45, 'ADD', [{ superficie_usable_planta: '100000.1' }], 'superficie_usable_planta_max_value_KO'],
+
+    ['plantas', 'superficie_usable_planta', 15, 46, 'ADD', [{ superficie_usable_planta: '1,01' }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 15, 47, 'ADD', [{ superficie_usable_planta: '1.234' }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 15, 48, 'ADD', [{ superficie_usable_planta: "1'01" }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 15, 49, 'ADD', [{ superficie_usable_planta: "-0'01" }], 'superficie_usable_planta_format_KO'],
+    
+    ['plantas', 'superficie_usable_planta', 16, 50, 'ADD', [{ superficie_total_planta: '80', superficie_usable_planta: '100'}], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 16, 51, 'ADD', [{ superficie_usable_planta: "0.01" }], true],
+    ['plantas', 'superficie_usable_planta', 16, 52, 'ADD', [{ superficie_usable_planta: "1.00" }], true],
+    ['plantas', 'superficie_usable_planta', 16, 53, 'ADD', [{ superficie_usable_planta: "99999.99" }], true],
+    ['plantas', 'superficie_usable_planta', 16, 54, 'ADD', [{ superficie_total_planta: '100', superficie_usable_planta: '80' }], true],
+    ['plantas', 'superficie_usable_planta', 16, 55, 'ADD', [{ superficie_total_planta: '100', superficie_usable_planta: '100' }], true],
+    
+
+    
+    // ==================== EDIT ====================
+
+    // nombre
+    ['plantas', 'nombre_planta', 17, 56, 'EDIT', [{ nombre_planta: '' }], 'nombre_planta_min_size_KO'],
+    ['plantas', 'nombre_planta', 17, 57, 'EDIT', [{ nombre_planta: 'P' }], 'nombre_planta_min_size_KO'],
+    ['plantas', 'nombre_planta', 17, 58, 'EDIT', [{ nombre_planta: 'Pl' }], 'nombre_planta_min_size_KO'],
+
+    ['plantas', 'nombre_planta', 18, 59, 'EDIT', [{ nombre_planta: 'P'.repeat(101) }], 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 18, 60, 'EDIT', [{ nombre_planta: 'P'.repeat(102) }], 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 18, 61, 'EDIT', [{ nombre_planta: 'P'.repeat(103) }], 'nombre_planta_max_size_KO'],
+
+    ['plantas', 'nombre_planta', 19, 62, 'EDIT', [{ nombre_planta: 'Pl$' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 19, 63, 'EDIT', [{ nombre_planta: 'Pl&' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 19, 64, 'EDIT', [{ nombre_planta: 'Pl%' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 19, 65, 'EDIT', [{ nombre_planta: 'Pl@' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 19, 66, 'EDIT', [{ nombre_planta: 'Pl#' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 19, 67, 'EDIT', [{ nombre_planta: 'Pl_' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 19, 68, 'EDIT', [{ nombre_planta: 'Pl)' }], 'nombre_planta_format_KO'],
+
+    ['plantas', 'nombre_planta', 20, 69, 'EDIT', [{ nombre_planta: 'Pla' }], true],
+    ['plantas', 'nombre_planta', 20, 70, 'EDIT', [{ nombre_planta: 'Plan' }], true],
+    ['plantas', 'nombre_planta', 20, 71, 'EDIT', [{ nombre_planta: 'P'.repeat(99) }], true],
+    ['plantas', 'nombre_planta', 20, 72, 'EDIT', [{ nombre_planta: 'P'.repeat(100) }], true],
+    ['plantas', 'nombre_planta', 20, 73, 'EDIT', [{ nombre_planta: 'Planta 1' }], true],
+
+    // anho_academico_planta
+    ['plantas', 'anho_academico_planta', 21, 74, 'EDIT', [{ anho_academico_planta: '2026' }], 'anho_academico_planta_min_size_KO'],
+    ['plantas', 'anho_academico_planta', 21, 75, 'EDIT', [{ anho_academico_planta: '25-26' }], 'anho_academico_planta_min_size_KO'],
+    ['plantas', 'anho_academico_planta', 21, 76, 'EDIT', [{ anho_academico_planta: '2026-26' }], 'anho_academico_planta_min_size_KO'],
+
+    ['plantas', 'anho_academico_planta', 22, 77, 'EDIT', [{ anho_academico_planta: '2026-2027-2028' }], 'anho_academico_planta_max_size_KO'],
+
+    ['plantas', 'anho_academico_planta', 23, 78, 'EDIT', [{ anho_academico_planta: '2025-2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 23, 79, 'EDIT', [{ anho_academico_planta: '2026/2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 23, 80, 'EDIT', [{ anho_academico_planta: '2026:2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 23, 81, 'EDIT', [{ anho_academico_planta: '2026-202a' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 23, 82, 'EDIT', [{ anho_academico_planta: '2026-2028' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 23, 83, 'EDIT', [{ anho_academico_planta: '2026-2026' }], 'anho_academico_planta_format_KO'],
+
+    ['plantas', 'anho_academico_planta', 24, 84, 'EDIT', [{ anho_academico_planta: '2026-2027' }], true],
+    ['plantas', 'anho_academico_planta', 24, 85, 'EDIT', [{ anho_academico_planta: '2027-2028' }], true],
+
+    // superficie total
+    ['plantas', 'superficie_total_planta', 25, 86, 'EDIT', [{ superficie_total_planta: '0.0' }], 'superficie_total_planta_min_value_KO'],
+
+    ['plantas', 'superficie_total_planta', 26, 87, 'EDIT', [{ superficie_total_planta: '100000.0' }], 'superficie_total_planta_max_value_KO'],
+    ['plantas', 'superficie_total_planta', 26, 88, 'EDIT', [{ superficie_total_planta: '100000.01' }], 'superficie_total_planta_max_value_KO'],
+    ['plantas', 'superficie_total_planta', 26, 89, 'EDIT', [{ superficie_total_planta: '100000.1' }], 'superficie_total_planta_max_value_KO'],
+
+    ['plantas', 'superficie_total_planta', 27, 90, 'EDIT', [{ superficie_total_planta: '1,01' }], 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 27, 91, 'EDIT', [{ superficie_total_planta: '1.234' }], 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 27, 92, 'EDIT', [{ superficie_total_planta: "1'01" }], 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 27, 93, 'EDIT', [{ superficie_total_planta: "-0'01" }], 'superficie_total_planta_format_KO'],
+
+    ['plantas', 'superficie_total_planta', 28, 94, 'EDIT', [{ superficie_total_planta: "0.01" }], true],
+    ['plantas', 'superficie_total_planta', 28, 95, 'EDIT', [{ superficie_total_planta: "1.00" }], true],
+    ['plantas', 'superficie_total_planta', 28, 96, 'EDIT', [{ superficie_total_planta: "99999.99" }], true],
+
+    //superficie usable
+    ['plantas', 'superficie_usable_planta', 29, 97, 'EDIT', [{ superficie_usable_planta: '0.0' }], 'superficie_usable_planta_min_value_KO'],
+
+    ['plantas', 'superficie_usable_planta', 30, 98, 'EDIT', [{ superficie_usable_planta: '100000.0' }], 'superficie_usable_planta_max_value_KO'],
+    ['plantas', 'superficie_usable_planta', 30, 99, 'EDIT', [{ superficie_usable_planta: '100000.01' }], 'superficie_usable_planta_max_value_KO'],
+    ['plantas', 'superficie_usable_planta', 30, 100, 'EDIT', [{ superficie_usable_planta: '100000.1' }], 'superficie_usable_planta_max_value_KO'],
+
+    ['plantas', 'superficie_usable_planta', 31, 101, 'EDIT', [{ superficie_usable_planta: '1,01' }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 31, 102, 'EDIT', [{ superficie_usable_planta: '1.234' }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 31, 103, 'EDIT', [{ superficie_usable_planta: "1'01" }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 31, 104, 'EDIT', [{ superficie_usable_planta: "-0'01" }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 32, 105, 'EDIT', [{ superficie_total_planta: '80', superficie_usable_planta: '100'}], 'superficie_usable_planta_format_KO'],
+    
+    ['plantas', 'superficie_usable_planta', 32, 106, 'EDIT', [{ superficie_usable_planta: "0.01" }], true],
+    ['plantas', 'superficie_usable_planta', 32, 107, 'EDIT', [{ superficie_usable_planta: "1.00" }], true],
+    ['plantas', 'superficie_usable_planta', 32, 108, 'EDIT', [{ superficie_usable_planta: "99999.99" }], true],
+    ['plantas', 'superficie_usable_planta', 32, 109, 'EDIT', [{ superficie_total_planta: '100', superficie_usable_planta: '80' }], true],
+    ['plantas', 'superficie_usable_planta', 32, 110, 'EDIT', [{ superficie_total_planta: '100', superficie_usable_planta: '100' }], true],
+
+    // ==================== SEARCH ====================
+
+    // nombre
+    ['plantas', 'nombre_planta', 33, 111, 'SEARCH', [{ nombre_planta: 'P'.repeat(101) }], 'nombre_planta_max_size_KO'],
+    ['plantas', 'nombre_planta', 33, 112, 'SEARCH', [{ nombre_planta: 'P'.repeat(102) }], 'nombre_planta_max_size_KO'],
+
+    ['plantas', 'nombre_planta', 34, 113, 'SEARCH', [{ nombre_planta: 'Pl$' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 34, 114, 'SEARCH', [{ nombre_planta: 'Pl@' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 34, 115, 'SEARCH', [{ nombre_planta: 'Pl#' }], 'nombre_planta_format_KO'],
+    ['plantas', 'nombre_planta', 34, 116, 'SEARCH', [{ nombre_planta: 'Pl_' }], 'nombre_planta_format_KO'],
+
+    ['plantas', 'nombre_planta', 35, 117, 'SEARCH', [{ nombre_planta: '' }], true],
+    ['plantas', 'nombre_planta', 35, 118, 'SEARCH', [{ nombre_planta: 'Pl' }], true],
+    ['plantas', 'nombre_planta', 35, 119, 'SEARCH', [{ nombre_planta: 'Planta' }], true],
+    ['plantas', 'nombre_planta', 35, 120, 'SEARCH', [{ nombre_planta: 'Planta 2' }], true],
+    ['plantas', 'nombre_planta', 35, 121, 'SEARCH', [{ nombre_planta: 'P' }], true],
+
+    // anho_academico_planta
+    ['plantas', 'anho_academico_planta', 36, 122, 'SEARCH', [{ anho_academico_planta: '2026-2026-2028' }], 'anho_academico_planta_max_size_KO'],
+
+    ['plantas', 'anho_academico_planta', 37, 123, 'SEARCH', [{ anho_academico_planta: '2026/2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 37, 124, 'SEARCH', [{ anho_academico_planta: '2026:2026' }], 'anho_academico_planta_format_KO'],
+    ['plantas', 'anho_academico_planta', 37, 125, 'SEARCH', [{ anho_academico_planta: '2026-202a' }], 'anho_academico_planta_format_KO'],
+
+    ['plantas', 'anho_academico_planta', 38, 126, 'SEARCH', [{ anho_academico_planta: '' }], true],
+    ['plantas', 'anho_academico_planta', 38, 127, 'SEARCH', [{ anho_academico_planta: '19' }], true],
+    ['plantas', 'anho_academico_planta', 38, 128, 'SEARCH', [{ anho_academico_planta: '1998' }], true],
+    ['plantas', 'anho_academico_planta', 38, 129, 'SEARCH', [{ anho_academico_planta: '1998-' }], true],
+    ['plantas', 'anho_academico_planta', 38, 130, 'SEARCH', [{ anho_academico_planta: '1998-2' }], true],
+    ['plantas', 'anho_academico_planta', 38, 131, 'SEARCH', [{ anho_academico_planta: '1998-1999' }], true],
+    ['plantas', 'anho_academico_planta', 38, 132, 'SEARCH', [{ anho_academico_planta: '1999-2000' }], true],
+    ['plantas', 'anho_academico_planta', 38, 133, 'SEARCH', [{ anho_academico_planta: '2026-2026' }], true],
+    ['plantas', 'anho_academico_planta', 38, 134, 'SEARCH', [{ anho_academico_planta: '2026-2028' }], true],
+
+    // superficie total
+    ['plantas', 'superficie_total_planta', 39, 135, 'SEARCH', [{ superficie_total_planta: '100000.00' }], 'superficie_total_planta_max_value_KO'],
+
+    ['plantas', 'superficie_total_planta', 40, 136, 'SEARCH', [{ superficie_total_planta: '1,0' }], 'superficie_total_planta_format_KO'],
+    ['plantas', 'superficie_total_planta', 40, 137, 'SEARCH', [{ superficie_total_planta: "1'0" }], 'superficie_total_planta_format_KO'],
+
+    ['plantas', 'superficie_total_planta', 41, 138, 'SEARCH', [{ superficie_total_planta: '0' }], true],
+    ['plantas', 'superficie_total_planta', 41, 139, 'SEARCH', [{ superficie_total_planta: '0.1' }], true],
+    ['plantas', 'superficie_total_planta', 41, 140, 'SEARCH', [{ superficie_total_planta: '1' }], true],
+
+    // superficie usable
+    ['plantas', 'superficie_usable_planta', 42, 141, 'SEARCH', [{ superficie_usable_planta: '100000.00' }], 'superficie_usable_planta_max_value_KO'],
+
+    ['plantas', 'superficie_usable_planta', 43, 142, 'SEARCH', [{ superficie_usable_planta: '1,0' }], 'superficie_usable_planta_format_KO'],
+    ['plantas', 'superficie_usable_planta', 43, 143, 'SEARCH', [{ superficie_usable_planta: "1'0" }], 'superficie_usable_planta_format_KO'],
+
+    ['plantas', 'superficie_usable_planta', 44, 144, 'SEARCH', [{ superficie_usable_planta: '0' }], true],
+    ['plantas', 'superficie_usable_planta', 44, 145, 'SEARCH', [{ superficie_usable_planta: '0.1' }], true],
+    ['plantas', 'superficie_usable_planta', 44, 146, 'SEARCH', [{ superficie_usable_planta: '1' }], true],   
+);
+
+let plantas_tests_files = Array();
+
+let espacios_def_tests = Array(
+
+    // ==================== ADD ====================
+
+    // nombre
+    ['espacios', 'nom_espacio', 'input', 1, 'cumple tamaño mínimo', 'ADD', 'nom_espacio_min_size_KO'],
+    ['espacios', 'nom_espacio', 'input', 2, 'cumple tamaño máximo', 'ADD', 'nom_espacio_max_size_KO'],
+    ['espacios', 'nom_espacio', 'input', 3, 'cumple formato', 'ADD', 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 'input', 4, 'es correcto', 'ADD', true],
+
+    // anho_acad_espacio
+    ['espacios', 'anho_acad_espacio', 'input', 5, 'cumple tamaño mínimo', 'ADD', 'anho_acad_espacio_min_size_KO'],
+    ['espacios', 'anho_acad_espacio', 'input', 6, 'cumple tamaño máximo', 'ADD', 'anho_acad_espacio_max_size_KO'],
+    ['espacios', 'anho_acad_espacio', 'input', 7, 'cumple formato', 'ADD', 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 'input', 8, 'es correcto', 'ADD', true],
+
+    // superf_espacio
+    ['espacios', 'superf_espacio', 'input', 9, 'cumple valor mínimo', 'ADD', 'superf_espacio_min_value_KO'],
+    ['espacios', 'superf_espacio', 'input', 10, 'cumple valor máximo', 'ADD', 'superf_espacio_max_value_KO'],
+    ['espacios', 'superf_espacio', 'input', 11, 'cumple formato', 'ADD', 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 'input', 12, 'es correcto', 'ADD', true],
+
+    // num_inventario
+    ['espacios', 'num_invent_espacio', 'input', 13, 'cumple tamaño mínimo', 'ADD', 'num_invent_espacio_min_size_KO'],
+    ['espacios', 'num_invent_espacio', 'input', 14, 'cumple tamaño máximo', 'ADD', 'num_invent_espacio_max_size_KO'],
+    ['espacios', 'num_invent_espacio', 'input', 15, 'cumple formato', 'ADD', 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 'input', 16, 'es correcto', 'ADD', true],
+
+    // num_ocupantes_max
+    ['espacios', 'num_ocupantes_max_espacio', 'input', 17, 'cumple valor máximo', 'ADD', 'num_ocupantes_max_espacio_max_value_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 'input', 18, 'cumple formato', 'ADD', 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 'input', 19, 'es correcto', 'ADD', true],
+
+    // cat_espacio
+    ['espacios', 'cat_espacio', 'select', 20, 'es una categoría válida', 'ADD', 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 'select', 21, 'es correcto', 'ADD', true],
+
+
+    // ==================== EDIT ====================
+
+    // nombre
+    ['espacios', 'nom_espacio', 'input', 22, 'cumple tamaño mínimo', 'EDIT', 'nom_espacio_min_size_KO'],
+    ['espacios', 'nom_espacio', 'input', 23, 'cumple tamaño máximo', 'EDIT', 'nom_espacio_max_size_KO'],
+    ['espacios', 'nom_espacio', 'input', 24, 'cumple formato', 'EDIT', 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 'input', 25, 'es correcto', 'EDIT', true],
+
+    // anho_acad_espacio
+    ['espacios', 'anho_acad_espacio', 'input', 26, 'cumple tamaño mínimo', 'EDIT', 'anho_acad_espacio_min_size_KO'],
+    ['espacios', 'anho_acad_espacio', 'input', 27, 'cumple tamaño máximo', 'EDIT', 'anho_acad_espacio_max_size_KO'],
+    ['espacios', 'anho_acad_espacio', 'input', 28, 'cumple formato', 'EDIT', 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 'input', 29, 'es correcto', 'EDIT', true],
+
+    // superf_espacio
+    ['espacios', 'superf_espacio', 'input', 30, 'cumple valor mínimo', 'EDIT', 'superf_espacio_min_value_KO'],
+    ['espacios', 'superf_espacio', 'input', 31, 'cumple valor máximo', 'EDIT', 'superf_espacio_max_value_KO'],
+    ['espacios', 'superf_espacio', 'input', 32, 'cumple formato', 'EDIT', 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 'input', 33, 'es correcto', 'EDIT', true],
+
+    // num_inventario
+    ['espacios', 'num_invent_espacio', 'input', 34, 'cumple tamaño mínimo', 'EDIT', 'num_invent_espacio_min_size_KO'],
+    ['espacios', 'num_invent_espacio', 'input', 35, 'cumple tamaño máximo', 'EDIT', 'num_invent_espacio_max_size_KO'],
+    ['espacios', 'num_invent_espacio', 'input', 36, 'cumple formato', 'EDIT', 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 'input', 37, 'es correcto', 'EDIT', true],
+
+    // num_ocupantes_max
+    ['espacios', 'num_ocupantes_max_espacio', 'input', 38, 'cumple valor máximo', 'EDIT', 'num_ocupantes_max_espacio_max_value_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 'input', 39, 'cumple formato', 'EDIT', 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 'input', 40, 'es correcto', 'EDIT', true],
+
+    // cat_espacio
+    ['espacios', 'cat_espacio', 'select', 41, 'es una categoría válida', 'EDIT', 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 'select', 42, 'es correcto', 'EDIT', true]
+);
+
+let espacios_tests_fields = Array (
+    
+    // ==================== ADD ====================
+
+    // nombre
+    ['espacios', 'nom_espacio', 1, 1, 'ADD', [{ nom_espacio: '' }], 'nom_espacio_min_size_KO'],
+    ['espacios', 'nom_espacio', 1, 2, 'ADD', [{ nom_espacio: 'E' }], 'nom_espacio_min_size_KO'],
+    ['espacios', 'nom_espacio', 1, 3, 'ADD', [{ nom_espacio: 'Es' }], 'nom_espacio_min_size_KO'],
+
+    ['espacios', 'nom_espacio', 2, 4, 'ADD', [{ nom_espacio: 'E'.repeat(101) }], 'nom_espacio_max_size_KO'],
+    ['espacios', 'nom_espacio', 2, 5, 'ADD', [{ nom_espacio: 'E'.repeat(102) }], 'nom_espacio_max_size_KO'],
+    ['espacios', 'nom_espacio', 2, 6, 'ADD', [{ nom_espacio: 'E'.repeat(103) }], 'nom_espacio_max_size_KO'],
+
+    ['espacios', 'nom_espacio', 3, 7, 'ADD', [{ nom_espacio: 'Es$' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 3, 8, 'ADD', [{ nom_espacio: 'Es&' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 3, 9, 'ADD', [{ nom_espacio: 'Es%' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 3, 10, 'ADD', [{ nom_espacio: 'Es@' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 3, 11, 'ADD', [{ nom_espacio: 'Es#' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 3, 12, 'ADD', [{ nom_espacio: 'Es_' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 3, 13, 'ADD', [{ nom_espacio: 'Es)' }], 'nom_espacio_format_KO'],
+
+    ['espacios', 'nom_espacio', 4, 14, 'ADD', [{ nom_espacio: 'Esp' }], true],
+    ['espacios', 'nom_espacio', 4, 15, 'ADD', [{ nom_espacio: 'Espa' }], true],
+    ['espacios', 'nom_espacio', 4, 16, 'ADD', [{ nom_espacio: 'E'.repeat(99) }], true],
+    ['espacios', 'nom_espacio', 4, 17, 'ADD', [{ nom_espacio: 'E'.repeat(100) }], true],
+    ['espacios', 'nom_espacio', 4, 18, 'ADD', [{ nom_espacio: 'Espacio 1' }], true],
+
+    // anho_acad_espacio
+    ['espacios', 'anho_acad_espacio', 5, 19, 'ADD', [{ anho_acad_espacio: '2026' }], 'anho_acad_espacio_min_size_KO'],
+    ['espacios', 'anho_acad_espacio', 5, 20, 'ADD', [{ anho_acad_espacio: '25-26' }], 'anho_acad_espacio_min_size_KO'],
+    ['espacios', 'anho_acad_espacio', 5, 21, 'ADD', [{ anho_acad_espacio: '2026-26' }], 'anho_acad_espacio_min_size_KO'],
+
+    ['espacios', 'anho_acad_espacio', 6, 22, 'ADD', [{ anho_acad_espacio: '2026-2027-2028' }], 'anho_acad_espacio_max_size_KO'],
+
+    ['espacios', 'anho_acad_espacio', 7, 23, 'ADD', [{ anho_acad_espacio: '2025-2026' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 7, 24, 'ADD', [{ anho_acad_espacio: '2026/2026' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 7, 25, 'ADD', [{ anho_acad_espacio: '2026:2026' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 7, 26, 'ADD', [{ anho_acad_espacio: '2026-202a' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 7, 27, 'ADD', [{ anho_acad_espacio: '2026-2028' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 7, 28, 'ADD', [{ anho_acad_espacio: '2026-2026' }], 'anho_acad_espacio_format_KO'],
+
+    ['espacios', 'anho_acad_espacio', 8, 29, 'ADD', [{ anho_acad_espacio: '2026-2027' }], true],
+    ['espacios', 'anho_acad_espacio', 8, 30, 'ADD', [{ anho_acad_espacio: '2027-2028' }], true],
+
+    // superf_espacio
+    ['espacios', 'superf_espacio', 9, 31, 'ADD', [{ superf_espacio: '0.0' }], 'superf_espacio_min_value_KO'],
+
+    ['espacios', 'superf_espacio', 10, 32, 'ADD', [{ superf_espacio: '100000.0' }], 'superf_espacio_max_value_KO'],
+    ['espacios', 'superf_espacio', 10, 33, 'ADD', [{ superf_espacio: '100000.01' }], 'superf_espacio_max_value_KO'],
+    ['espacios', 'superf_espacio', 10, 34, 'ADD', [{ superf_espacio: '100000.1' }], 'superf_espacio_max_value_KO'],
+
+    ['espacios', 'superf_espacio', 11, 35, 'ADD', [{ superf_espacio: '1,01' }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 11, 36, 'ADD', [{ superf_espacio: '1.234' }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 11, 37, 'ADD', [{ superf_espacio: "1'01" }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 11, 38, 'ADD', [{ superf_espacio: "-0'01" }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 11, 39, 'ADD', [{ superficie_usable_planta: '3', superf_espacio: '4' }], 'superf_espacio_format_KO'],
+
+    ['espacios', 'superf_espacio', 12, 40, 'ADD', [{ superf_espacio: "0.01" }], true],
+    ['espacios', 'superf_espacio', 12, 41, 'ADD', [{ superf_espacio: "1.00" }], true],
+    ['espacios', 'superf_espacio', 12, 42, 'ADD', [{ superf_espacio: "99999.99" }], true],
+    ['espacios', 'superf_espacio', 12, 43, 'ADD', [{ superficie_usable_planta: '100', superf_espacio: '80' }], true],
+    ['espacios', 'superf_espacio', 12, 44, 'ADD', [{ superficie_usable_planta: '100', superf_espacio: '100' }], true],
+
+    // num_inventario
+    ['espacios', 'num_invent_espacio', 13, 45, 'ADD', [{ num_invent_espacio: '1' }], 'num_invent_espacio_min_size_KO'],
+    ['espacios', 'num_invent_espacio', 13, 46, 'ADD', [{ num_invent_espacio: '12' }], 'num_invent_espacio_min_size_KO'],
+    ['espacios', 'num_invent_espacio', 13, 47, 'ADD', [{ num_invent_espacio: '12345678901' }], 'num_invent_espacio_min_size_KO'],
+
+    ['espacios', 'num_invent_espacio', 14, 48, 'ADD', [{ num_invent_espacio: '1234567890123' }], 'num_invent_espacio_max_size_KO'],
+    ['espacios', 'num_invent_espacio', 14, 49, 'ADD', [{ num_invent_espacio: '123456789012Q' }], 'num_invent_espacio_max_size_KO'],
+    ['espacios', 'num_invent_espacio', 14, 50, 'ADD', [{ num_invent_espacio: 'ABCDEFGHIJKLM' }], 'num_invent_espacio_max_size_KO'],
+
+    ['espacios', 'num_invent_espacio', 15, 51, 'ADD', [{ num_invent_espacio: '12345678901_' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 15, 52, 'ADD', [{ num_invent_espacio: '12345678901-' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 15, 53, 'ADD', [{ num_invent_espacio: '12345678901/' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 15, 54, 'ADD', [{ num_invent_espacio: '1234567890()' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 15, 55, 'ADD', [{ num_invent_espacio: '12345678901+' }], 'num_invent_espacio_format_KO'],
+    
+    ['espacios', 'num_invent_espacio', 16, 56, 'ADD', [{ num_invent_espacio: '123456789012' }], true],
+    ['espacios', 'num_invent_espacio', 16, 57, 'ADD', [{ num_invent_espacio: 'ABCDEFGHIJKL' }], true],
+    ['espacios', 'num_invent_espacio', 16, 58, 'ADD', [{ num_invent_espacio: 'A1B2D3E4F5G6' }], true],
+
+    ['espacios', 'num_ocupantes_max_espacio', 17, 59, 'ADD', [{ num_ocupantes_max_espacio: '1001' }], 'num_ocupantes_max_espacio_max_value_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 17, 60, 'ADD', [{ num_ocupantes_max_espacio: '1002' }], 'num_ocupantes_max_espacio_max_value_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 17, 61, 'ADD', [{ num_ocupantes_max_espacio: '1003' }], 'num_ocupantes_max_espacio_max_value_KO'],
+
+    ['espacios', 'num_ocupantes_max_espacio', 18, 62, 'ADD', [{ num_ocupantes_max_espacio: '1A' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 18, 63, 'ADD', [{ num_ocupantes_max_espacio: '1_' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 18, 64, 'ADD', [{ num_ocupantes_max_espacio: '1*' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 18, 65, 'ADD', [{ num_ocupantes_max_espacio: '1+' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 18, 66, 'ADD', [{ num_ocupantes_max_espacio: '1/' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 18, 67, 'ADD', [{ num_ocupantes_max_espacio: '1-' }], 'num_ocupantes_max_espacio_format_KO'],
+
+    ['espacios', 'num_ocupantes_max_espacio', 19, 68, 'ADD', [{ num_ocupantes_max_espacio: '0' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 19, 69, 'ADD', [{ num_ocupantes_max_espacio: '1' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 19, 70, 'ADD', [{ num_ocupantes_max_espacio: '2' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 19, 71, 'ADD', [{ num_ocupantes_max_espacio: '998' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 19, 72, 'ADD', [{ num_ocupantes_max_espacio: '999' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 19, 73, 'ADD', [{ num_ocupantes_max_espacio: '1000' }], true],
+
+    // cat_espacio
+    ['espacios', 'cat_espacio', 20, 74, 'ADD', [{ cat_espacio: '' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 20, 75, 'ADD', [{ cat_espacio: 'Laboratorios' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 20, 76, 'ADD', [{ cat_espacio: 'Deportes' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 20, 77, 'ADD', [{ cat_espacio: 'Docencia ' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 20, 78, 'ADD', [{ cat_espacio: '1' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 20, 79, 'ADD', [{ cat_espacio: 'Investigacion' }], 'cat_espacio_valid_KO'],
+
+    ['espacios', 'cat_espacio', 21, 80, 'ADD', [{ cat_espacio: 'Docencia' }], true],
+    ['espacios', 'cat_espacio', 21, 81, 'ADD', [{ cat_espacio: 'Investigación' }], true],
+    ['espacios', 'cat_espacio', 21, 82, 'ADD', [{ cat_espacio: 'Administración' }], true],
+    ['espacios', 'cat_espacio', 21, 83, 'ADD', [{ cat_espacio: 'Servicios externos' }], true],
+    ['espacios', 'cat_espacio', 21, 84, 'ADD', [{ cat_espacio: 'Infraestructura' }], true],
+
+    // ==================== EDIT ====================
+
+    // nombre
+    ['espacios', 'nom_espacio', 22, 1, 'EDIT', [{ nom_espacio: '' }], 'nom_espacio_min_size_KO'],
+    ['espacios', 'nom_espacio', 22, 2, 'EDIT', [{ nom_espacio: 'E' }], 'nom_espacio_min_size_KO'],
+    ['espacios', 'nom_espacio', 22, 3, 'EDIT', [{ nom_espacio: 'Es' }], 'nom_espacio_min_size_KO'],
+
+    ['espacios', 'nom_espacio', 23, 4, 'EDIT', [{ nom_espacio: 'E'.repeat(101) }], 'nom_espacio_max_size_KO'],
+    ['espacios', 'nom_espacio', 23, 5, 'EDIT', [{ nom_espacio: 'E'.repeat(102) }], 'nom_espacio_max_size_KO'],
+    ['espacios', 'nom_espacio', 23, 6, 'EDIT', [{ nom_espacio: 'E'.repeat(103) }], 'nom_espacio_max_size_KO'],
+
+    ['espacios', 'nom_espacio', 24, 7, 'EDIT', [{ nom_espacio: 'Es$' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 24, 8, 'EDIT', [{ nom_espacio: 'Es&' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 24, 9, 'EDIT', [{ nom_espacio: 'Es%' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 24, 10, 'EDIT', [{ nom_espacio: 'Es@' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 24, 11, 'EDIT', [{ nom_espacio: 'Es#' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 24, 12, 'EDIT', [{ nom_espacio: 'Es_' }], 'nom_espacio_format_KO'],
+    ['espacios', 'nom_espacio', 24, 13, 'EDIT', [{ nom_espacio: 'Es)' }], 'nom_espacio_format_KO'],
+
+    ['espacios', 'nom_espacio', 25, 14, 'EDIT', [{ nom_espacio: 'Esp' }], true],
+    ['espacios', 'nom_espacio', 25, 15, 'EDIT', [{ nom_espacio: 'Espa' }], true],
+    ['espacios', 'nom_espacio', 25, 16, 'EDIT', [{ nom_espacio: 'E'.repeat(99) }], true],
+    ['espacios', 'nom_espacio', 25, 17, 'EDIT', [{ nom_espacio: 'E'.repeat(100) }], true],
+    ['espacios', 'nom_espacio', 25, 18, 'EDIT', [{ nom_espacio: 'Espacio 1' }], true],
+
+    // anho_acad_espacio
+    ['espacios', 'anho_acad_espacio', 26, 19, 'EDIT', [{ anho_acad_espacio: '2026' }], 'anho_acad_espacio_min_size_KO'],
+    ['espacios', 'anho_acad_espacio', 26, 20, 'EDIT', [{ anho_acad_espacio: '25-26' }], 'anho_acad_espacio_min_size_KO'],
+    ['espacios', 'anho_acad_espacio', 26, 21, 'EDIT', [{ anho_acad_espacio: '2026-26' }], 'anho_acad_espacio_min_size_KO'],
+
+    ['espacios', 'anho_acad_espacio', 27, 22, 'EDIT', [{ anho_acad_espacio: '2026-2027-2028' }], 'anho_acad_espacio_max_size_KO'],
+
+    ['espacios', 'anho_acad_espacio', 28, 23, 'EDIT', [{ anho_acad_espacio: '2025-2026' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 28, 24, 'EDIT', [{ anho_acad_espacio: '2026/2026' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 28, 25, 'EDIT', [{ anho_acad_espacio: '2026:2026' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 28, 26, 'EDIT', [{ anho_acad_espacio: '2026-202a' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 28, 27, 'EDIT', [{ anho_acad_espacio: '2026-2028' }], 'anho_acad_espacio_format_KO'],
+    ['espacios', 'anho_acad_espacio', 28, 28, 'EDIT', [{ anho_acad_espacio: '2026-2026' }], 'anho_acad_espacio_format_KO'],
+
+    ['espacios', 'anho_acad_espacio', 29, 29, 'EDIT', [{ anho_acad_espacio: '2026-2027' }], true],
+    ['espacios', 'anho_acad_espacio', 29, 30, 'EDIT', [{ anho_acad_espacio: '2027-2028' }], true],
+
+    // superf_espacio
+    ['espacios', 'superf_espacio', 30, 31, 'EDIT', [{ superf_espacio: '0.0' }], 'superf_espacio_min_value_KO'],
+
+    ['espacios', 'superf_espacio', 31, 32, 'EDIT', [{ superf_espacio: '100000.0' }], 'superf_espacio_max_value_KO'],
+    ['espacios', 'superf_espacio', 31, 33, 'EDIT', [{ superf_espacio: '100000.01' }], 'superf_espacio_max_value_KO'],
+    ['espacios', 'superf_espacio', 31, 34, 'EDIT', [{ superf_espacio: '100000.1' }], 'superf_espacio_max_value_KO'],
+
+    ['espacios', 'superf_espacio', 32, 35, 'EDIT', [{ superf_espacio: '1,01' }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 32, 36, 'EDIT', [{ superf_espacio: '1.234' }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 32, 37, 'EDIT', [{ superf_espacio: "1'01" }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 32, 38, 'EDIT', [{ superf_espacio: "-0'01" }], 'superf_espacio_format_KO'],
+    ['espacios', 'superf_espacio', 32, 39, 'EDIT', [{ superficie_usable_planta: '3', superf_espacio: '4' }], 'superf_espacio_format_KO'],
+
+    ['espacios', 'superf_espacio', 33, 40, 'EDIT', [{ superf_espacio: "0.01" }], true],
+    ['espacios', 'superf_espacio', 33, 41, 'EDIT', [{ superf_espacio: "1.00" }], true],
+    ['espacios', 'superf_espacio', 33, 42, 'EDIT', [{ superf_espacio: "99999.99" }], true],
+    ['espacios', 'superf_espacio', 33, 43, 'EDIT', [{ superficie_usable_planta: '100', superf_espacio: '80' }], true],
+    ['espacios', 'superf_espacio', 33, 44, 'EDIT', [{ superficie_usable_planta: '100', superf_espacio: '100' }], true],
+
+    // num_inventario
+    ['espacios', 'num_invent_espacio', 34, 45, 'EDIT', [{ num_invent_espacio: '1' }], 'num_invent_espacio_min_size_KO'],
+    ['espacios', 'num_invent_espacio', 34, 46, 'EDIT', [{ num_invent_espacio: '12' }], 'num_invent_espacio_min_size_KO'],
+    ['espacios', 'num_invent_espacio', 34, 47, 'EDIT', [{ num_invent_espacio: '12345678901' }], 'num_invent_espacio_min_size_KO'],
+
+    ['espacios', 'num_invent_espacio', 35, 48, 'EDIT', [{ num_invent_espacio: '1234567890123' }], 'num_invent_espacio_max_size_KO'],
+    ['espacios', 'num_invent_espacio', 35, 49, 'EDIT', [{ num_invent_espacio: '123456789012Q' }], 'num_invent_espacio_max_size_KO'],
+    ['espacios', 'num_invent_espacio', 35, 50, 'EDIT', [{ num_invent_espacio: 'ABCDEFGHIJKLM' }], 'num_invent_espacio_max_size_KO'],
+
+    ['espacios', 'num_invent_espacio', 36, 51, 'EDIT', [{ num_invent_espacio: '12345678901_' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 36, 52, 'EDIT', [{ num_invent_espacio: '12345678901-' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 36, 53, 'EDIT', [{ num_invent_espacio: '12345678901/' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 36, 54, 'EDIT', [{ num_invent_espacio: '1234567890()' }], 'num_invent_espacio_format_KO'],
+    ['espacios', 'num_invent_espacio', 36, 55, 'EDIT', [{ num_invent_espacio: '12345678901+' }], 'num_invent_espacio_format_KO'],
+    
+    ['espacios', 'num_invent_espacio', 37, 56, 'EDIT', [{ num_invent_espacio: '123456789012' }], true],
+    ['espacios', 'num_invent_espacio', 37, 57, 'EDIT', [{ num_invent_espacio: 'ABCDEFGHIJKL' }], true],
+    ['espacios', 'num_invent_espacio', 37, 58, 'EDIT', [{ num_invent_espacio: 'A1B2D3E4F5G6' }], true],
+
+    ['espacios', 'num_ocupantes_max_espacio', 38, 59, 'EDIT', [{ num_ocupantes_max_espacio: '1001' }], 'num_ocupantes_max_espacio_max_value_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 38, 60, 'EDIT', [{ num_ocupantes_max_espacio: '1002' }], 'num_ocupantes_max_espacio_max_value_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 38, 61, 'EDIT', [{ num_ocupantes_max_espacio: '1003' }], 'num_ocupantes_max_espacio_max_value_KO'],
+
+    ['espacios', 'num_ocupantes_max_espacio', 39, 62, 'EDIT', [{ num_ocupantes_max_espacio: '1A' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 39, 63, 'EDIT', [{ num_ocupantes_max_espacio: '1_' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 39, 64, 'EDIT', [{ num_ocupantes_max_espacio: '1*' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 39, 65, 'EDIT', [{ num_ocupantes_max_espacio: '1+' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 39, 66, 'EDIT', [{ num_ocupantes_max_espacio: '1/' }], 'num_ocupantes_max_espacio_format_KO'],
+    ['espacios', 'num_ocupantes_max_espacio', 39, 67, 'EDIT', [{ num_ocupantes_max_espacio: '1-' }], 'num_ocupantes_max_espacio_format_KO'],
+
+    ['espacios', 'num_ocupantes_max_espacio', 40, 68, 'EDIT', [{ num_ocupantes_max_espacio: '0' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 40, 69, 'EDIT', [{ num_ocupantes_max_espacio: '1' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 40, 70, 'EDIT', [{ num_ocupantes_max_espacio: '2' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 40, 71, 'EDIT', [{ num_ocupantes_max_espacio: '998' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 40, 72, 'EDIT', [{ num_ocupantes_max_espacio: '999' }], true],
+    ['espacios', 'num_ocupantes_max_espacio', 40, 73, 'EDIT', [{ num_ocupantes_max_espacio: '1000' }], true],
+
+    // cat_espacio
+    ['espacios', 'cat_espacio', 41, 74, 'EDIT', [{ cat_espacio: '' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 41, 75, 'EDIT', [{ cat_espacio: 'Laboratorios' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 41, 76, 'EDIT', [{ cat_espacio: 'Deportes' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 41, 77, 'EDIT', [{ cat_espacio: 'Docencia ' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 41, 78, 'EDIT', [{ cat_espacio: '1' }], 'cat_espacio_valid_KO'],
+    ['espacios', 'cat_espacio', 41, 79, 'EDIT', [{ cat_espacio: 'Investigacion' }], 'cat_espacio_valid_KO'],
+
+    ['espacios', 'cat_espacio', 42, 80, 'EDIT', [{ cat_espacio: 'Docencia' }], true],
+    ['espacios', 'cat_espacio', 42, 81, 'EDIT', [{ cat_espacio: 'Investigación' }], true],
+    ['espacios', 'cat_espacio', 42, 82, 'EDIT', [{ cat_espacio: 'Administración' }], true],
+    ['espacios', 'cat_espacio', 42, 83, 'EDIT', [{ cat_espacio: 'Servicios externos' }], true],
+    ['espacios', 'cat_espacio', 42, 84, 'EDIT', [{ cat_espacio: 'Infraestructura' }], true]
+);
+
+let espacios_tests_files = Array();

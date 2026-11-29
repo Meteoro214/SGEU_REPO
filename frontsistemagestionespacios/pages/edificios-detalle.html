@@ -286,6 +286,7 @@
 
                     </section>
 
+
                     <!-- PLANTAS ASOCIADAS -->
                     <section class="building-detail-floors">
 
@@ -302,7 +303,7 @@
                             </div>
 
                             <!-- Estado vacío -->
-                            <div id="building-detail-floors-empty" class="building-detail-empty">
+                            <div id="building-detail-floors-empty" class="building-detail-empty" hidden>
                                 <span data-icon="layers" aria-hidden="true"></span>
 
                                 <h3 data-i18n="edificios.detail.noFloorsTitle">
@@ -312,15 +313,23 @@
                                 </p>
                             </div>
 
-                        </article>
+                            <!-- Plantas asociadas -->
+                            <div id="building-detail-floors-list" class="building-detail-floors-list"></div>
 
-                    </section>
-                    
-                </section>
-
-            </main>
-
+                            <!-- Error al cargar las plantas -->
+                            <p id="building-detail-floors-error" class="building-detail-message" role="alert" hidden>
+                            </p>
         </div>
+
+        </article>
+
+        </section>
+
+        </section>
+
+        </main>
+
+    </div>
 
     </div>
 

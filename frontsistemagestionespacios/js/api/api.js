@@ -30,12 +30,15 @@ async function apiPost(controlador, action, params = {}) {
     Object.entries(params).forEach(([clave, valor]) => {
 
         if (Array.isArray(valor)) {
-            valor.forEach(elemento => {
-                body.append(`${clave}[]`, elemento);
-            });
+            body.append(clave, JSON.stringify(valor));
 
         } else if (valor !== null && valor !== undefined) {
-            body.append(clave, valor);
+            body.append(
+                clave,
+                typeof valor === 'object'
+                    ? JSON.stringify(valor)
+                    : valor
+            );
         }
     });
 

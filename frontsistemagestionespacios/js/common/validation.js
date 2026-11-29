@@ -30,7 +30,20 @@ export const REGLAS_CAMPOS = {
         telefono_edificio: { min: 9, max: 9, regex: "^[0-9]{9}$", regexBusqueda: "^[0-9]{0,9}$" },
         anho_academico_edificio: { min: 9, max: 9, regex: "^(\\d{4})-(\\d{4})$", regexBusqueda: "^\\d{0,4}(-\\d{0,4})?$" }
     },
-    //TODO COMPLETAR A FUTURO
+    planta: {
+        nombre_planta: { min: 3, max: 100, regex: "^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .,'ºª/-]+$", regexBusqueda: null },
+        anho_academico_planta: { min: 9, max: 9, regex: "^(\\d{4})-(\\d{4})$", regexBusqueda: "^\\d{0,4}(-\\d{0,4})?$" },
+        superficie_total: { min: 1, max: 8, regex: "^\\d{1,5}(\\.\\d{1,2})?$", regexBusqueda: null },
+        superficie_usable: { min: 1, max: 8, regex: "^\\d{1,5}(\\.\\d{1,2})?$", regexBusqueda: null }
+    },
+    espacio: {
+        nom_espacio: { min: 3, max: 100, regex: "^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .,'ºª/-]+$", regexBusqueda: null },
+        superf_espacio: { min: 1, max: 8, regex: "^\\d{1,5}(\\.\\d{1,2})?$", regexBusqueda: null },
+        num_invent_espacio: { min: 12, max: 12, regex: "^[A-Za-z0-9]+$", regexBusqueda: null },
+        num_ocupantes_max: { min: 1, max: 3, regex: "^\\d+$", regexBusqueda: "^\\d*$" },
+        cat_espacio: { valores: [ "Docencia", "Investigación", "Administración", "Servicios externos", "Infraestructura" ] },        
+        anho_acad_espacio: { min: 9, max: 9, regex: "^(\\d{4})-(\\d{4})$", regexBusqueda: "^\\d{0,4}(-\\d{0,4})?$" }
+    }
 };
 
 // ============================================================
@@ -65,10 +78,14 @@ export function validarTexto(valor, { min = 0, max = Infinity, regex = null } = 
     return null;
 }
 
-
 export function validarTextoBusqueda(valor, { max = Infinity, regex = null } = {}) {
     if (valor.length > max) return 'max_size';
     if (regex && valor.length > 0 && !(new RegExp(regex).test(valor))) return 'format';
+    return null;
+}
+
+export function validarValorPermitido(valor, { valores = [] } = {}) {
+    if (!valores.includes(valor)) return 'format';
     return null;
 }
 

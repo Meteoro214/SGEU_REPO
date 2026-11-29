@@ -43,10 +43,10 @@
     "notifications": "Notifications",
     "administration": "Administration",
     "myProf": "My Profile",
-    "consulta":"Check and edit your personal data",
-    "closeSes":"Close Session",
-    "USUARIO_EDIT_DEF_KO":"Could not edit. Try again.",
-    "USUARIO_EDIT_PASS_KO":"Current password is not correct"
+    "consulta": "Check and edit your personal data",
+    "closeSes": "Close Session",
+    "USUARIO_EDIT_DEF_KO": "Could not edit. Try again.",
+    "USUARIO_EDIT_PASS_KO": "Current password is not correct"
   },
   "globalSearch": {
     "placeholder": "Search SGEU...",
@@ -56,13 +56,16 @@
     "error": "The search could not be completed.",
     "connectionError": "Error connecting to the server.",
     "groups": {
-        "users": "Users",
-        "faculties": "Faculties",
-        "buildings": "Buildings"
+      "users": "Users",
+      "faculties": "Faculties",
+      "buildings": "Buildings",
+      "floors": "Floors",
+      "spaces": "Spaces"
     },
     "types": {
-        "faculty": "Faculty",
-        "building": "Building"
+      "faculty": "Faculty",
+      "building": "Building",
+      "floor": "Floor"
     }
   },
   "publicWelcome": {
@@ -180,7 +183,7 @@
   },
   "usuarios": {
     "pageTitle": "Users and permissions | SGEU",
-    "pageDescription":"Check and manage users, profiles and permissions.",
+    "pageDescription": "Check and manage users, profiles and permissions.",
     "title": "Users and permissions",
     "description": "Manage system access and the scope of permissions.",
     "newUser": "New user",
@@ -264,7 +267,7 @@
       "deleteTitle": "Delete user",
       "deleteMessage": "Are you sure you want to permanently delete the record of {name}?",
       "deleteConfirm": "Delete",
-      "cancel": "Cancel", 
+      "cancel": "Cancel",
       "confirm": "Confirm"
     },
     "feedback": {
@@ -356,7 +359,7 @@
       "error": "The faculties could not be duplicated."
     },
     "validation": {
-      "nameMinSize": "The faculty name must contain at least 2 characters.",
+      "nameMinSize": "The faculty name must contain at least 3 characters.",
       "nameMaxSize": "The faculty name cannot exceed 100 characters.",
       "nameFormat": "The faculty name contains invalid characters.",
       "academicYearFormat": "Enter the academic year in YYYY-YYYY format.",
@@ -465,7 +468,8 @@
       "invalidData": "Check the building name and the academic year format (YYYY-YYYY).",
       "deleteRelatedSpaces": "The building cannot be deleted because it has associated spaces.",
       "noPermissionView": "You do not have permission to view this building.",
-      "noPermissionEdit": "You do not have permission to edit this building."
+      "noPermissionEdit": "You do not have permission to edit this building.",
+      "managerAlreadyAssigned": "The selected manager is already assigned to another building during this academic year. Please select another manager or review their assignments."
     },
     "detail": {
       "title": "Building details | SGEU",
@@ -504,18 +508,306 @@
       "yearRecent": "Target year must be later to most recent origin year."
     },
     "validation": {
-      "nameMinSize": "The building name must contain at least 2 characters.",
+      "nameMinSize": "The building name must contain at least 3 characters.",
       "nameMaxSize": "The building name cannot exceed 100 characters.",
       "nameFormat": "The building name contains invalid characters.",
-      "addressMinSize": "The address must contain at least 2 characters.",
+      "addressMinSize": "The address must contain at least 3 characters.",
       "addressMaxSize": "The address cannot exceed 255 characters.",
       "addressFormat": "The address contains invalid characters.",
       "phoneMinSize": "The phone number must contain at least 9 characters.",
-      "phoneMaxSize": "The phone number cannot exceed 15 characters.",
+      "phoneMaxSize": "The phone number cannot exceed 9 characters.",
       "phoneFormat": "Please enter a valid phone number.",
       "academicYearFormat": "Enter the academic year in YYYY-YYYY format.",
       "academicYearMin": "The academic year must start in current year or later.",
       "academicYearConsecutive": "The second year must immediately follow the first."
+    }
+  },
+  "plantas": {
+    "pageTitle": "Floors | SGEU",
+    "title": "Floor management",
+    "description": "View and manage the floors in the university buildings.",
+    "search": "Search floors",
+    "searchPlaceholder": "Search by floor or building name...",
+    "newButton": "New floor",
+    "countOne": "{count} floor",
+    "countMany": "{count} floors",
+    "filter": {
+      "allBuildings": "All buildings",
+      "building": "Building",
+      "academicYear": "Academic year",
+      "allYears": "All years",
+      "clearFilters": "Clear filters",
+      "applyFilters": "Apply filters"
+    },
+    "table": {
+      "id": "ID",
+      "building": "Building",
+      "name": "Floor",
+      "academicYear": "Academic year",
+      "actions": "Actions",
+      "buildingId": "Building ID"
+    },
+    "emptyTitle": "No floors",
+    "empty": "No floors found.",
+    "actions": {
+      "edit": "Edit floor",
+      "delete": "Delete floor"
+    },
+    "modal": {
+      "newTitle": "New floor",
+      "newDescription": "Enter the details of the new floor.",
+      "editTitle": "Edit floor",
+      "editDescription": "Modify the floor details. The assigned building cannot be changed."
+    },
+    "form": {
+      "selectBuilding": "Select a building",
+      "buildingAcademicYear": "Building academic year: {year}",
+      "id": "Floor ID",
+      "building": "Building",
+      "name": "Floor name",
+      "academicYear": "Academic year",
+      "academicYearPlaceholder": "2026-2027",
+      "totalSurface": "Total area (m²)",
+      "usableSurface": "Usable area (m²)",
+      "surface":"Area",
+      "idHelp": "Automatically generated identifier for the building.",
+      "buildingHelp": "The identifier and name of each building will be displayed.",
+      "academicYearHelp": "The academic year must match the selected building.",
+      "usableSurfaceHelp": "The usable area cannot exceed the total area."
+    },
+    "confirmations": {
+      "title": "Confirm action",
+      "deleteMessage": "Are you sure you want to delete the floor \"{name}\"?"
+    },
+    "messages": {
+      "created": "The floor was created successfully.",
+      "updated": "The floor was updated successfully.",
+      "deleted": "The floor was deleted successfully."
+    },
+    "errors": {
+      "load": "Could not load the floors.",
+      "save": "Could not save the floor. Check the data and try again.",
+      "invalidData": "Check the information you entered.",
+      "invalidBuilding": "Select a valid building.",
+      "noAssignedBuilding": "You do not have an assigned building.",
+      "noPermissionCreate": "You can only create floors in your assigned building.",
+      "noPermissionEdit": "You do not have permission to modify this floor.",
+      "buildingCannotChange": "The building assigned to a floor cannot be changed.",
+      "academicYearMismatch": "The floor's academic year must match the building's academic year.",
+      "deleteRelatedSpaces": "Could not delete the floor. Check whether it has associated spaces.",
+      "noPermissionView": "You do not have permission to view this floor."
+    },
+    "detail": {
+      "title": "Floor details",
+      "description": "View information and spaces associated with this floor.",
+      "invalidId": "The floor identifier is invalid.",
+      "editTitle": "Edit floor",
+      "editDescription": "Modify the floor details.",
+      "generalInformation": "General information",
+      "generalDescription": "Identifying information about the floor.",
+      "locationTitle": "Hierarchical location",
+      "locationDescription": "Relationship between this floor and its building.",
+      "buildingNode": "Building",
+      "floorNode": "Floor",
+      "spacesTitle": "Associated spaces",
+      "spacesDescription": "Spaces belonging to this floor.",
+      "noSpacesTitle": "No associated spaces",
+      "noSpacesDescription": "No spaces have been registered for this floor yet.",
+      "SpacesLoadError": "Could not load the spaces for the floor."
+    },
+    "validation": {
+      "nameRequired": "You must enter the floor name.",
+      "nameMinSize": "The name must contain at least 3 characters.",
+      "nameMaxSize": "The name cannot exceed 100 characters.",
+      "nameFormat": "The name contains invalid characters.",
+      "academicYearRequired": "You must enter the academic year.",
+      "academicYearFormat": "The academic year must follow the format YYYY-YYYY.",
+      "academicYearMin": "The academic year must start in current year or later.",
+      "academicYearConsecutive": "The second year must immediately follow the first.",
+      "totalSurfaceRequired": "You must enter the total area.",
+      "usableSurfaceRequired": "You must enter the usable area.",
+      "surfaceMin": "The area must be greater than zero.",
+      "surfaceMax": "The area exceeds the maximum allowed.",
+      "surfaceFormat": "Enter a valid area with up to two decimal places.",
+      "usableGreaterThanTotal": "The usable area cannot exceed the total area.",
+      "buildingRequired": "You must select a building.",
+      "academicYearBuilding": "The floor's academic year must match the building's academic year.",
+      "surfacePositive": "The area must be greater than zero.",
+      "usableSurfaceMax": "The usable area cannot exceed the total area."
+    }
+  },
+  "espacios": {
+    "pageTitle": "Spaces | SGEU",
+    "title": "Space management",
+    "description": "View and manage the spaces in university buildings.",
+    "newButton": "New space",
+    "search": "Search spaces",
+    "searchPlaceholder": "Search by name, building or floor...",
+    "countOne": "{count} space",
+    "countMany": "{count} spaces",
+    "filter": {
+      "building": "Building",
+      "allBuildings": "All buildings",
+      "floor": "Floor",
+      "allFloors": "All floors",
+      "category": "Category",
+      "allCategories": "All categories",
+      "academicYear": "Academic year",
+      "allYears": "All academic years",
+      "clearFilters": "Clear filters",
+      "applyFilters": "Apply filters"
+    },
+    "table": {
+      "id": "ID",
+      "buildingId": "Building ID",
+      "floorId": "Floor ID",
+      "name": "Space",
+      "building": "Building",
+      "floor": "Floor",
+      "category": "Category",
+      "academicYear": "Academic year",
+      "actions": "Actions"
+    },
+    "emptyTitle": "No spaces",
+    "empty": "No spaces were found.",
+    "actions": {
+      "view": "View space",
+      "edit": "Edit space",
+      "delete": "Delete space"
+    },
+    "modal": {
+      "newTitle": "New space",
+      "newDescription": "Enter the details of the new space.",
+      "editTitle": "Edit space",
+      "editDescription": "Modify the space details."
+    },
+    "form": {
+      "id": "Space ID",
+      "building": "Building",
+      "selectBuilding": "Select a building",
+      "floor": "Floor",
+      "selectFloor": "Select a floor",
+      "name": "Space name",
+      "category": "Category",
+      "selectCategory": "Select a category",
+      "academicYear": "Academic year",
+      "surface": "Area (m²)",
+      "inventory": "Inventory number",
+      "capacity": "Maximum number of occupants",
+      "faculty": "Faculty",
+      "selectFaculty": "Select a faculty",
+      "manager": "Responsible manager",
+      "selectManager": "Select a manager",
+      "noManager": "No manager assigned",
+      "noFaculty": "No faculty assigned",
+      "managerHelp":"Manager must be assigned to the building.",
+      "academicYearHelp": "The academic year must match the building and floor."
+    },
+    "confirmations": {
+      "title": "Confirm action",
+      "deleteMessage": "Are you sure you want to delete this space?"
+    },
+    "messages": {
+      "created": "The space was created successfully.",
+      "updated": "The space was updated successfully.",
+      "deleted": "The space was deleted successfully.",
+      "loading": "Loading spaces..."
+    },
+    "errors": {
+      "load": "Could not load the spaces.",
+      "save": "Could not save the changes.",
+      "invalidData": "Check the information you entered.",
+      "invalidBuilding": "Select a valid building.",
+      "invalidFloor": "Select a valid floor.",
+      "noPermission": "You do not have permission to manage this space.",
+      "noPermissionView": "You do not have permission to view this space.",
+      "noPermissionEdit": "You do not have permission to edit this space."
+    },
+    "detail": {
+      "title": "Space details",
+      "description": "View the complete information about the space.",
+      "invalidId": "The space identifier is invalid.",
+      "generalTitle": "General information",
+      "generalDescription": "Main space details.",
+      "locationTitle": "Location",
+      "locationDescription": "Location of the space within the building.",
+      "occupantsTitle": "Occupancy",
+      "occupantsDescription": "Information about occupants and their schedules.",
+      "editTitle": "Edit space",
+      "editDescription": "Modify the space details.",
+      "buildingNode": "Building",
+      "floorNode": "Floor",
+      "spaceNode": "Space",
+      "facultyNode":"Faculty",
+      "addOccupant": "Add occupant",
+      "noOccupantsTitle": "No registered occupants",
+      "noOccupantsDescription": "No occupancy records have been registered for this space yet.",
+      "occupantType": "Occupant type",
+      "occupantHours": "Occupancy hours",
+      "occupantDays": "Number of days",
+      "occupantFormTitle": "Manage occupancy",
+      "occupantFormDescription": "Add or modify the occupancy details.",
+      "loadCatalogError": "Could not load the records.",
+      "occupantTypesLoadError": "Could not load the occupant types.",
+      "loadError": "Could not load the space.",
+      "notFound": "The requested space could not be found.",
+      "unassigned": "Unassigned",
+      "assignedManager": "Assigned manager",
+      "selectFloor": "Select a floor",
+      "manager": "Manager",
+      "selectBuilding": "Select a building",
+      "selectBuildingAndFloor": "Select a building and a floor.",
+      "saveError": "Could not save the space.",
+      "saveOccupanciesError": "Could not save the occupancy records.",
+      "editOccupancy": "Edit occupancy",
+      "deleteOccupancy": "Delete occupancy",
+      "selectOccupantType": "Select an occupant type",
+      "invalidOccupantType": "Select a valid occupant type.",
+      "invalidOccupancyHours": "Enter valid hours (maximum two decimal places).",
+      "invalidOccupancyDays": "Enter a valid number of days.",
+      "occupantTypeRequired": "You must select an occupant type.",
+      "occupancyHoursRequired": "You must enter the occupancy hours.",
+      "occupancyDaysRequired": "You must enter the number of days.",
+      "capacityExceeded": "You cannot add more occupants. The maximum capacity is {capacity}.",
+      "saveOccupancyError": "Could not save the occupancy record.",
+      "deleteOccupancyConfirm": "Do you want to delete this occupancy record?",
+      "deleteOccupancyError": "Could not delete the occupancy record.",
+      "loadDetailError": "Could not load the space details.",
+      "maxCapacity":"Max Capacity",
+      "occupantTypes": {
+        "docente": "Teaching staff",
+        "investigador": "Researcher",
+        "externo": "External personnel",
+        "administracion": "Administrative staff"
+      }
+    },
+    "validation": {
+      "buildingRequired": "You must select a building.",
+      "buildingInvalid": "Select a valid building.",
+      "floorRequired": "You must select a floor.",
+      "floorInvalid": "Select a valid floor.",
+      "floorBuildingMismatch": "The selected floor does not belong to the selected building.",
+      "nameRequired": "You must enter the space name.",
+      "nameMinSize": "The space name must contain at least 3 characters.",
+      "nameMaxSize": "The space name cannot exceed 100 characters.",
+      "nameFormat": "The space name contains invalid characters.",
+      "categoryRequired": "You must select a category.",
+      "categoryInvalid": "Select a valid space category.",
+      "academicYearRequired": "You must enter the academic year.",
+      "academicYearFormat": "The academic year must follow the format YYYY-YYYY.",
+      "academicYearMismatch": "The space's academic year must match the selected floor and building.",
+      "surfaceRequired": "You must enter the area.",
+      "surfaceMin": "The area must be greater than zero.",
+      "surfaceMax": "The area exceeds the maximum allowed.",
+      "surfaceFormat": "Enter a valid area with up to two decimal places.",
+      "inventoryRequired": "You must enter the inventory number.",
+      "inventoryMinSize": "The inventory number must contain exactly 12 characters.",
+      "inventoryMaxSize": "The inventory number must contain exactly 12 characters.",
+      "inventoryFormat": "The inventory number can only contain letters and numbers.",
+      "capacityRequired": "You must enter the maximum occupancy.",
+      "capacityMin": "The maximum occupancy must be at least 1.",
+      "capacityMax": "The maximum occupancy must be at most 1000.",
+      "capacityFormat": "Enter a valid whole number."
     }
   },
   "tests": {
@@ -549,7 +841,9 @@
     "entities": {
       "usuario": "User",
       "facultades": "Faculty",
-      "edificios": "Building"
+      "edificios": "Building",
+      "planta": "Floor",
+      "espacio": "Space"
     }
   },
   "pages": {

@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", iniciarDetalleFacultad);
 
 let facultadActual = null;
 let claveErrorActual = null;
+let espaciosActuales = [];
 
 /* =========================================================
    INICIALIZACIÓN
@@ -32,6 +33,8 @@ function iniciarDetalleFacultad() {
 
     document.addEventListener("langChanged", () => {
         if (claveErrorActual) mostrarError(claveErrorActual);
+
+        renderizarEspaciosAsociados(espaciosActuales);
     });
     cargarDetalleFacultad();
 }
@@ -196,6 +199,8 @@ async function cargarDetalleFacultad() {
         facultadActual = facultad;
 
         renderizarDetalleFacultad(facultad);
+        
+        await cargarEspaciosFacultad(facultad.id_facultad);
 
     } catch (error) {
         console.error("Error al cargar el detalle de la facultad:", error);
@@ -205,6 +210,163 @@ async function cargarDetalleFacultad() {
             : "facultades.errors.load";
         mostrarError(mensaje);
     }
+}
+
+/* =========================================================
+   ESPACIOS ASOCIADOS
+========================================================= */
+
+async function cargarEspaciosFacultad(idFacultad) {
+    const lista = document.getElementById("faculty-detail-spaces-list");
+    const estadoVacio = document.getElementById("faculty-detail-spaces-empty");
+
+    if (!lista || !estadoVacio) return;
+
+    lista.innerHTML = "";
+    estadoVacio.hidden = true;
+
+    try {
+        const espacios = [];
+        const filasPorPagina = 25;
+        let empieza = 0;
+
+        while (true) {
+            const respuesta = await consultarAPI("espacio", "SEARCH", {
+                id_facultad: idFacultad,
+                empieza,
+                filaspagina: filasPorPagina
+            });
+
+            if (!respuesta || respuesta.ok === false) {
+                throw new Error(respuesta?.code || "ESPACIOS_LOAD_ERROR");
+            }
+
+            const registros = Array.isArray(respuesta.resource)
+                ? respuesta.resource
+                : [];
+
+            espacios.push(...registros);
+
+            if (registros.length < filasPorPagina) break;
+
+            empieza += filasPorPagina;
+        }
+
+        espaciosActuales = espacios;
+        renderizarEspaciosAsociados(espaciosActuales);
+
+    } catch (error) {
+        console.error("Error al cargar los espacios de la facultad:", error);
+
+        espaciosActuales = [];
+        lista.innerHTML = "";
+        estadoVacio.hidden = false;
+    }
+}
+
+function renderizarEspaciosAsociados(espacios) {
+    const lista = document.getElementById("faculty-detail-spaces-list");
+    const estadoVacio = document.getElementById("faculty-detail-spaces-empty");
+
+    if (!lista || !estadoVacio) return;
+
+    lista.innerHTML = "";
+
+    if (!Array.isArray(espacios) || espacios.length === 0) {
+        estadoVacio.hidden = false;
+        return;
+    }
+
+    estadoVacio.hidden = true;
+
+    espacios.forEach(espacio => {
+        const tarjeta = document.createElement("a");
+        tarjeta.className = "faculty-detail-space-card";
+        tarjeta.href = `espacios-detalle.html?id_espacio=${encodeURIComponent(espacio.id_espacio)}`;
+
+        const cabecera = document.createElement("div");
+        cabecera.className = "faculty-detail-space-card-header";
+
+        const icono = document.createElement("span");
+        icono.dataset.icon = "space";
+        icono.setAttribute("aria-hidden", "true");
+
+        const identificador = document.createElement("span");
+        identificador.className = "faculty-detail-space-id";
+        identificador.textContent = `ID: ${espacio.id_espacio ?? "—"}`;
+
+        cabecera.append(icono, identificador);
+
+        const nombre = document.createElement("h3");
+        nombre.textContent = espacio.nom_espacio || "—";
+
+        const categoria = document.createElement("p");
+        categoria.className = "faculty-detail-space-category";
+        categoria.textContent = espacio.cat_espacio || "—";
+
+        const datos = document.createElement("div");
+        datos.className = "faculty-detail-space-data";
+
+        datos.append(
+            crearDatoEspacioFacultad(
+                "Superficie",
+                formatearSuperficieEspacio(espacio.superf_espacio)
+            ),
+            crearDatoEspacioFacultad(
+                "Capacidad máxima",
+                espacio.num_ocupantes_max ?? "—"
+            )
+        );
+
+        const pie = document.createElement("div");
+        pie.className = "faculty-detail-space-card-footer";
+
+        const textoVer = document.createElement("span");
+        textoVer.textContent = "Ver detalles";
+
+        const flecha = document.createElement("span");
+        flecha.dataset.icon = "arrow";
+        flecha.setAttribute("aria-hidden", "true");
+
+        pie.append(textoVer, flecha);
+
+        tarjeta.append(cabecera, nombre, categoria, datos, pie);
+        lista.appendChild(tarjeta);
+    });
+
+    if (typeof window.renderIcons === "function") {
+        window.renderIcons();
+    }
+}
+
+function crearDatoEspacioFacultad(etiqueta, valor) {
+    const contenedor = document.createElement("div");
+    contenedor.className = "faculty-detail-space-data-item";
+
+    const titulo = document.createElement("span");
+    titulo.textContent = etiqueta;
+
+    const dato = document.createElement("strong");
+    dato.textContent = valor;
+
+    contenedor.append(titulo, dato);
+
+    return contenedor;
+}
+
+function formatearSuperficieEspacio(valor) {
+    if (valor === null || valor === undefined || valor === "") {
+        return "—";
+    }
+
+    const numero = Number(valor);
+
+    if (!Number.isFinite(numero)) return "—";
+
+    return `${numero.toLocaleString("es-ES", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })} m²`;
 }
 
 /* =========================================================

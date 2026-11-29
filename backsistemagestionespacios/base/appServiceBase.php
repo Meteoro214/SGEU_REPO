@@ -1,6 +1,7 @@
 <?php
 
-abstract class appServiceBase{
+abstract class appServiceBase
+{
 
 
 	public $listaAtributos = array();
@@ -11,14 +12,16 @@ abstract class appServiceBase{
 	private $default_page_size = 25;
 	public $valores;
 
-	function __construct(){
+	function __construct()
+	{
 
 		if (method_exists($this, 'inicializarRest')) {
 			$this->inicializarRest();
 		}
 	}
 
-	function verificarPermisos(){
+	function verificarPermisos()
+	{
 		$accion = $_POST['action'] ?? '';
 		$controlador = $_POST['controlador'] ?? '';
 
@@ -136,7 +139,144 @@ abstract class appServiceBase{
 			}
 		}
 
+		// Permisos específicos para la gestión de plantas.
+		if ($nombreFuncionalidad === 'PLANTA') {
+			if (
+				$idGrupoUsuario === 2 &&
+				in_array($accionNombre, ["ADD", 'EDIT', 'DELETE'])
+			) {
+				$idEdificio = isset($_POST['id_edificio'])
+					? intval($_POST['id_edificio'])
+					: 0;
+
+				if ($idEdificio <= 0 || $idUsuarioToken === null) {
+					return array(
+						'ok' => false,
+						'code' => 'ACCESO_DENEGADO_KO',
+						'message' => 'No tienes permiso para gestionar este edificio.'
+					);
+				}
+				// Comprobar que el gestor está asignado al edificio
+				// en el año académico correspondiente.
+				include_once './base/mapping.php';
+				$mapGestor = new mapping('gestor_edificio');
+				$sqlAsignacion = "
+				SELECT 1
+				FROM edificio e
+				INNER JOIN gestor_edificio ge
+					ON ge.id_edificio = e.id_edificio
+					AND ge.anho_acad_edificio = e.anho_acad_edificio
+				WHERE e.id_edificio = $idEdificio
+					AND ge.id_usuario = $idUsuarioToken
+				LIMIT 1
+			";
+
+				$resultadoAsignacion = $mapGestor->lanzarqueryconresults(
+					$sqlAsignacion
+				);
+
+				if (!$resultadoAsignacion['ok']) {
+					return array(
+						'ok' => false,
+						'code' => 'ERROR_VERIFICAR_ASIGNACION_KO',
+						'message' => 'No se pudo comprobar la asignación del gestor.'
+					);
+				}
+
+				if (empty($resultadoAsignacion['resource'])) {
+					return array(
+						'ok' => false,
+						'code' => 'ACCESO_DENEGADO_KO',
+						'message' => 'No tienes asignado este edificio.'
+					);
+				}
+				$accionNombre = 'MANAGE';
+			}
+		}
+
 		//todo Permisos específicos para la gestión de espacios.
+
+		// Permisos específicos para la gestión de espacios.
+		if ($nombreFuncionalidad === 'ESPACIO') {
+
+			// La consulta del catálogo utiliza el permiso SEARCH de ESPACIO.
+			if ($accionNombre === 'SEARCH_TIPOS_OCUPANTE') {
+				$accionNombre = 'SEARCH';
+			}
+
+			// Solo ADMIN puede crear espacios.
+			if ($accionNombre === 'ADD' && $idGrupoUsuario !== 1) {
+				return array(
+					'ok' => false,
+					'code' => 'ACCESO_DENEGADO_KO',
+					'message' => 'Solo el administrador puede crear espacios.'
+				);
+			}
+
+			// EDIT y DELETE: solo ADMIN o el gestor responsable.
+			if (in_array($accionNombre, ['EDIT', 'DELETE'])) {
+
+				// Los usuarios que no sean ADMIN ni GESTOR no pueden gestionar espacios.
+				if (!in_array($idGrupoUsuario, [1, 2])) {
+					return array(
+						'ok' => false,
+						'code' => 'ACCESO_DENEGADO_KO',
+						'message' => 'No tienes permiso para gestionar espacios.'
+					);
+				}
+
+				// ADMIN conserva sus permisos generales.
+				if ($idGrupoUsuario === 2) {
+
+					$idEspacio = isset($_POST['id_espacio'])
+						? intval($_POST['id_espacio'])
+						: 0;
+
+					if ($idEspacio <= 0 || $idUsuarioToken === null) {
+						return array(
+							'ok' => false,
+							'code' => 'ACCESO_DENEGADO_KO',
+							'message' => 'No se ha indicado un espacio válido.'
+						);
+					}
+
+					include_once './base/mapping.php';
+
+					$mapEspacio = new mapping('espacio');
+
+					$sqlEspacio = "
+                SELECT id_espacio
+                FROM espacio
+                WHERE id_espacio = $idEspacio
+                  AND id_gestor = $idUsuarioToken
+                LIMIT 1
+            ";
+
+					$resultadoEspacio = $mapEspacio->lanzarqueryconresults(
+						$sqlEspacio
+					);
+
+					if (!$resultadoEspacio['ok']) {
+						return array(
+							'ok' => false,
+							'code' => 'ERROR_VERIFICAR_ASIGNACION_KO',
+							'message' => 'No se pudo comprobar la asignación del espacio.'
+						);
+					}
+
+					if (empty($resultadoEspacio['resource'])) {
+						return array(
+							'ok' => false,
+							'code' => 'ACCESO_DENEGADO_KO',
+							'message' => 'No tienes asignado este espacio.'
+						);
+					}
+
+					// El gestor necesita el permiso MANAGE para ESPACIO.
+					$accionNombre = 'MANAGE';
+				}
+			}
+		}
 
 
 		include_once './base/mapping.php';
@@ -147,8 +287,8 @@ abstract class appServiceBase{
             JOIN accion a ON tp.id_accion = a.id_accion
             JOIN funcionalidad f ON tp.id_func = f.id_func
             WHERE tp.id_grupo = {$idGrupoUsuario}
-              AND a.nom_accion = '".addslashes($accionNombre)."'
-              AND f.nom_func = '".addslashes($nombreFuncionalidad)."'
+              AND a.nom_accion = '" . addslashes($accionNombre) . "'
+              AND f.nom_func = '" . addslashes($nombreFuncionalidad) . "'
             LIMIT 1";
 
 		$resultadoPermiso = $mapPermiso->lanzarqueryconresults($sql);
@@ -167,7 +307,8 @@ abstract class appServiceBase{
 
 	}
 
-	function ejecutar($skip = false){
+	function ejecutar($skip = false)
+	{
 
 		$permisoValido = $this->verificarPermisos();
 		if ($skip === false and $permisoValido !== true) {
@@ -203,10 +344,11 @@ abstract class appServiceBase{
 	 * @param mixed $entidad
 	 * @return object
 	 */
-	function crearModelOne($entidad){
+	function crearModelOne($entidad)
+	{
 		$entidadbase = $entidad;
-		include_once './app/'.$entidadbase.'/'.$entidadbase.'_MODEL.php';
-		$entidadbase = $entidadbase.'_MODEL';
+		include_once './app/' . $entidadbase . '/' . $entidadbase . '_MODEL.php';
+		$entidadbase = $entidadbase . '_MODEL';
 		$this->entidad = new $entidadbase;
 		if (isset($this->listaAtributos)) {
 			$this->rellenaModel($this->entidad, $this->listaAtributos, $this->listaAtributosSelect);
@@ -214,7 +356,8 @@ abstract class appServiceBase{
 		return $this->entidad;
 	}
 
-	function rellenaModel(&$obj_entidad, $listaAtributos, $listaAtributosSelect){
+	function rellenaModel(&$obj_entidad, $listaAtributos, $listaAtributosSelect)
+	{
 
 		$objeto = $obj_entidad;
 
@@ -260,15 +403,16 @@ abstract class appServiceBase{
 	/**
 	 * Para ADD EDIT o DELETE, comprueba los valores que no sean nulos
 	 */
-	function comprobarnulos(){
+	function comprobarnulos()
+	{
 
-		if (($_POST['action'] == 'SEARCH') || ($_POST['action'] == 'SEARCH_BY')|| ($_POST['action'] == 'GLOBAL_SEARCH')) {
+		if (in_array($_POST['action'], ['SEARCH', 'SEARCH_BY', 'GLOBAL_SEARCH', 'SEARCH_TIPOS_OCUPANTE'])) {
 		} else {
 			if (isset($this->notnull)) {
 				foreach ($this->notnull[$_POST['action']] as $atributo) {
 					if ((!isset($_POST[$atributo])) || (strlen($_POST[$atributo]) == 0)) {
 						$respuesta['ok'] = false;
-						$respuesta['code'] = $atributo.'_ES_NULO_KO';
+						$respuesta['code'] = $atributo . '_ES_NULO_KO';
 						return $respuesta;
 					}
 				}
@@ -279,7 +423,8 @@ abstract class appServiceBase{
 
 	}
 
-	function reactivarRegistro($campoActivo){
+	function reactivarRegistro($campoActivo)
+	{
 		$this->modelo->foraneas = [];
 		$resultado = $this->modelo->SEARCH_BY();
 
@@ -296,7 +441,7 @@ abstract class appServiceBase{
 		$tabla = $this->modelo->tabla;
 		$condiciones = array();
 		foreach ($this->modelo->clave as $pk) {
-			$condiciones[] = "`{$pk}` = ".intval($this->modelo->valores[$pk]);
+			$condiciones[] = "`{$pk}` = " . intval($this->modelo->valores[$pk]);
 		}
 		$where = implode(' AND ', $condiciones);
 		$set = "`{$campoActivo}` = 1";
@@ -308,17 +453,18 @@ abstract class appServiceBase{
 		return $res;
 	}
 
-	function obtenerDatosToken() {
+	function obtenerDatosToken()
+	{
 		include_once './base/JWT/token.php';
 		$token = isset($_POST['token']) ? $_POST['token'] : '';
 
-        if (empty($token)) {
-            return array(
-                'ok' => false,
-                'code' => 'TOKEN_KO',
-                'message' => 'No se ha proporcionado un token de autenticación.'
-            );
-        }
+		if (empty($token)) {
+			return array(
+				'ok' => false,
+				'code' => 'TOKEN_KO',
+				'message' => 'No se ha proporcionado un token de autenticación.'
+			);
+		}
 
 		try {
 			$payload = MiToken::devuelveToken($token);
@@ -327,24 +473,24 @@ abstract class appServiceBase{
 				!isset($payload->data->id_grupo) ||
 				!isset($payload->data->id_usuario)
 			) {
-                return array(
-                    'ok' => false,
-                    'code' => 'TOKEN_INVALIDO_KO',
-                    'message' => 'El token no contiene los datos necesarios.'
-                );
+				return array(
+					'ok' => false,
+					'code' => 'TOKEN_INVALIDO_KO',
+					'message' => 'El token no contiene los datos necesarios.'
+				);
 			}
 
 			return array(
-                'ok' => true,
-                'data' => $payload->data
-            );
+				'ok' => true,
+				'data' => $payload->data
+			);
 
 		} catch (Throwable $e) {
-            return array(
-                'ok' => false,
-                'code' => 'TOKEN_INVALIDO_KO',
-                'message' => 'El token no es válido o ha caducado.'
-            );
+			return array(
+				'ok' => false,
+				'code' => 'TOKEN_INVALIDO_KO',
+				'message' => 'El token no es válido o ha caducado.'
+			);
 		}
 	}
 

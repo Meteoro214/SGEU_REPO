@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="plantas.detail.title"></title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components/app-layout.css">
+    <link rel="stylesheet" href="../css/pages/plantas-detalle.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Scripts comunes -->
+    <script type="module" src="../js/common/navigation.js" defer></script>
+    <script src="../js/common/icons.js" defer></script>
+
+    <!-- Internacionalización -->
+    <script type="module" src="../js/i18n/i18n.js"></script>
+
+    <!-- Lógica del detalle -->
+    <script type="module" src="../js/modules/plantas-detalle.js" defer></script>
+</head>
+
+<body data-page="plantas">
+
+    <div class="app-layout">
+
+        <aside class="app-sidebar" id="app-sidebar"></aside>
+
+        <div class="app-main">
+
+            <header class="app-topbar"></header>
+
+            <main class="app-content plant-detail-page">
+
+                <!-- CABECERA -->
+
+                <section class="plant-detail-header">
+
+                    <div class="plant-detail-header-info">
+
+                        <nav class="breadcrumb" aria-label="Ruta de navegación">
+                            <ol>
+                                <li>
+                                    <a href="bienvenida.html" data-i18n="common.appName"></a>
+                                </li>
+
+                                <li>
+                                    <span data-icon="chevron" aria-hidden="true"></span>
+                                    <a href="plantas.html" data-i18n="plantas.title">
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <span data-icon="chevron" aria-hidden="true"></span>
+                                    <span id="plant-detail-breadcrumb" aria-current="page">
+                                        —
+                                    </span>
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <div class="plant-detail-title-wrapper">
+
+                            <div class="plant-detail-title-icon">
+                                <span data-icon="layers" aria-hidden="true"></span>
+                            </div>
+
+                            <div class="plant-detail-title-text">
+                                <h1 id="plant-detail-name">
+                                </h1>
+
+                                <p data-i18n="plantas.detail.description">
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="plant-detail-header-actions">
+
+                        <a href="plantas.html" id="plant-detail-back" class="btn">
+                            <span data-icon="arrow" aria-hidden="true"></span>
+                            <span data-i18n="common.back"></span>
+                        </a>
+
+                        <button type="button" id="plant-detail-edit" class="btn btn-primary" hidden>
+                            <span data-icon="edit" aria-hidden="true"></span>
+                            <span data-i18n="common.edit"></span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MENSAJES -->
+
+                <p id="plant-detail-message" class="plant-detail-message" role="status" aria-live="polite" hidden></p>
+
+
+                <!-- FORMULARIO DE EDICIÓN -->
+
+                <section id="plant-detail-edit-section" class="plant-detail-edit-section" hidden>
+
+                    <article class="plant-detail-card">
+
+                        <div class="plant-detail-card-header">
+                            <div>
+                                <h2 data-i18n="plantas.detail.editTitle">
+                                </h2>
+
+                                <p data-i18n="plantas.detail.editDescription">
+                                </p>
+                            </div>
+                        </div>
+
+                        <form id="plant-detail-edit-form" class="plant-detail-form" novalidate>
+
+                            <input type="hidden" id="plant-detail-edit-building-id">
+
+                            <input type="hidden" id="plant-detail-edit-plant-id">
+
+                            <div class="plant-detail-form-grid">
+
+                                <!-- ID PLANTA -->
+
+                                <div class="plant-detail-form-group">
+                                    <label for="plant-detail-edit-id-display" data-i18n="plantas.form.id">
+                                        ID de planta
+                                    </label>
+
+                                    <input type="text" id="plant-detail-edit-id-display" disabled>
+                                </div>
+
+
+                                <!-- EDIFICIO -->
+
+                                <div class="plant-detail-form-group">
+                                    <label for="plant-detail-edit-building" data-i18n="plantas.form.building">
+                                        Edificio
+                                    </label>
+
+                                    <input type="text" id="plant-detail-edit-building" disabled>
+                                </div>
+
+
+                                <!-- NOMBRE -->
+
+                                <div class="plant-detail-form-group">
+                                    <label for="plant-detail-edit-name" data-i18n="plantas.form.name">
+                                        Nombre de la planta
+                                    </label>
+
+                                    <input type="text" id="plant-detail-edit-name" maxlength="100" autocomplete="off">
+                                </div>
+
+
+                                <!-- AÑO ACADÉMICO -->
+
+                                <div class="plant-detail-form-group">
+                                    <label for="plant-detail-edit-year" data-i18n="plantas.form.academicYear">
+                                        Año académico
+                                    </label>
+
+                                    <input type="text" id="plant-detail-edit-year" maxlength="9" placeholder="2026-2027"
+                                        data-i18n-ph="plantas.form.academicYearPlaceholder" pattern="[0-9]{4}-[0-9]{4}"
+                                        disabled>
+                                </div>
+
+
+                                <!-- SUPERFICIE TOTAL -->
+
+                                <div class="plant-detail-form-group">
+                                    <label for="plant-detail-edit-total-surface" data-i18n="plantas.form.totalSurface">
+                                        Superficie total (m²)
+                                    </label>
+
+                                    <input type="number" id="plant-detail-edit-total-surface" min="0" max="99999.99"
+                                        step="0.01">
+                                </div>
+
+
+                                <!-- SUPERFICIE ÚTIL -->
+
+                                <div class="plant-detail-form-group">
+                                    <label for="plant-detail-edit-usable-surface"
+                                        data-i18n="plantas.form.usableSurface">
+                                        Superficie útil (m²)
+                                    </label>
+
+                                    <input type="number" id="plant-detail-edit-usable-surface" min="0" max="99999.99"
+                                        step="0.01">
+                                </div>
+
+                            </div>
+
+                            <p id="plant-detail-edit-message" class="plant-detail-message" role="alert"
+                                aria-live="assertive" hidden></p>
+
+                            <div class="plant-detail-form-actions">
+
+                                <button type="button" id="plant-detail-edit-cancel" class="btn">
+                                    <span data-i18n="common.cancel">
+                                    </span>
+                                </button>
+
+                                <button type="submit" id="plant-detail-edit-save" class="btn btn-primary">
+                                    <span data-i18n="common.saveChanges">
+                                    </span>
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </article>
+
+                </section>
+
+
+                <!-- CONTENIDO DEL DETALLE -->
+
+                <section id="plant-detail-content" hidden>
+
+                    <!-- INFORMACIÓN GENERAL Y MAPA CONCEPTUAL -->
+
+                    <section class="plant-detail-overview">
+
+                        <!-- INFORMACIÓN GENERAL -->
+
+                        <article class="plant-detail-card plant-detail-information">
+
+                            <div class="plant-detail-card-header">
+                                <div>
+                                    <h2 data-i18n="plantas.detail.generalInformation">
+                                        Información general
+                                    </h2>
+
+                                    <p data-i18n="plantas.detail.generalDescription">
+                                        Datos identificativos de la planta.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="plant-detail-card-body">
+
+                                <div class="plant-detail-row">
+                                    <span data-i18n="plantas.form.id">
+                                        ID de planta
+                                    </span>
+                                    <strong id="plant-detail-id">—</strong>
+                                </div>
+
+                                <div class="plant-detail-row">
+                                    <span data-i18n="plantas.form.name">
+                                        Nombre de la planta
+                                    </span>
+                                    <strong id="plant-detail-name-value">—</strong>
+                                </div>
+
+                                <div class="plant-detail-row">
+                                    <span data-i18n="plantas.form.building">
+                                        Edificio
+                                    </span>
+                                    <strong id="plant-detail-building">—</strong>
+                                </div>
+
+                                <div class="plant-detail-row">
+                                    <span data-i18n="plantas.form.academicYear">
+                                        Año académico
+                                    </span>
+                                    <strong id="plant-detail-academic-year">—</strong>
+                                </div>
+
+                                <div class="plant-detail-row">
+                                    <span data-i18n="plantas.form.totalSurface">
+                                        Superficie total
+                                    </span>
+                                    <strong id="plant-detail-total-surface">—</strong>
+                                </div>
+
+                                <div class="plant-detail-row">
+                                    <span data-i18n="plantas.form.usableSurface">
+                                        Superficie útil
+                                    </span>
+                                    <strong id="plant-detail-usable-surface">—</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- MAPA CONCEPTUAL -->
+
+                        <article class="plant-detail-card plant-detail-map">
+
+                            <div class="plant-detail-card-header">
+                                <div>
+                                    <h2 data-i18n="plantas.detail.locationTitle">
+                                        Ubicación jerárquica
+                                    </h2>
+
+                                    <p data-i18n="plantas.detail.locationDescription">
+                                        Relación de esta planta con su edificio.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="plant-detail-map-body">
+
+                                <div class="plant-detail-map-node building-node">
+                                    <span data-icon="building" aria-hidden="true"></span>
+
+                                    <div>
+                                        <small data-i18n="plantas.detail.buildingNode">Edificio</small>
+                                        <strong id="plant-detail-map-building">—</strong>
+                                        <span>ID: <small id="plant-detail-map-building-id">—</small></span>
+                                    </div>
+                                </div>
+
+                                <div class="plant-detail-map-connector">
+                                    <span data-icon="arrowDown" aria-hidden="true"></span>
+                                </div>
+
+                                <div class="plant-detail-map-node floor-node">
+                                    <span data-icon="layers" aria-hidden="true"></span>
+
+                                    <div>
+                                        <small data-i18n="plantas.detail.floorNode">Planta</small>
+                                        <strong id="plant-detail-map-plant">—</strong>
+                                        <span>ID: <small id="plant-detail-map-plant-id">—</small></span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </section>
+
+
+                    <!-- ESPACIOS ASOCIADOS -->
+
+                    <section class="plant-detail-spaces">
+
+                        <article class="plant-detail-card">
+
+                            <div class="plant-detail-card-header">
+                                <div>
+                                    <h2 data-i18n="plantas.detail.spacesTitle"></h2>
+                                    <p data-i18n="plantas.detail.spacesDescription"></p>
+                                </div>
+                            </div>
+
+                            <div id="plant-detail-spaces-empty" class="plant-detail-empty" hidden>
+                                <span data-icon="space" aria-hidden="true"></span>
+
+                                <h3 data-i18n="plantas.detail.noSpacesTitle"></h3>
+
+                                <p data-i18n="plantas.detail.noSpacesDescription"></p>
+                            </div>
+
+                            <div id="plant-detail-spaces-list" class="plant-detail-spaces-list"></div>
+
+                        </article>
+
+                    </section>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

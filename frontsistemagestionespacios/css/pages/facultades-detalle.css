@@ -85,6 +85,140 @@
     margin-top: 3%;
 }
 
+/* =========================================================
+   ESPACIOS ASOCIADOS - TARJETAS CLICABLES
+========================================================= */
+
+.faculty-detail-spaces-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    padding: 24px;
+}
+
+.faculty-detail-space-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+    color: var(--text-primary);
+    text-decoration: none;
+    background: var(--surface, #fff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.faculty-detail-space-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color, #194878);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.faculty-detail-space-card:focus-visible {
+    outline: 3px solid var(--primary-color, #194878);
+    outline-offset: 3px;
+}
+
+.faculty-detail-space-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.faculty-detail-space-card-header [data-icon="space"] {
+    display: flex;
+    color: var(--primary-color, #194878);
+}
+
+.faculty-detail-space-card-header svg {
+    width: 23px;
+    height: 23px;
+}
+
+.faculty-detail-space-id {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.faculty-detail-space-card h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.faculty-detail-space-category {
+    margin: -10px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.faculty-detail-space-data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.faculty-detail-space-data-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px;
+    background: var(--surface-secondary);
+    border-radius: 8px;
+}
+
+.faculty-detail-space-data-item span {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+.faculty-detail-space-data-item strong {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.faculty-detail-space-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    color: var(--primary-color, #194878);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.faculty-detail-space-card-footer svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 480px) {
+    .faculty-detail-spaces-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .faculty-detail-space-card {
+        padding: 18px;
+    }
+}
 
 /* =========================================
    CABECERA AZUL DEL DETALLE DE FACULTAD

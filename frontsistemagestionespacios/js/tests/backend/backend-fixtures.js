@@ -210,6 +210,211 @@ async function prepararFixtures(nombreEntidad) {
 
     }
 
+    // creacion de plantas qa
+    let planta = null;
+    let plantas = null;
+
+    if (nombreEntidad === 'planta') {
+        const sufijoPlanta = sufijo(6);
+
+        // Las plantas necesitan edificios QA propios.
+        // Se crean dos para poder probar también búsquedas y cursos distintos.
+        const edificio1 = {
+            nombre: `QA Edificio Planta 1 ${sufijoPlanta}`,
+            anho: '2026-2027'
+        };
+
+        edificio1.id = await crear('edificio', {
+            nom_edificio: edificio1.nombre,
+            dir_edificio: 'Dirección QA Planta 1',
+            tel_edificio: '986123451',
+            anho_acad_edificio: edificio1.anho
+        });
+
+        const edificio2 = {
+            nombre: `QA Edificio Planta 2 ${sufijoPlanta}`,
+            anho: '2027-2028'
+        };
+
+        edificio2.id = await crear('edificio', {
+            nom_edificio: edificio2.nombre,
+            dir_edificio: 'Dirección QA Planta 2',
+            tel_edificio: '986123452',
+            anho_acad_edificio: edificio2.anho
+        });
+
+        if (!edificio1.id || !edificio2.id) {
+            throw new Error('No se pudieron crear los edificios QA para las plantas');
+        }
+
+        // Cada planta debe tener el mismo curso académico que su edificio.
+        const crearPlantaQA = async (nombre, edificio) => {
+            const id = await crear('planta', {
+                id_edificio: edificio.id,
+                nom_planta: nombre,
+                superf_total: '500',
+                superf_usable: '450',
+                anho_acad_planta: edificio.anho
+            });
+
+            if (!id) {
+                throw new Error(`No se pudo crear la planta QA: ${nombre}`);
+            }
+
+            return {
+                id_edificio: edificio.id,
+                id_planta: id,
+                nombre,
+                anho: edificio.anho
+            };
+        };
+
+        const planta1 = await crearPlantaQA(
+            `QA Planta EDIT ${sufijoPlanta}`,
+            edificio1
+        );
+
+        const planta2 = await crearPlantaQA(
+            `QA Planta SEARCH ${sufijoPlanta}`,
+            edificio1
+        );
+
+        const plantaDelete = await crearPlantaQA(
+            `QA Planta DELETE ${sufijoPlanta}`,
+            edificio1
+        );
+
+        planta = planta1;
+
+        plantas = {
+            primera: planta1,
+            segunda: planta2,
+            delete: plantaDelete
+        };
+
+        edificios = {
+            primera: edificio1,
+            segunda: edificio2
+        };
+    }
+
+
+    // Creación de fixtures QA para espacios.
+    let espacio = null;
+    let espacios = null;
+    let edificioEspacio = null;
+    let plantaEspacio = null;
+    let facultadEspacio = null;
+
+    if (nombreEntidad === 'espacio') {
+        const sufijoEspacio = sufijo(6);
+
+        // Crear facultad QA.
+        facultadEspacio = {
+            nombre: `QA Facultad Espacio ${sufijoEspacio}`,
+            anho: '2026-2027'
+        };
+
+        facultadEspacio.id = await crear('facultad', {
+            nom_facultad: facultadEspacio.nombre,
+            anho_acad_facultad: facultadEspacio.anho
+        });
+
+        // Crear edificio QA.
+        edificioEspacio = {
+            nombre: `QA Edificio Espacio ${sufijoEspacio}`,
+            anho: '2026-2027'
+        };
+
+        edificioEspacio.id = await crear('edificio', {
+            nom_edificio: edificioEspacio.nombre,
+            dir_edificio: 'Dirección QA Espacios',
+            tel_edificio: '986123456',
+            anho_acad_edificio: edificioEspacio.anho
+        });
+
+        if (!facultadEspacio.id || !edificioEspacio.id) {
+            throw new Error('No se pudieron crear las fixtures de facultad o edificio para espacios');
+        }
+
+        // Crear planta QA.
+        const idPlanta = await crear('planta', {
+            id_edificio: edificioEspacio.id,
+            nom_planta: `QA Planta Espacios ${sufijoEspacio}`,
+            superf_total: '500',
+            superf_usable: '450',
+            anho_acad_planta: edificioEspacio.anho
+        });
+
+        if (!idPlanta) {
+            throw new Error('No se pudo crear la planta QA para espacios');
+        }
+
+        plantaEspacio = {
+            id_edificio: edificioEspacio.id,
+            id_planta: idPlanta,
+            anho: edificioEspacio.anho
+        };
+
+        // Crear espacios independientes para EDIT, SEARCH y DELETE.
+        const crearEspacioQA = async (nombre, inventario, idFacultad = null) => {
+            const payload = {
+                nom_espacio: nombre,
+                superf_espacio: 10,
+                num_invent_espacio: inventario,
+                num_ocupantes_max: 10,
+                cat_espacio: 'Aula',
+                anho_acad_espacio: plantaEspacio.anho,
+                id_edificio: plantaEspacio.id_edificio,
+                id_planta: plantaEspacio.id_planta,
+                ocupaciones: []
+            };
+
+            if (idFacultad !== null) {
+                payload.id_facultad = idFacultad;
+            }
+
+            const id = await crear('espacio', payload);
+
+            if (!id) {
+                throw new Error(`No se pudo crear el espacio QA: ${nombre}`);
+            }
+
+            return {
+                id,
+                nombre,
+                inventario,
+                categoria: 'Aula',
+                id_facultad: idFacultad
+            };
+        };
+
+        const espacio1 = await crearEspacioQA(
+            `QA Espacio EDIT ${sufijoEspacio}`,
+            `QA-EDIT-${sufijoEspacio}`
+        );
+
+        const espacio2 = await crearEspacioQA(
+            `QA Espacio SEARCH ${sufijoEspacio}`,
+            `QA-SEARCH-${sufijoEspacio}`,
+            facultadEspacio.id
+        );
+
+        const espacioDelete = await crearEspacioQA(
+            `QA Espacio DELETE ${sufijoEspacio}`,
+            `QA-DELETE-${sufijoEspacio}`
+        );
+
+        espacio = espacio1;
+
+        espacios = {
+            primera: espacio1,
+            segunda: espacio2,
+            delete: espacioDelete
+        };
+    }
+
+
     return {
         idGrupo: grupos.gestor,
         grupos,
@@ -221,6 +426,13 @@ async function prepararFixtures(nombreEntidad) {
         facultades,
         edificio,
         edificios,
+        planta,
+        plantas,
+        espacio,
+        espacios,
+        edificioEspacio,
+        plantaEspacio,
+        facultadEspacio,
         emailUsuarioRechazar,
         idAccion,
         idFuncionalidad,
@@ -269,6 +481,26 @@ function payloadValido(entidad, fx, accion) {
                 tel_edificio: '986123456',
                 anho_acad_edificio: '2026-2027'
             };
+        case 'planta':
+            return {
+                id_edificio: fx.edificios.primera.id,
+                nom_planta: 'QA Planta ' + sufijo(6),
+                superf_total: '500',
+                superf_usable: '450',
+                anho_acad_planta: fx.edificios.primera.anho
+            };
+        case 'espacio':
+            return {
+                nom_espacio: 'QA Espacio ' + sufijo(6),
+                superf_espacio: 10,
+                num_invent_espacio: 'QA-' + sufijo(8),
+                num_ocupantes_max: 10,
+                cat_espacio: 'Aula',
+                anho_acad_espacio: fx.plantaEspacio.anho,
+                id_edificio: fx.plantaEspacio.id_edificio,
+                id_planta: fx.plantaEspacio.id_planta,
+                ocupaciones: []
+            };
         default:
             return {};
     }
@@ -290,6 +522,19 @@ function idPrincipalPayload(entidad, fx, accion) {
         case 'tiene_permiso': return { ...fx.idPermiso };
         case 'facultad': return { id_facultad: fx.facultad.id };
         case 'edificio': return { id_edificio: fx.edificio.id };
+        case 'planta': {
+            const objetivo = accion === 'DELETE'
+                ? fx.plantas.delete
+                : fx.plantas.primera;
+            return { id_edificio: objetivo.id_edificio, id_planta: objetivo.id_planta };
+        }        
+        case 'espacio': {
+            const objetivo = accion === 'DELETE'
+                ? fx.espacios.delete
+                : fx.espacios.primera;
+
+            return { id_espacio: objetivo.id };
+        }
         default: return {};
     }
 }
@@ -324,6 +569,19 @@ function claveFilaCreada(entidad, payload, idBackend) {
             return {
                 tabla: entidad,
                 valores: { id_edificio: idBackend }
+            };
+        case 'planta':
+            return {
+                tabla: entidad,
+                valores: {
+                    id_edificio: payload.id_edificio,
+                    id_planta: idBackend
+                }
+            };
+        case 'espacio':
+            return {
+                tabla: entidad,
+                valores: { id_espacio: idBackend }
             };
         default: return null;
     }
@@ -394,11 +652,26 @@ async function compararConBackend(nombreEntidad, accion, fixtures, overrides, re
         }
         // Resolver identificadores de edificios QA utilizados directamente.
         if (overridesResueltos.id_edificio === '__FIXTURE_ID_EDIFICIO_1__') {
-            overridesResueltos.id_edificio = fixtures.edificios.primera.id;
+            overridesResueltos.id_edificio = fixtures.plantaEspacio
+                ? fixtures.plantaEspacio.id_edificio
+                : fixtures.edificios.primera.id;
         } else if (overridesResueltos.id_edificio === '__FIXTURE_ID_EDIFICIO_2__') {
             overridesResueltos.id_edificio = fixtures.edificios.segunda.id;
         }
+        // Resolver identificadores y valores de las fixtures de espacios.
+        if (overridesResueltos.id_facultad === '__FIXTURE_ID_FACULTAD_1__') {
+            overridesResueltos.id_facultad = fixtures.facultadEspacio.id;
+        }
+
+        if (overridesResueltos.id_planta === '__FIXTURE_ID_PLANTA_1__') {
+            overridesResueltos.id_planta = fixtures.plantaEspacio.id_planta;
+        }
+
+        if (overridesResueltos.cat_espacio === '__FIXTURE_CAT_ESPACIO__') {
+            overridesResueltos.cat_espacio = 'Aula';
+        }
         // Resolver nombre y curso de los edificios QA.
+
         if (overridesResueltos.nom_edificio === '__FIXTURE_NOM_EDIFICIO_1__') {
             overridesResueltos.nom_edificio = fixtures.edificios.primera.nombre;
         } else if (overridesResueltos.nom_edificio === '__FIXTURE_NOM_EDIFICIO_2__') {
@@ -442,6 +715,16 @@ async function compararConBackend(nombreEntidad, accion, fixtures, overrides, re
         }
 
         Object.assign(payload, overridesResueltos);
+        // Evitar valores null en los campos opcionales del EDIT de espacio.
+        if (nombreEntidad === 'espacio' && accion === 'EDIT') {
+            if (payload.id_facultad === undefined) {
+                payload.id_facultad = '';
+            }
+
+            if (payload.id_gestor === undefined) {
+                payload.id_gestor = '';
+            }
+        }
 
         const tokenPeticion = payload.token || tokenAdmin;
         delete payload.token;
@@ -451,6 +734,13 @@ async function compararConBackend(nombreEntidad, accion, fixtures, overrides, re
             token: tokenPeticion,
             db_mode: "TEST"
         });
+
+        if (nombreEntidad === 'espacio' && accion === 'EDIT') {
+            console.log('[DEBUG ESPACIO EDIT]', {
+                payload: { ...payload },
+                respuesta: res
+            });
+}
         const backendOk = res.ok === true;
         const backendCode = res.code || '';
         // Comprobamos que la petición sea correcta.
@@ -535,6 +825,17 @@ async function limpiarFixtures(filasExtra, fixtures) {
         if (!fixtures.idUsuarios && !fixtures.idUsuariosReactivar && fixtures.idUsuario) {
             filas.push({ tabla: 'usuario', valores: { id_usuario: fixtures.idUsuario } });
         }
+        // Limpiar los espacios antes de sus plantas y facultades.
+        if (fixtures.espacios) {
+            Object.values(fixtures.espacios).forEach((espacio) => {
+                if (espacio && espacio.id) {
+                    filas.push({
+                        tabla: 'espacio',
+                        valores: { id_espacio: espacio.id }
+                    });
+                }
+            });
+        }
         if (fixtures.facultades) {
             Object.values(fixtures.facultades).forEach((facultad) => {
                 if (facultad && facultad.id) {
@@ -550,7 +851,45 @@ async function limpiarFixtures(filasExtra, fixtures) {
                 valores: { id_facultad: fixtures.facultad.id }
             });
         }
-
+        // Limpiar la facultad utilizada por las fixtures de espacios.
+        if (fixtures.facultadEspacio && fixtures.facultadEspacio.id) {
+            filas.push({
+                tabla: 'facultad',
+                valores: { id_facultad: fixtures.facultadEspacio.id }
+            });
+        }
+        // Las plantas deben eliminarse antes que los edificios a los que pertenecen.
+        if (fixtures.plantas) {
+            Object.values(fixtures.plantas).forEach((planta) => {
+                if (planta && planta.id_edificio && planta.id_planta) {
+                    filas.push({
+                        tabla: 'planta',
+                        valores: {
+                            id_edificio: planta.id_edificio,
+                            id_planta: planta.id_planta
+                        }
+                    });
+                }
+            });
+        } else if (fixtures.planta && fixtures.planta.id_edificio && fixtures.planta.id_planta) {
+            filas.push({
+                tabla: 'planta',
+                valores: {
+                    id_edificio: fixtures.planta.id_edificio,
+                    id_planta: fixtures.planta.id_planta
+                }
+            });
+        }
+        // Limpiar la planta utilizada por las fixtures de espacios.
+        if (fixtures.plantaEspacio && fixtures.plantaEspacio.id_edificio && fixtures.plantaEspacio.id_planta) {
+            filas.push({
+                tabla: 'planta',
+                valores: {
+                    id_edificio: fixtures.plantaEspacio.id_edificio,
+                    id_planta: fixtures.plantaEspacio.id_planta
+                }
+            });
+        }
         if (fixtures.edificios) {
             Object.values(fixtures.edificios).forEach((edificio) => {
                 if (edificio && edificio.id) {
@@ -566,6 +905,15 @@ async function limpiarFixtures(filasExtra, fixtures) {
                 valores: { id_edificio: fixtures.edificio.id }
             });
         }
+    }
+    // Limpiar el edificio utilizado por las fixtures de espacios.
+    if (fixtures.edificioEspacio && fixtures.edificioEspacio.id) {
+        filas.push({
+            tabla: 'edificio',
+            valores: {
+                id_edificio: fixtures.edificioEspacio.id
+            }
+        });
     }
 
     // Elimina también residuos de ejecuciones anteriores, pero solo usuarios

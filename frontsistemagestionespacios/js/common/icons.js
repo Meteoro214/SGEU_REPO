@@ -93,6 +93,10 @@ const icons = {
         <path d="M5 12h14M13 6l6 6-6 6"/>
     `,
 
+    arrowUp: `
+        <path d="M12 19V5M6 11l6-6 6 6"/>
+    `,
+
     arrowDown: `
         <path d="M12 5v14M6 13l6 6 6-6"/>
     `,

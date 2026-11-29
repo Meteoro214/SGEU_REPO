@@ -1,6 +1,665 @@
 <!--
   Archivo: plantas.html
   Descripción: Página de gestión de plantas.
-  Permite consultar y gestionar las plantas pertenecientes
-  a los diferentes edificios.
+  Permite consultar y gestionar las plantas de los edificios
+  del Sistema de Gestión de Espacios Universitarios.
 -->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="plantas.pageTitle"></title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components/app-layout.css">
+    <link rel="stylesheet" href="../css/components/tables.css">
+    <link rel="stylesheet" href="../css/pages/plantas.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Scripts comunes -->
+    <script type="module" src="../js/common/navigation.js" defer></script>
+    <script src="../js/common/icons.js" defer></script>
+    <script src="../js/common/modal.js" defer></script>
+
+    <!-- Internacionalización -->
+    <script type="module" src="../js/i18n/i18n.js"></script>
+
+    <!-- Lógica de plantas -->
+    <script type="module" src="../js/modules/plantas.js" defer></script>
+</head>
+
+<body data-page="plantas">
+
+    <div class="app-layout">
+
+        <aside class="app-sidebar" id="app-sidebar"></aside>
+
+        <div class="app-main">
+
+            <header class="app-topbar"></header>
+
+            <main class="app-content plants-page">
+
+                <!-- CABECERA -->
+                <section class="plants-header">
+
+                    <div class="page-header-info">
+
+                        <nav class="breadcrumb" aria-label="Ruta de navegación">
+                            <ol>
+                                <li>
+                                    <a href="bienvenida.html" data-i18n="common.appName"></a>
+                                </li>
+
+                                <li>
+                                    <span data-icon="chevron" aria-hidden="true"></span>
+                                    <span aria-current="page" data-i18n="plantas.title">
+                                    </span>
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <div class="plants-title-wrapper">
+
+                            <div class="plants-title-icon">
+                                <span data-icon="layers" aria-hidden="true"></span>
+                            </div>
+
+                            <div class="plants-title-text">
+                                <h1 data-i18n="plantas.title">
+                                </h1>
+
+                                <p data-i18n="plantas.description">
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ADMIN y GESTOR pueden crear plantas -->
+                    <div class="page-header-actions">
+
+                        <button
+                            type="button"
+                            id="plants-new-button"
+                            class="btn btn-primary"
+                            data-require="ADMIN|GESTOR"
+                        >
+                            <span data-icon="plus" aria-hidden="true"></span>
+                            <span data-i18n="plantas.newButton">
+                            </span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTENIDO -->
+                <section class="plants-content">
+
+                    <!-- BÚSQUEDA Y FILTROS -->
+                    <div class="plants-toolbar">
+
+                        <!-- Búsqueda -->
+                        <div class="plants-search">
+                            <label for="plants-search" data-i18n="plantas.search">
+                            </label>
+
+                            <div class="input-wrap">
+                                <span data-icon="search" aria-hidden="true"></span>
+
+                                <input
+                                    type="search"
+                                    id="plants-search"
+                                    class="field-input"
+                                    placeholder="Buscar por nombre de planta o edificio..."
+                                    data-i18n-ph="plantas.searchPlaceholder"
+                                    autocomplete="off"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Acciones de la barra -->
+                        <div class="plants-toolbar-actions">
+
+                            <button
+                                type="button"
+                                id="plants-filter-toggle"
+                                class="plants-filter-button"
+                                aria-expanded="false"
+                                aria-controls="plants-filter-panel"
+                            >
+                                <span data-icon="filter" aria-hidden="true"></span>
+                                <span data-i18n="common.filter"></span>
+                            </button>
+
+                            <p id="plants-count" aria-live="polite">
+                            </p>
+
+                        </div>
+
+                        <!-- Panel desplegable -->
+                        <div
+                            id="plants-filter-panel"
+                            class="plants-filter-panel"
+                            hidden
+                        >
+
+                            <div class="plants-filter">
+
+                                <label
+                                    for="plants-building-filter"
+                                    data-i18n="plantas.filter.building"
+                                >
+                                </label>
+
+                                <select
+                                    id="plants-building-filter"
+                                    class="field-input"
+                                >
+                                    <option value="" data-i18n="plantas.filter.allBuildings">
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="plants-filter">
+
+                                <label
+                                    for="plants-year-filter"
+                                    data-i18n="plantas.filter.academicYear"
+                                >
+                                </label>
+
+                                <select
+                                    id="plants-year-filter"
+                                    class="field-input"
+                                >
+                                    <option value="" data-i18n="plantas.filter.allYears">
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="plants-filter-actions">
+
+                                <button
+                                    type="button"
+                                    id="plants-filter-reset"
+                                    class="btn"
+                                    data-i18n="plantas.filter.clearFilters"
+                                >
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="plants-filter-apply"
+                                    class="btn btn-primary"
+                                    data-i18n="plantas.filter.applyFilters"
+                                >
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MENSAJES -->
+                    <p
+                        id="plants-message"
+                        class="plants-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></p>
+
+
+                    <!-- TABLA -->
+                    <div class="plants-table-container table-container">
+
+                        <table class="plants-table data-table align-custom">
+
+                            <thead>
+                                <tr>
+
+                                    <th scope="col" data-i18n="plantas.table.buildingId">
+                                        ID edificio
+                                    </th>
+
+                                    <th scope="col" data-i18n="plantas.table.id">
+                                        ID planta
+                                    </th>
+
+                                    <th scope="col" data-i18n="plantas.table.building">
+                                        Edificio
+                                    </th>
+
+                                    <th scope="col" data-i18n="plantas.table.name">
+                                        Planta
+                                    </th>
+
+                                    <th scope="col" data-i18n="plantas.table.academicYear">
+                                        Año académico
+                                    </th>
+
+                                    <th scope="col" data-i18n="plantas.table.actions">
+                                        Acciones
+                                    </th>
+
+                                </tr>
+                            </thead>
+
+                            <tbody id="plants-table-body">
+                                <!-- Las plantas se generan desde plantas.js -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- ESTADO VACÍO -->
+                    <div
+                        id="plants-empty"
+                        class="plants-empty"
+                        hidden
+                    >
+
+                        <span data-icon="layers" aria-hidden="true"></span>
+
+                        <h2 data-i18n="plantas.emptyTitle">
+                            No hay plantas
+                        </h2>
+
+                        <p data-i18n="plantas.empty">
+                            No se han encontrado plantas.
+                        </p>
+
+                    </div>
+
+
+                    <!-- PAGINACIÓN -->
+                    <nav
+                        id="plants-pagination"
+                        class="plants-pagination"
+                        aria-label="Paginación de plantas"
+                    ></nav>
+
+                </section>
+
+            </main>
+
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         MODAL DE CREACIÓN Y EDICIÓN DE PLANTAS
+         ===================================================== -->
+
+    <div
+        id="plants-modal"
+        class="plants-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="plants-modal-title"
+        aria-describedby="plants-modal-description"
+        hidden
+    >
+
+        <div class="plants-modal-overlay" data-modal-close></div>
+
+        <div class="plants-modal-content">
+
+            <!-- CABECERA -->
+            <div class="plants-modal-header">
+
+                <div>
+
+                    <h2
+                        id="plants-modal-title"
+                        data-i18n="plantas.modal.newTitle"
+                    >
+                        Nueva planta
+                    </h2>
+
+                    <p
+                        id="plants-modal-description"
+                        data-i18n="plantas.modal.newDescription"
+                    >
+                        Introduce los datos de la planta.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="plants-modal-close"
+                    data-modal-close
+                    aria-label="Cerrar"
+                >
+                    <span data-icon="close" aria-hidden="true"></span>
+                </button>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form id="plants-form" novalidate>
+
+                <!-- Identificador compuesto -->
+                <input
+                    type="hidden"
+                    id="plants-id"
+                    name="id_planta"
+                >
+
+                <input
+                    type="hidden"
+                    id="plants-original-building"
+                    name="id_edificio_original"
+                >
+
+                <div class="plants-modal-body">
+
+                    <div class="plants-form-grid">
+
+                        <!-- ID PLANTA: SOLO EDICIÓN -->
+                        <div
+                            class="plants-form-group"
+                            id="plants-id-group"
+                            hidden
+                        >
+
+                            <label
+                                for="plants-id-display"
+                                data-i18n="plantas.form.id"
+                            >
+                                ID de planta
+                            </label>
+
+                            <input
+                                type="text"
+                                id="plants-id-display"
+                                class="field-input"
+                                disabled
+                            >
+
+                            <p
+                                class="plants-field-help"
+                                data-i18n="plantas.form.idHelp"
+                            >
+                                Identificador generado automáticamente para el edificio.
+                            </p>
+
+                        </div>
+
+
+                        <!-- EDIFICIO -->
+                        <div class="plants-form-group">
+
+                            <label
+                                for="plants-building"
+                                data-i18n="plantas.form.building"
+                            >
+                                Edificio
+                            </label>
+
+                            <select
+                                id="plants-building"
+                                name="id_edificio"
+                                class="field-input"
+                                
+                            >
+                                <option
+                                    value=""
+                                    data-i18n="plantas.form.selectBuilding"
+                                >
+                                    Selecciona un edificio
+                                </option>
+                            </select>
+
+                            <p
+                                class="plants-field-help"
+                                data-i18n="plantas.form.buildingHelp"
+                            >
+                                Se mostrarán el identificador y el nombre de cada edificio.
+                            </p>
+
+                        </div>
+
+
+                        <!-- NOMBRE -->
+                        <div class="plants-form-group">
+
+                            <label
+                                for="plants-name"
+                                data-i18n="plantas.form.name"
+                            >
+                                Nombre de la planta
+                            </label>
+
+                            <input
+                                type="text"
+                                id="plants-name"
+                                name="nom_planta"
+                                class="field-input"
+                                maxlength="100"
+                                autocomplete="off"
+                                
+                            >
+
+                        </div>
+
+
+                        <!-- AÑO ACADÉMICO -->
+                        <div class="plants-form-group">
+
+                            <label
+                                for="plants-academic-year"
+                                data-i18n="plantas.form.academicYear"
+                            >
+                                Año académico
+                            </label>
+
+                            <input
+                                type="text"
+                                id="plants-academic-year"
+                                name="anho_acad_planta"
+                                class="field-input"
+                                maxlength="9"
+                                pattern="[0-9]{4}-[0-9]{4}"
+                                disabled
+                            >
+
+                            <p
+                                class="plants-field-help"
+                                id="plants-academic-year-help"
+                                data-i18n="plantas.form.academicYearHelp"
+                            >
+                                El año académico debe coincidir con el del edificio seleccionado.
+                            </p>
+
+                        </div>
+
+
+                        <!-- SUPERFICIE TOTAL -->
+                        <div class="plants-form-group">
+
+                            <label
+                                for="plants-total-surface"
+                                data-i18n="plantas.form.totalSurface"
+                            >
+                                Superficie total (m²)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="plants-total-surface"
+                                name="superf_total"
+                                class="field-input"
+                                min="0.01"
+                                step="0.01"
+                                
+                            >
+
+                        </div>
+
+
+                        <!-- SUPERFICIE ÚTIL -->
+                        <div class="plants-form-group">
+
+                            <label
+                                for="plants-usable-surface"
+                                data-i18n="plantas.form.usableSurface"
+                            >
+                                Superficie útil (m²)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="plants-usable-surface"
+                                name="superf_usable"
+                                class="field-input"
+                                min="0.01"
+                                step="0.01"
+                                
+                            >
+
+                            <p
+                                class="plants-field-help"
+                                data-i18n="plantas.form.usableSurfaceHelp"
+                            >
+                                La superficie útil no puede superar la superficie total.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MENSAJE DEL FORMULARIO -->
+                    <p
+                        id="plants-modal-message"
+                        class="plants-message"
+                        role="alert"
+                        aria-live="assertive"
+                        hidden
+                    ></p>
+
+                </div>
+
+
+                <!-- PIE -->
+                <div class="plants-modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn"
+                        data-modal-close
+                    >
+                        <span data-i18n="common.cancel">
+                            Cancelar
+                        </span>
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="plants-save-button"
+                    >
+                        <span data-i18n="common.save">
+                            Guardar
+                        </span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MODAL DE CONFIRMACIÓN Y MENSAJES
+         ===================================================== -->
+
+    <div
+        id="plants-feedback-modal"
+        class="plants-feedback-modal"
+        hidden
+    >
+
+        <div class="plants-feedback-overlay"></div>
+
+        <section
+            class="plants-feedback-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="plants-feedback-title"
+            aria-describedby="plants-feedback-text"
+        >
+
+            <div
+                class="plants-feedback-icon"
+                id="plants-feedback-icon"
+            >
+                <span data-icon="warning" aria-hidden="true"></span>
+            </div>
+
+            <div class="plants-feedback-header">
+
+                <h2 id="plants-feedback-title">
+                    <span data-i18n="plantas.confirmations.title">
+                    </span>
+                </h2>
+
+                <p id="plants-feedback-text">
+                    <span data-i18n="plantas.confirmations.deleteMessage">
+                    </span>
+                </p>
+
+            </div>
+
+            <div class="plants-feedback-actions">
+
+                <button
+                    type="button"
+                    class="btn"
+                    id="plants-feedback-cancel"
+                >
+                    <span data-i18n="common.cancel">
+                        Cancelar
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="plants-feedback-confirm"
+                >
+                    <span data-i18n="common.confirm">
+                        Confirmar
+                    </span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

@@ -115,6 +115,35 @@ class Backend_Test {
                 '__FIXTURE_ANHO_EDIFICIO_1__': edificios ? edificios.primera.anho : null,
                 '__FIXTURE_ANHO_EDIFICIO_2__': edificios ? edificios.segunda.anho : null
             };
+
+            const plantas = this.fixtures ? this.fixtures.plantas : null;
+
+            const plantasFixture = {
+                '__FIXTURE_ID_PLANTA_1__': plantas ? plantas.primera.id_planta : null,
+                '__FIXTURE_ID_PLANTA_2__': plantas ? plantas.segunda.id_planta : null,
+                '__FIXTURE_ID_PLANTA_DELETE__': plantas ? plantas.delete.id_planta : null
+            };
+
+            // Fixtures específicas de espacios.
+            const espacios = this.fixtures ? this.fixtures.espacios : null;
+            const espacio = this.fixtures ? this.fixtures.espacio : null;
+            const edificioEspacio = this.fixtures ? this.fixtures.edificioEspacio : null;
+            const plantaEspacio = this.fixtures ? this.fixtures.plantaEspacio : null;
+            const facultadEspacio = this.fixtures ? this.fixtures.facultadEspacio : null;
+
+            const espaciosFixture = {
+                '__FIXTURE_ID_ESPACIO_1__': espacios ? espacios.primera.id : null,
+                '__FIXTURE_ID_ESPACIO_2__': espacios ? espacios.segunda.id : null,
+                '__FIXTURE_ID_ESPACIO_DELETE__': espacios ? espacios.delete.id : null,
+                '__FIXTURE_ID_ESPACIO__': espacio ? espacio.id : null
+            };
+
+            const espacioRelacionadoFixture = {
+                '__FIXTURE_ID_EDIFICIO_1__': edificioEspacio ? edificioEspacio.id : null,
+                '__FIXTURE_ID_PLANTA_1__': plantaEspacio ? plantaEspacio.id_planta : null,
+                '__FIXTURE_ID_FACULTAD_1__': facultadEspacio ? facultadEspacio.id : null,
+                '__FIXTURE_CAT_ESPACIO__': 'Aula'
+            };
             
             const marcadoresFixture = {
                 ...gruposFixture,
@@ -123,7 +152,10 @@ class Backend_Test {
                 ...facultadFixture,
                 ...facultadesFixture,
                 ...edificioFixture,
-                ...edificiosFixture
+                ...edificiosFixture,
+                ...plantasFixture,
+                ...espaciosFixture,
+                ...espacioRelacionadoFixture
             };
             
             // Sustituye los marcadores individuales.

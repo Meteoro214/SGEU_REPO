@@ -48,6 +48,9 @@
     <script src="../js/tests/frontend/entidades/usuarios.js" defer></script>
     <script src="../js/tests/frontend/entidades/facultades.js" defer></script>
     <script src="../js/tests/frontend/entidades/edificios.js" defer></script>
+    <script src="../js/tests/frontend/entidades/plantas.js" defer></script>
+    <script src="../js/tests/frontend/entidades/espacios.js" defer></script>
+
 
 
     <!-- Datos de prueba y motor de pruebas -->
@@ -87,8 +90,8 @@
 
           <!-- Cabecera de la página -->
           <div class="page-header">
-            <h1 data-i18n="tests.frontendTitle">Frontend Test Runner</h1>
-            <p data-i18n="tests.frontendDescription">Ejecuta la batería de tests de las entidades del frontend</p>
+            <h1 data-i18n="tests.frontendTitle"></h1>
+            <p data-i18n="tests.frontendDescription"></p>
           </div>
 
           <!-- Panel de ejecución de pruebas -->
@@ -98,33 +101,30 @@
 
                   <div class="test-entity-field">
                       <label for="entidad_select" data-i18n="tests.entityToTest">
-                          Entidad a probar
                       </label>
 
                       <select id="entidad_select" name="entidad_select">
                           <!-- Mantener aquí las opciones propias de cada página -->
                           <option value="usuarios" data-i18n="tests.entities.usuario">
-                              usuarios
                           </option>
                           <option value="facultades" data-i18n="tests.entities.facultades">
-                              facultades
                           </option>
                           <option value="edificios" data-i18n="tests.entities.edificios">
-                              edificios
+                          </option>
+                          <option value="plantas" data-i18n="tests.entities.planta">
                           </option>
                       </select>
                   </div>
 
                   <button type="button" class="btn-primary" id="run-tests">
                       <span data-icon="code" aria-hidden="true"></span>
-                      <span data-i18n="tests.runTests">Ejecutar Tests</span>
+                      <span data-i18n="tests.runTests"></span>
                   </button>
 
               </div>
 
               <!-- Estado de la ejecución -->
               <p class="test-status-message" id="runner_status" role="status" data-i18n="tests.selectEntity">
-                  Selecciona una entidad y pulsa "Ejecutar Tests".
               </p>
 
           </section>
