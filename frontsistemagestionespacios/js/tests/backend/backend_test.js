@@ -139,9 +139,6 @@ class Backend_Test {
             };
 
             const espacioRelacionadoFixture = {
-                '__FIXTURE_ID_EDIFICIO_1__': edificioEspacio ? edificioEspacio.id : null,
-                '__FIXTURE_ID_PLANTA_1__': plantaEspacio ? plantaEspacio.id_planta : null,
-                '__FIXTURE_ID_FACULTAD_1__': facultadEspacio ? facultadEspacio.id : null,
                 '__FIXTURE_CAT_ESPACIO__': 'Aula'
             };
             
