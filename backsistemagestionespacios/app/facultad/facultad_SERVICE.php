@@ -41,6 +41,11 @@ class facultad_SERVICE extends appServiceBase {
 
         $ids = $_POST['facultades'] ?? array();
 
+        // El frontend serializa los arrays como JSON; decodificar si llega como cadena.
+        if (is_string($ids)) {
+            $ids = json_decode($ids, true) ?? array();
+        }
+
         if (!is_array($ids) || empty($ids)) {
             return array(
                 'ok' => false,
