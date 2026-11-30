@@ -214,8 +214,7 @@ const mapaEntidades = {
     usuarios,
     facultades,
     edificios,
-    plantas,
-    espacios
+    plantas
 };
 
 // Traduce un texto con i18n y si no está cargado usa el texto en español
