@@ -351,11 +351,6 @@ async function cargarDetallePlanta() {
 
         renderizarDetallePlanta(planta);
 
-        await cargarEspaciosPlanta(
-            planta.id_edificio,
-            planta.id_planta
-        );
-
     } catch (error) {
         console.error(
             "Error al cargar el detalle de la planta:",

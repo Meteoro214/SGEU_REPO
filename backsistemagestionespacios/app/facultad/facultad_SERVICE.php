@@ -41,9 +41,17 @@ class facultad_SERVICE extends appServiceBase {
 
         $ids = $_POST['facultades'] ?? array();
 
-        // El frontend serializa los arrays como JSON; decodificar si llega como cadena.
+        // El frontend serializa los arrays como JSON.
         if (is_string($ids)) {
-            $ids = json_decode($ids, true) ?? array();
+            $ids = json_decode($ids);
+
+            if (json_last_error() !== JSON_ERROR_NONE || !is_array($ids)) {
+                return array(
+                    'ok' => false,
+                    'code' => 'FACULTADES_SELECCION_KO',
+                    'message' => 'Debes seleccionar al menos una facultad.'
+               );
+           }
         }
 
         if (!is_array($ids) || empty($ids)) {

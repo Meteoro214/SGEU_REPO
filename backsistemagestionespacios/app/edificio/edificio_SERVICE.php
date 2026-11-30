@@ -41,9 +41,17 @@ class edificio_SERVICE extends appServiceBase{
 
 		$ids = $_POST['edificios'] ?? array();
 
-		// El frontend serializa los arrays como JSON; decodificar si llega como cadena.
+		// El frontend serializa los arrays como JSON.
 		if (is_string($ids)) {
-			$ids = json_decode($ids, true) ?? array();
+    		$ids = json_decode($ids);
+
+    		if (json_last_error() !== JSON_ERROR_NONE || !is_array($ids)) {
+        		return array(
+            		'ok' => false,
+            		'code' => 'EDIFICIOS_SELECCION_KO',
+            		'message' => 'Debes seleccionar al menos un edificio.'
+        		);
+    		}
 		}
 
 		if (!is_array($ids) || empty($ids)) {
@@ -391,8 +399,18 @@ class edificio_SERVICE extends appServiceBase{
 
 		$datos = $_POST['gestores'] ?? array();
 
+		// El frontend puede enviar los gestores como JSON.
+		if (is_string($datos)) {
+    		$datos = json_decode($datos);
+
+    		if (json_last_error() !== JSON_ERROR_NONE || !is_array($datos)) {
+        		return array('ok' => false, 'code' => 'GESTORES_INVALIDOS');
+    		}
+        }
+
+		// Comprobar que los datos son un array.
 		if (!is_array($datos)) {
-			return array('ok' => false, 'code' => 'GESTORES_INVALIDOS');
+    		return array('ok' => false, 'code' => 'GESTORES_INVALIDOS');
 		}
 
 		$ids = array();
