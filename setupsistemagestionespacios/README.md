@@ -22,7 +22,11 @@ El actualizador:
    porque ya no existen en la versión nueva. Pide confirmación.
 3. **Hace una copia de seguridad** de las dos carpetas en `/var/backups/sgeu/`.
 4. **Copia solo lo que cambia.** Nunca toca `<backend>/.env` ni `<frontend>/js/config.js`.
-5. **No toca las bases de datos.** Los datos se conservan tal cual.
+5. **Migra la base de datos** con `backsistemagestionespacios/db/migraciones/migracion_19N.sql` en caso de que la versión del proyecto antes de ejecutar sea inferior a la 3. Antes de copiar los ficheros:
+   - Lee las credenciales de `<backend>/.env`.
+   - Hace antes una copia de `sgeu` y `sgeu_tests` en `/var/backups/sgeu/<copia>/`.
+   - Aplica la migración a las dos bases de datos, conservando los datos existentes.
+   - **NOTA**: Si la versión antes de ejecurar el update es mayor o igual a 3, no ejecutamos la migración.
 6. **Comprueba que la API responde.** Si algo falla, restaura la versión anterior automáticamente.
 7. Guarda la versión instalada en `sgeu_install.env`, para que `uninstall.sh` y las próximas actualizaciones sigan
    funcionando.
