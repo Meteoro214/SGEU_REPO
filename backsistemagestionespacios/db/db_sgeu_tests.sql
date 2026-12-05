@@ -297,7 +297,3 @@ INSERT INTO facultad (id_facultad, nom_facultad, anho_acad_facultad) VALUES
     (251, 'Facultad',   '2042-2043'),
     (252, 'Facultadd',  '2042-2043');
 
--- Gestores de edificio (en el hosting estaban como usuario.id_edificio)
-INSERT INTO gestor_edificio (id_edificio, id_usuario, anho_acad_edificio) VALUES
-    (183, 551, '2027-2028'),
-    (83,  568, '2028-2029');
