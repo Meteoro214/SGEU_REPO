@@ -1108,7 +1108,7 @@ body.modal-open {
     cursor: pointer;
 }
 
-.users-pagination button:hover:not(:disabled) {
+.users-pagination button:hover:not(.active) {
     border-color: var(--primary);
     color: var(--primary);
 }

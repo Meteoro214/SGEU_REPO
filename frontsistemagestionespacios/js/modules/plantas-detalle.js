@@ -351,12 +351,13 @@ async function cargarDetallePlanta() {
 
         renderizarDetallePlanta(planta);
 
-    } catch (error) {
-        console.error(
-            "Error al cargar el detalle de la planta:",
-            error
+        await cargarEspaciosPlanta(
+            planta.id_edificio,
+            planta.id_planta
         );
 
+    } catch (error) {
+    
         const mensaje = error.message === "ACCESO_DENEGADO_KO"
             ? "plantas.errors.noPermissionView"
             : "plantas.errors.load";
@@ -483,10 +484,6 @@ async function cargarEspaciosPlanta(idEdificio, idPlanta) {
         renderizarEspaciosAsociados(espaciosActuales);
 
     } catch (error) {
-        console.error(
-            "Error al cargar los espacios de la planta:",
-            error
-        );
 
         contenedor.innerHTML = "";
 
@@ -828,11 +825,7 @@ async function guardarEdicion(evento) {
         ).hidden = false;
 
     } catch (error) {
-        console.error(
-            "Error al editar la planta:",
-            error
-        );
-
+       
         const clave = error.message === "ACCESO_DENEGADO_KO"
             ? "plantas.errors.noPermissionEdit"
             : "plantas.errors.save";

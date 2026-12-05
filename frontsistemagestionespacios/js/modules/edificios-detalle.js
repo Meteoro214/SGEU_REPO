@@ -307,10 +307,6 @@ async function cargarDetalleEdificio() {
         await cargarPlantasEdificio(id);
 
     } catch (error) {
-        console.error(
-            "Error al cargar el detalle del edificio:",
-            error
-        );
 
         const mensaje = error.message === "ACCESO_DENEGADO_KO"
             ? "edificios.errors.noPermissionView"
@@ -387,11 +383,6 @@ async function cargarPlantasEdificio(idEdificio) {
         renderizarPlantasAsociadas(plantasActuales);
 
     } catch (error) {
-        console.error(
-            "Error al cargar las plantas del edificio:",
-            error
-        );
-
         mensajeError.textContent = traducir(
             "edificios.detail.floorsLoadError"
         );
@@ -605,11 +596,7 @@ async function abrirEdicion() {
             rellenarSelectorGestores();
 
         } catch (error) {
-            console.error(
-                "Error al cargar los gestores:",
-                error
-            );
-
+          
             mostrarErrorEdicion(
                 "edificios.errors.load"
             );
@@ -814,10 +801,6 @@ async function guardarEdicion(event) {
         ).hidden = false;
 
     } catch (error) {
-        console.error(
-            "Error al editar el edificio:",
-            error
-        );
 
         let textoError = traducir("edificios.errors.save");
 

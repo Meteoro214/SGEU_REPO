@@ -103,11 +103,6 @@ class Data_Test {
 
         this.dom.showData('IU_Test_result_nofile', salidapruebasnofile, marcados);
 
-        // Pendiente: pruebas de campos de tipo fichero (data_test_data_file en Rodeiro)
-        if (this.array_pruebas_file.length > 0) {
-            console.warn('Las pruebas de ficheros todavía no están implementadas.');
-        }
-
         this.resultados = salidapruebasnofile;
         return true;
     }
@@ -214,7 +209,8 @@ const mapaEntidades = {
     usuarios,
     facultades,
     edificios,
-    plantas
+    plantas,
+    espacios
 };
 
 // Traduce un texto con i18n y si no está cargado usa el texto en español
@@ -256,7 +252,6 @@ function ejecutarTests() {
         statusEl.textContent = textoTest('tests.executionError', { error: e.message },
             'Error al ejecutar: ' + e.message
         );
-        console.error(e);
     }
 }
 

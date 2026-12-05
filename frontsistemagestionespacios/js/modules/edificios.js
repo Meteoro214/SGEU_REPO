@@ -97,7 +97,6 @@ function configurarModales() {
     );
 
     if (!window.SGEU?.crearModal) {
-        console.error("No se ha cargado correctamente modal.js");
         return;
     }
 
@@ -238,7 +237,6 @@ function abrirModalDuplicacionEdificios() {
         !selectorModo ||
         !inputDestino
     ) {
-        console.error("Faltan elementos del modal de duplicación.");
         return;
     }
 
@@ -560,10 +558,6 @@ async function confirmarDuplicacionEdificios() {
         );
 
     } catch (error) {
-        console.error(
-            "Error al duplicar edificios:",
-            error
-        );
 
         mostrarMensajeDuplicacion(
             error.message ||
@@ -598,7 +592,6 @@ async function cargarEdificios() {
         mostrarMensaje("");
 
     } catch (error) {
-        console.error("Error al cargar edificios:", error);
 
         mostrarMensaje(
             traducir("edificios.errors.load"),
@@ -1154,7 +1147,6 @@ async function abrirFormularioNuevo() {
         await cargarGestoresDisponibles();
         renderizarSelectorGestores();
     } catch (error) {
-        console.error("Error al cargar gestores:", error);
 
         mostrarMensajeFormulario(
             traducir("edificios.errors.load")
@@ -1386,7 +1378,6 @@ async function guardarEdificio(evento) {
         );
 
     } catch (error) {
-        console.error("Error al guardar edificio:", error);
 
         mostrarMensajeFormulario(
             error.message === "EDIFICIO_SAVE_ERROR"
@@ -1528,8 +1519,7 @@ async function eliminarEdificio() {
         );
 
     } catch (error) {
-        console.error("Error al eliminar edificio:", error);
-
+    
         const mensaje = document.getElementById(
             "buildings-feedback-text"
         );

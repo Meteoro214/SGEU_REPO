@@ -43,7 +43,6 @@ class Backend_Test {
         try {
             this.fixtures = await prepararFixtures(this.nombreEntidad);
         } catch (e) {
-            console.error('No se pudieron preparar las fixtures de backend:', e);
             this.fixtures = null;
             this.errorFixtures = e;
         }
@@ -54,7 +53,6 @@ class Backend_Test {
         } finally {
             const limpieza = await limpiarFixtures(this.filasCreadas, this.fixtures);
             if (limpieza.omitidas && limpieza.omitidas.length > 0) {
-                console.warn('Limpieza de fixtures QA: filas omitidas por seguridad ->', limpieza.omitidas);
             }
         }
     }
@@ -139,6 +137,9 @@ class Backend_Test {
             };
 
             const espacioRelacionadoFixture = {
+                '__FIXTURE_ID_EDIFICIO_1__': edificioEspacio ? edificioEspacio.id : null,
+                '__FIXTURE_ID_PLANTA_1__': plantaEspacio ? plantaEspacio.id_planta : null,
+                '__FIXTURE_ID_FACULTAD_1__': facultadEspacio ? facultadEspacio.id : null,
                 '__FIXTURE_CAT_ESPACIO__': 'Aula'
             };
             
@@ -242,7 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const estado = document.getElementById('runner_status');
 
     if (!boton || !selector || !estado) {
-        console.error('No se encontraron los controles de pruebas de backend.');
         return;
     }
 
@@ -339,7 +339,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 error: e.message
             };
             actualizarMensajeEstado();
-            console.error('Error en las pruebas de backend:', e);
         } finally {
             boton.disabled = false;
         }

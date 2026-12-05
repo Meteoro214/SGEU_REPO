@@ -714,6 +714,7 @@
       "loading": "Cargando espazos..."
     },
     "errors": {
+      "delete": "Non se pudo eliminar o espazo.",
       "load": "Non se puideron cargar os espazos.",
       "save": "Non se puideron gardar os cambios.",
       "invalidData": "Comproba a información introducida.",
@@ -738,13 +739,18 @@
       "buildingNode": "Edificio",
       "floorNode": "Planta",
       "spaceNode": "Espazo",
-      "facultyNode":"Faculty",
+      "facultyNode":"Facultade",
       "addOccupant": "Engadir ocupante",
       "noOccupantsTitle": "Non hai ocupantes rexistrados",
       "noOccupantsDescription": "Este espazo aínda non ten ocupacións rexistradas.",
+      "clearFilters": "Limpiar filtros",
+      "applyFilters": "Aplicar filtros",
+      "allOccupantType": "Todos los ocupantes",
+      "searchLabel": "Buscar ocupantes",
+      "searchPlaceholder": "Buscar por tipo, horas o días...",
       "occupantType": "Tipo de ocupante",
-      "occupantHours": "Horas de ocupación",
-      "occupantDays": "Número de días",
+      "occupantHours": "Horas de ocupación diaria",
+      "occupantDays": "Número de días semanais",
       "occupantFormTitle": "Xestionar ocupación",
       "occupantFormDescription": "Engade ou modifica os datos de ocupación do espazo.",
       "loadCatalogError": "Non se puideron cargar os rexistros.",
@@ -763,8 +769,8 @@
       "deleteOccupancy": "Eliminar ocupación",
       "selectOccupantType": "Selecciona un tipo de ocupante",
       "invalidOccupantType": "Selecciona un tipo de ocupante válido.",
-      "invalidOccupancyHours": "Introduce unhas horas válidas (máximo dous decimais).",
-      "invalidOccupancyDays": "Introduce un número de días válido.",
+      "invalidOccupancyHours": "Introduce unhas horas válidas (máximo oito diarias).",
+      "invalidOccupancyDays": "Introduce un número de días válido (máximo sete semanais).",
       "occupantTypeRequired": "Tes que seleccionar un tipo de ocupante.",
       "occupancyHoursRequired": "Tes que introducir as horas de ocupación.",
       "occupancyDaysRequired": "Tes que introducir o número de días.",
@@ -779,6 +785,13 @@
           "investigador": "Investigador",
           "externo": "Externo",
           "administracion": "Administración"
+      },
+      "categories": {
+        "Docencia" : "Docencia",
+        "Investigación" : "Investigación",
+        "Administración" : "Administración",
+        "Servicios externos" : "Servizos Externos",
+        "Infraestructura" : "Infraestructura"
       }
     },
     "validation": {
@@ -799,6 +812,7 @@
       "surfaceRequired": "Debes introducir a superficie.",
       "surfaceMin": "A superficie debe ser como mínimo 0,01 m².",
       "surfaceMax": "A superficie non pode superar os 99.999,99 m².",
+      "surfacePlantExceeded":"A superficie total dos espacios supera a superficie útil da planta.",
       "surfaceFormat": "Introduce unha superficie válida con un máximo de dous decimais.",
       "inventoryRequired": "Debes introducir o número de inventario.",
       "inventoryMinSize": "O número de inventario debe ter exactamente 12 caracteres.",

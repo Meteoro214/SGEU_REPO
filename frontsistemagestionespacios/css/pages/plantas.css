@@ -539,7 +539,7 @@
     cursor: pointer;
 }
 
-.plants-pagination button:hover:not(:disabled) {
+.plants-pagination button:hover:not(.active) {
     border-color: var(--primary);
     color: var(--primary);
 }

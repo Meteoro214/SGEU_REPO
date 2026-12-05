@@ -11,7 +11,6 @@ window.SGEU.crearFiltros = function ({
     alLimpiar = null
 }) {
     if (!boton || !panel) {
-        console.error('No se ha encontrado el botón o el panel de filtros.');
         return;
     }
 

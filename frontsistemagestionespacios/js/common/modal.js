@@ -10,7 +10,6 @@ window.SGEU.crearModal = function ({
     alCerrar = null
 }) {
     if (!modal) {
-        console.error('No se ha encontrado el elemento modal.');
         return;
     }
 

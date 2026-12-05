@@ -569,7 +569,7 @@
       "academicYearPlaceholder": "2026-2027",
       "totalSurface": "Total area (m²)",
       "usableSurface": "Usable area (m²)",
-      "surface":"Area",
+      "surface": "Area",
       "idHelp": "Automatically generated identifier for the building.",
       "buildingHelp": "The identifier and name of each building will be displayed.",
       "academicYearHelp": "The academic year must match the selected building.",
@@ -700,7 +700,7 @@
       "selectManager": "Select a manager",
       "noManager": "No manager assigned",
       "noFaculty": "No faculty assigned",
-      "managerHelp":"Manager must be assigned to the building.",
+      "managerHelp": "Manager must be assigned to the building.",
       "academicYearHelp": "The academic year must match the building and floor."
     },
     "confirmations": {
@@ -714,6 +714,7 @@
       "loading": "Loading spaces..."
     },
     "errors": {
+      "delete": "Could not delete the space.",
       "load": "Could not load the spaces.",
       "save": "Could not save the changes.",
       "invalidData": "Check the information you entered.",
@@ -738,13 +739,18 @@
       "buildingNode": "Building",
       "floorNode": "Floor",
       "spaceNode": "Space",
-      "facultyNode":"Faculty",
+      "facultyNode": "Faculty",
       "addOccupant": "Add occupant",
       "noOccupantsTitle": "No registered occupants",
       "noOccupantsDescription": "No occupancy records have been registered for this space yet.",
+      "clearFilters": "Clear filters",
+      "applyFilters": "Apply filters",
+      "allOccupantType": "All occupants",
+      "searchLabel": "Search occupants",
+      "searchPlaceholder": "Search by type, hours or days...",
       "occupantType": "Occupant type",
-      "occupantHours": "Occupancy hours",
-      "occupantDays": "Number of days",
+      "occupantHours": "Occupancy daily hours",
+      "occupantDays": "Number of weekly days",
       "occupantFormTitle": "Manage occupancy",
       "occupantFormDescription": "Add or modify the occupancy details.",
       "loadCatalogError": "Could not load the records.",
@@ -763,8 +769,8 @@
       "deleteOccupancy": "Delete occupancy",
       "selectOccupantType": "Select an occupant type",
       "invalidOccupantType": "Select a valid occupant type.",
-      "invalidOccupancyHours": "Enter valid hours (maximum two decimal places).",
-      "invalidOccupancyDays": "Enter a valid number of days.",
+      "invalidOccupancyHours": "Enter valid hours (maximum 8 day hours).",
+      "invalidOccupancyDays": "Enter a valid number of days (maximum 7 weekly).",
       "occupantTypeRequired": "You must select an occupant type.",
       "occupancyHoursRequired": "You must enter the occupancy hours.",
       "occupancyDaysRequired": "You must enter the number of days.",
@@ -773,12 +779,19 @@
       "deleteOccupancyConfirm": "Do you want to delete this occupancy record?",
       "deleteOccupancyError": "Could not delete the occupancy record.",
       "loadDetailError": "Could not load the space details.",
-      "maxCapacity":"Max Capacity",
+      "maxCapacity": "Max Capacity",
       "occupantTypes": {
         "docente": "Teaching staff",
         "investigador": "Researcher",
         "externo": "External personnel",
         "administracion": "Administrative staff"
+      },
+      "categories": {
+        "Docencia": "Teaching",
+        "Investigación": "Investigation",
+        "Administración": "Administration",
+        "Servicios externos": "External Services",
+        "Infraestructura": "Infrasctructure"
       }
     },
     "validation": {
@@ -799,6 +812,7 @@
       "surfaceRequired": "You must enter the area.",
       "surfaceMin": "The area must be greater than zero.",
       "surfaceMax": "The area exceeds the maximum allowed.",
+      "surfacePlantExceeded": "Max space area is over floor usable area.",
       "surfaceFormat": "Enter a valid area with up to two decimal places.",
       "inventoryRequired": "You must enter the inventory number.",
       "inventoryMinSize": "The inventory number must contain exactly 12 characters.",

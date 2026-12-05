@@ -191,7 +191,6 @@ export function initLangDropdown() {
             actualizarBotonesIdioma();
 
         } catch (error) {
-            console.error('Error al cambiar el idioma:', error);
         }
     });
 
@@ -218,6 +217,5 @@ document.addEventListener('DOMContentLoaded', async () => {
         initLangDropdown();
         applyTranslations();
     } catch (error) {
-        console.error('Error al inicializar el sistema de idiomas:', error);
     }
 });

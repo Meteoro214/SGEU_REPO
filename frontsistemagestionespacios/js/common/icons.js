@@ -168,7 +168,6 @@ function getIcon(name, size = 20) {
     const path = icons[name];
 
     if (!path) {
-        console.warn(`Icono "${name}" no encontrado.`);
         return '';
     }
 

@@ -39,16 +39,6 @@
     text-align: center;
 }
 
-/* Excepción: mantener Usuario a la izquierda */
-.align-custom tbody td.column-user {
-    text-align: left;
-}
-
-/* Centrar los botones de acciones */
-.users-table.align-custom .user-actions {
-    justify-content: center;
-}
-
 /* =========================================================
    SCROLL HORIZONTAL INDEPENDIENTE
    ========================================================= */
