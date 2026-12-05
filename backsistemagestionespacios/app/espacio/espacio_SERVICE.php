@@ -283,7 +283,7 @@ class espacio_SERVICE extends appServiceBase
 		$anhoRecibido = trim($_POST['anho_acad_espacio'] ?? '');
 
 		// Nombre.
-		if ($nombre === '' || mb_strlen($nombre, 'UTF-8') > 100) {
+		if ($nombre === '' || strlen($nombre) > 100) {
 			return array(
 				'ok' => false,
 				'code' => 'SPACE_NAME_INVALID',
@@ -307,7 +307,7 @@ class espacio_SERVICE extends appServiceBase
 		// Número de inventario.
 		if (
 			$inventario === '' ||
-			mb_strlen($inventario, 'UTF-8') > 30
+			strlen($inventario) > 30
 		) {
 			return array(
 				'ok' => false,
@@ -331,7 +331,7 @@ class espacio_SERVICE extends appServiceBase
 		// Categoría.
 		if (
 			$categoria === '' ||
-			mb_strlen($categoria, 'UTF-8') > 50
+			strlen($categoria) > 50
 		) {
 			return array(
 				'ok' => false,
