@@ -1353,11 +1353,6 @@ function iniciarUsuarios() {
                     solicitudesSeleccionadas.delete(usuario.id);
 
                 } catch (error) {
-                    .error(
-                        `Error al eliminar la solicitud ${usuario.id}:`,
-                        error
-                    );
-
                     errores.push(usuario);
                 }
             }
