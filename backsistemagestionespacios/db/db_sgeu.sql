@@ -103,20 +103,6 @@ CREATE TABLE usuario (
 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
-CREATE TABLE gestor_edificio (
-    id_edificio        INT UNSIGNED NOT NULL,
-    id_usuario         INT UNSIGNED NOT NULL,
-    anho_acad_edificio CHAR(9) NOT NULL,
-
-    CONSTRAINT pk_gestor_edificio PRIMARY KEY (id_edificio, id_usuario, anho_acad_edificio),
-
-    -- Un gestor no puede gestionar dos edificios del mismo año.
-    CONSTRAINT uq_gestor_anho               UNIQUE (id_usuario, anho_acad_edificio),
-    CONSTRAINT fk_gestor_edificio_edificio  FOREIGN KEY (id_edificio, anho_acad_edificio) REFERENCES edificio (id_edificio, anho_acad_edificio) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT fk_gestor_edificio_usuario   FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario) ON DELETE CASCADE ON UPDATE CASCADE
-
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
-
 CREATE TABLE accion (
     id_accion   INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nom_accion  VARCHAR(50)  NOT NULL,
@@ -190,6 +176,20 @@ CREATE TABLE ocupa (
 
     FOREIGN KEY (tipo_ocupante) REFERENCES ocupante(tipo_ocupante) ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (id_espacio) REFERENCES espacio(id_espacio) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+CREATE TABLE gestor_edificio (
+    id_edificio        INT UNSIGNED NOT NULL,
+    id_usuario         INT UNSIGNED NOT NULL,
+    anho_acad_edificio CHAR(9) NOT NULL,
+
+    CONSTRAINT pk_gestor_edificio PRIMARY KEY (id_edificio, id_usuario, anho_acad_edificio),
+
+    -- Un gestor no puede gestionar dos edificios del mismo año.
+    CONSTRAINT uq_gestor_anho               UNIQUE (id_usuario, anho_acad_edificio),
+    CONSTRAINT fk_gestor_edificio_edificio  FOREIGN KEY (id_edificio, anho_acad_edificio) REFERENCES edificio (id_edificio, anho_acad_edificio) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_gestor_edificio_usuario   FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario) ON DELETE CASCADE ON UPDATE CASCADE
+
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- ---------------------------------------------------------------------------------------------------
