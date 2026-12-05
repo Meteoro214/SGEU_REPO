@@ -64,7 +64,6 @@ function configurarModales() {
     );
 
     if (!window.SGEU?.crearModal) {
-        console.error("No se ha cargado correctamente modal.js");
         return;
     }
 
@@ -360,7 +359,6 @@ async function cargarFacultades() {
         mostrarMensaje("");
 
     } catch (error) {
-        console.error("Error al cargar facultades:", error);
 
         mostrarMensaje(
             traducir("facultades.errors.load"),
@@ -686,8 +684,7 @@ async function confirmarDuplicacionFacultades() {
         );
 
     } catch (error) {
-        console.error("Error al duplicar facultades:", error);
-
+      
         mostrarMensaje(
             traducir("facultades.duplicate.error"),
             "error"
@@ -1011,7 +1008,6 @@ async function guardarFacultad(evento) {
         );
 
     } catch (error) {
-        console.error("Error al guardar facultad:", error);
 
         mostrarMensajeFormulario(
             traducir("facultades.errors.save")
@@ -1133,8 +1129,7 @@ async function eliminarFacultad() {
         );
 
     } catch (error) {
-        console.error("Error al eliminar facultad:", error);
-
+      
         const mensaje = document.getElementById(
             "faculties-feedback-text"
         );

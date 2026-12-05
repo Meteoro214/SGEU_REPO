@@ -665,7 +665,6 @@ async function buscarGlobalmente(texto, input, results) {
 
     } catch (error) {
 
-        console.error('Error en el buscador global:', error);
 
         if (numeroPeticion !== peticionBusquedaGlobal) return;
 
@@ -864,8 +863,8 @@ function navegarResultadoGlobal(tipo, id) {
 
     const destinos = {
         facultades: `facultades-detalle.html?id=${encodeURIComponent(id)}`,
-        edificios: `edificios-detalle.html?id=${encodeURIComponent(id)}`
-    };
+        edificios: `edificios-detalle.html?id=${encodeURIComponent(id)}`,
+        espacios: `espacios-detalle.html?id_espacio=${encodeURIComponent(id)}`    };
 
     if (tipo === 'plantas') {
 
@@ -891,11 +890,6 @@ function navegarResultadoGlobal(tipo, id) {
 
         return;
     }
-
-    // Plantas y espacios todavía no tienen vista de detalle.
-    console.info(
-        `La vista de detalle de ${tipo} todavía no está implementada.`
-    );
 
 }
 
@@ -1002,14 +996,7 @@ function rellenarDatosPerfil() {
                 `${name.charAt(0)}${surname.charAt(0)}`.toUpperCase();
         }
 
-    } catch (error) {
-
-        console.error(
-            'No se pudieron cargar los datos del perfil:',
-            error
-        );
-
-    }
+    } catch (error) {}
 
 }
 
@@ -1302,7 +1289,6 @@ function configurarEdicionPerfil() {
 
         } catch (error) {
 
-            console.error(error);
 
             mostrarErrorFormulario(
                 message,
@@ -1398,11 +1384,6 @@ function configurarEdicionPerfil() {
             }
 
         } catch (error) {
-
-            console.error(
-                'Error en el envío de la petición:',
-                error
-            );
 
             mostrarErrorFormulario(
                 message,

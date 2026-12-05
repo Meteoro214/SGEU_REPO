@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="espacios.detail.title"></title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components/app-layout.css">
+    <link rel="stylesheet" href="../css/components/tables.css">
+    <link rel="stylesheet" href="../css/pages/espacios-detalle.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Scripts comunes -->
+    <script type="module" src="../js/common/navigation.js" defer></script>
+    <script src="../js/common/icons.js" defer></script>
+
+    <!-- Internacionalización -->
+    <script type="module" src="../js/i18n/i18n.js"></script>
+
+    <!-- Lógica del detalle -->
+    <script type="module" src="../js/modules/espacios-detalle.js" defer></script>
+</head>
+
+<body data-page="espacios">
+
+    <div class="app-layout">
+
+        <aside class="app-sidebar" id="app-sidebar"></aside>
+
+        <div class="app-main">
+
+            <header class="app-topbar"></header>
+
+            <main class="app-content space-detail-page">
+
+                <!-- CABECERA -->
+                <section class="space-detail-header">
+
+                    <div class="space-detail-header-info">
+
+                        <nav class="breadcrumb" aria-label="Ruta de navegación">
+                            <ol>
+                                <li>
+                                    <a href="bienvenida.html" data-i18n="common.appName"></a>
+                                </li>
+
+                                <li>
+                                    <span data-icon="chevron" aria-hidden="true"></span>
+                                    <a href="espacios.html" data-i18n="espacios.title"></a>
+                                </li>
+
+                                <li>
+                                    <span data-icon="chevron" aria-hidden="true"></span>
+                                    <span id="space-detail-breadcrumb" aria-current="page">—</span>
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <div class="space-detail-title-wrapper">
+
+                            <div class="space-detail-title-icon">
+                                <span data-icon="space" aria-hidden="true"></span>
+                            </div>
+
+                            <div class="space-detail-title-text">
+                                <h1 id="space-detail-name"></h1>
+                                <p data-i18n="espacios.detail.description"></p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="space-detail-header-actions">
+
+                        <a href="espacios.html" id="space-detail-back" class="btn">
+                            <span data-icon="arrow" aria-hidden="true"></span>
+                            <span data-i18n="common.back"></span>
+                        </a>
+
+                        <button type="button" id="space-detail-edit" class="btn btn-primary" hidden>
+                            <span data-icon="edit" aria-hidden="true"></span>
+                            <span data-i18n="common.edit"></span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- MENSAJES -->
+                <p id="space-detail-message" class="space-detail-message" role="status" aria-live="polite" hidden></p>
+
+                <!-- FORMULARIO DE EDICIÓN DEL ESPACIO -->
+                <section id="space-detail-edit-section" class="space-detail-edit-section" hidden>
+
+                    <article class="space-detail-card">
+
+                        <div class="space-detail-card-header">
+                            <div>
+                                <h2 data-i18n="espacios.detail.editTitle"></h2>
+                                <p data-i18n="espacios.detail.editDescription"></p>
+                            </div>
+                        </div>
+
+                        <form id="space-detail-edit-form" class="space-detail-form" novalidate>
+
+                            <input type="hidden" id="space-detail-edit-id">
+
+                            <div class="space-detail-form-grid">
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-id-display" data-i18n="espacios.form.id">
+                                    </label>
+                                    <input type="text" id="space-detail-edit-id-display" disabled>
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-name" data-i18n="espacios.form.name">
+                                    </label>
+                                    <input type="text" id="space-detail-edit-name" maxlength="100" autocomplete="off">
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-building" data-i18n="espacios.form.building">
+                                    </label>
+                                    <select id="space-detail-edit-building"></select>
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-floor" data-i18n="espacios.form.floor">
+                                    </label>
+                                    <select id="space-detail-edit-floor"></select>
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-year" data-i18n="espacios.form.academicYear">
+                                    </label>
+                                    <input type="text" id="space-detail-edit-year" maxlength="9" placeholder="2026-2027"
+                                        disabled>
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-surface" data-i18n="espacios.form.surface">
+                                    </label>
+                                    <input type="number" id="space-detail-edit-surface" min="0" max="99999999.99"
+                                        step="0.01">
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-inventory" data-i18n="espacios.form.inventory">
+                                    </label>
+                                    <input type="text" id="space-detail-edit-inventory" maxlength="30"
+                                        autocomplete="off">
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-capacity" data-i18n="espacios.form.capacity">
+                                    </label>
+                                    <input type="number" id="space-detail-edit-capacity" min="0" step="1">
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-category" data-i18n="espacios.form.category">
+                                    </label>
+                                    <select id="space-detail-edit-category">
+                                        <option value="Docencia"></option>
+                                        <option value="Investigación"></option>
+                                        <option value="Administración"></option>
+                                        <option value="Servicios externos"></option>
+                                        <option value="Infraestructura"></option>
+                                    </select>
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-faculty" data-i18n="espacios.form.faculty">
+                                    </label>
+                                    <select id="space-detail-edit-faculty"></select>
+                                </div>
+
+                                <div class="space-detail-form-group">
+                                    <label for="space-detail-edit-manager" data-i18n="espacios.form.manager">
+                                    </label>
+                                    <select id="space-detail-edit-manager"></select>
+                                </div>
+
+                            </div>
+
+                            <p id="space-detail-edit-message" class="space-detail-message" role="alert"
+                                aria-live="assertive" hidden></p>
+
+                            <div class="space-detail-form-actions">
+
+                                <button type="button" id="space-detail-edit-cancel" class="btn">
+                                    <span data-i18n="common.cancel"></span>
+                                </button>
+
+                                <button type="submit" id="space-detail-edit-save" class="btn btn-primary">
+                                    <span data-i18n="common.saveChanges"></span>
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </article>
+
+                </section>
+
+                <!-- CONTENIDO DEL DETALLE -->
+                <section id="space-detail-content" hidden>
+
+                    <!-- INFORMACIÓN GENERAL Y UBICACIÓN -->
+                    <section class="space-detail-overview">
+
+                        <article class="space-detail-card space-detail-information">
+
+                            <div class="space-detail-card-header">
+                                <div>
+                                    <h2 data-i18n="espacios.detail.generalTitle">
+                                    </h2>
+                                    <p data-i18n="espacios.detail.generalDescription">
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="space-detail-card-body">
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.id"></span>
+                                    <strong id="space-detail-id">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.name"></span>
+                                    <strong id="space-detail-name-value">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.category"></span>
+                                    <strong id="space-detail-category">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.surface"></span>
+                                    <strong id="space-detail-surface">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.inventory"></span>
+                                    <strong id="space-detail-inventory">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.capacity"></span>
+                                    <strong id="space-detail-capacity">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.academicYear"></span>
+                                    <strong id="space-detail-academic-year">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.faculty"></span>
+                                    <strong id="space-detail-faculty">—</strong>
+                                </div>
+
+                                <div class="space-detail-row">
+                                    <span data-i18n="espacios.form.manager"></span>
+                                    <strong id="space-detail-manager">—</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <!-- UBICACIÓN JERÁRQUICA -->
+                        <article class="space-detail-card space-detail-location">
+
+                            <div class="space-detail-card-header">
+                                <div>
+                                    <h2 data-i18n="espacios.detail.locationTitle"></h2>
+                                    <p data-i18n="espacios.detail.locationDescription">
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="space-detail-location-body">
+
+                                <div class="space-detail-location-node building-node">
+                                    <span data-icon="building" aria-hidden="true"></span>
+                                    <div>
+                                        <small data-i18n="espacios.detail.buildingNode"></small>
+                                        <strong id="space-detail-building">—</strong>
+                                        <span>ID: <small id="space-detail-building-id">—</small></span>
+                                    </div>
+                                </div>
+
+                                <div class="space-detail-location-connector">
+                                    <span data-icon="arrowDown" aria-hidden="true"></span>
+                                </div>
+
+                                <div class="space-detail-location-node floor-node">
+                                    <span data-icon="layers" aria-hidden="true"></span>
+                                    <div>
+                                        <small data-i18n="espacios.detail.floorNode"></small>
+                                        <strong id="space-detail-floor">—</strong>
+                                        <span>ID: <small id="space-detail-floor-id">—</small></span>
+                                    </div>
+                                </div>
+
+                                <div class="space-detail-location-connector">
+                                    <span data-icon="arrowDown" aria-hidden="true"></span>
+                                </div>
+
+                                <div class="space-detail-location-node space-node">
+                                    <span data-icon="space" aria-hidden="true"></span>
+                                    <div>
+                                        <small data-i18n="espacios.detail.spaceNode"></small>
+                                        <strong id="space-detail-map-name">—</strong>
+                                        <span>ID: <small id="space-detail-map-id">—</small></span>
+                                    </div>
+                                </div>
+
+                                <!-- FACULTAD -->
+                                <div id="space-detail-faculty-connector" class="space-detail-location-connector" hidden>
+                                    <span data-icon="arrowUp" aria-hidden="true"></span>
+                                </div>
+
+                                <div id="space-detail-faculty-node" class="space-detail-location-node faculty-node"
+                                    hidden>
+                                    <span data-icon="faculty" aria-hidden="true"></span>
+                                    <div>
+                                        <small data-i18n="espacios.detail.facultyNode"></small>
+                                        <strong id="space-detail-faculty-map-name">—</strong>
+                                        <span>ID: <small id="space-detail-faculty-map-id">—</small></span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </section>
+
+                    <!-- OCUPANTES DEL ESPACIO -->
+
+                    <section class="space-detail-occupants">
+                        <article class="space-detail-card">
+
+                            <!-- Cabecera de ocupantes -->
+                            <div class="space-detail-card-header">
+                                <div>
+                                    <h2 data-i18n="espacios.detail.occupantsTitle"></h2>
+                                    <p data-i18n="espacios.detail.occupantsDescription"></p>
+                                </div>
+
+                                <button type="button" id="space-detail-occupants-add" class="btn btn-primary" hidden>
+                                    <span data-icon="plus"></span>
+                                    <span data-i18n="espacios.detail.addOccupant"></span>
+                                </button>
+                            </div>
+
+                            <!-- Barra de búsqueda y filtros: mismas clases que espacios.html -->
+                            <div class="spaces-toolbar">
+
+                                <div class="spaces-search">
+                                    <label for="space-detail-occupants-search" data-i18n="espacios.detail.searchLabel">
+                                    </label>
+
+                                    <div class="input-wrap">
+                                        <span data-icon="search"></span>
+                                        <input type="search" id="space-detail-occupants-search" class="field-input"
+                                            data-i18n-ph="espacios.detail.searchPlaceholder">
+                                    </div>
+                                </div>
+
+                                <div class="spaces-toolbar-actions">
+
+                                    <button type="button" id="space-detail-filter-toggle" class="spaces-filter-button"
+                                        aria-expanded="false" aria-controls="space-detail-filter-panel">
+                                        <span data-icon="filter"></span>
+                                        <span data-i18n="common.filter"></span>
+                                    </button>
+
+                                    <p id="space-detail-occupants-count"></p>
+
+                                </div>
+
+                                <!-- Panel desplegable de filtros -->
+                                <div id="space-detail-filter-panel" class="spaces-filter-panel" hidden>
+
+                                    <div class="spaces-search">
+                                        <label for="space-detail-type-filter"
+                                            data-i18n="espacios.detail.occupantType"></label>
+
+                                        <div class="input-wrap">
+                                            <select id="space-detail-type-filter" class="field-input">
+                                                <option value="" data-i18n="espacios.detail.allOcupantType"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="spaces-filter-actions">
+                                        <button type="button" id="space-detail-filter-reset" class="btn btn-secondary"
+                                            data-i18n="espacios.detail.clearFilters"></button>
+
+                                        <button type="button" id="space-detail-filter-apply" class="btn btn-primary"
+                                            data-i18n="espacios.detail.applyFilters"></button>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Mensajes -->
+                            <p id="space-detail-occupants-message" class="space-detail-message" role="status" hidden>
+                            </p>
+
+                            <!-- Estado vacío -->
+                            <div id="space-detail-occupants-empty" class="space-detail-empty" hidden>
+                                <span data-icon="users" aria-hidden="true"></span>
+                            </div>
+
+                            <!-- Tabla -->
+                            <div id="space-detail-occupants-table-container"
+                                class="spaces-table-container table-container" hidden>
+                                <table class="data-table align-custom space-detail-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="espacios.detail.occupantType"></th>
+                                            <th data-i18n="espacios.detail.occupantHours"></th>
+                                            <th data-i18n="espacios.detail.occupantDays"></th>
+                                            <th data-i18n="espacios.table.actions"
+                                                id="space-detail-occupants-actions-heading" hidden></th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="space-detail-occupants-table-body"></tbody>
+                                </table>
+                            </div>
+
+                            <!-- FORMULARIO DE OCUPANTES -->
+                            <section id="space-detail-occupants-form-section"
+                                class="space-detail-occupants-form-section" hidden>
+
+                                <div class="space-detail-occupants-form-header">
+                                    <h3 data-i18n="espacios.detail.occupantFormTitle">
+                                    </h3>
+                                    <p data-i18n="espacios.detail.occupantFormDescription">
+                                    </p>
+                                </div>
+
+                                <form id="space-detail-occupants-form" class="space-detail-form" novalidate>
+
+                                    <input type="hidden" id="space-detail-occupant-id">
+
+                                    <div class="space-detail-form-grid">
+
+                                        <div class="space-detail-form-group">
+                                            <label for="space-detail-occupant-type"
+                                                data-i18n="espacios.detail.occupantType">
+                                            </label>
+                                            <select id="space-detail-occupant-type" required></select>
+                                        </div>
+
+                                        <div class="space-detail-form-group">
+                                            <label for="space-detail-occupant-hours"
+                                                data-i18n="espacios.detail.occupantHours">
+                                            </label>
+                                            <input type="number" id="space-detail-occupant-hours" min="0" max="999.99"
+                                                step="0.01" required>
+                                        </div>
+
+                                        <div class="space-detail-form-group">
+                                            <label for="space-detail-occupant-days"
+                                                data-i18n="espacios.detail.occupantDays">
+                                            </label>
+                                            <input type="number" id="space-detail-occupant-days" min="0" step="1"
+                                                required>
+                                        </div>
+
+                                    </div>
+
+                                    <p id="space-detail-occupants-form-message" class="space-detail-message"
+                                        role="alert" aria-live="assertive" hidden></p>
+
+                                    <div class="space-detail-form-actions">
+
+                                        <button type="button" id="space-detail-occupants-cancel" class="btn">
+                                            <span data-i18n="common.cancel"></span>
+                                        </button>
+
+                                        <button type="submit" id="space-detail-occupants-save" class="btn btn-primary">
+                                            <span data-i18n="common.save"></span>
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </section> <!-- OCUPANTES DEL ESPACIO -->
+
+                        </article>
+                    </section>
+
+
+                </section>
+
+                <!-- MODAL DE CONFIRMACIÓN DE ELIMINACIÓN -->
+                <div id="space-detail-feedback-modal" class="space-detail-modal" role="dialog" aria-modal="true"
+                    aria-labelledby="space-detail-feedback-text" hidden>
+
+                    <div class="space-detail-modal-content">
+
+                        <div class="space-detail-modal-icon">
+                            <span data-icon="warning" aria-hidden="true"></span>
+                        </div>
+
+                        <h2 data-i18n="common.confirm"></h2>
+
+                        <p id="space-detail-feedback-text"></p>
+
+                        <div class="space-detail-modal-actions">
+
+                            <button type="button" id="space-detail-feedback-cancel" class="btn">
+                                <span data-i18n="common.cancel"></span>
+                            </button>
+
+                            <button type="button" id="space-detail-feedback-confirm" class="btn btn-primary">
+                                <span data-i18n="common.confirm"></span>
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -178,23 +178,18 @@ CREATE TABLE espacio (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 CREATE TABLE ocupante (
-    tipo_ocupante       VARCHAR(50)  NOT NULL,
-    hrs_ocupacion       DECIMAL(5,2) NOT NULL,
-    num_dias_ocupacion  INT UNSIGNED NOT NULL,
-
-    CONSTRAINT pk_ocupante PRIMARY KEY (tipo_ocupante)
-
+    tipo_ocupante VARCHAR(50) PRIMARY KEY
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 CREATE TABLE ocupa (
-    tipo_ocupante   VARCHAR(50)  NOT NULL,
-    id_espacio      INT UNSIGNED NOT NULL,
+    id_ocupa INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    tipo_ocupante VARCHAR(50) NOT NULL,
+    id_espacio INT UNSIGNED NOT NULL,
+    hrs_ocupacion DECIMAL(5,2) NOT NULL,
+    num_dias_ocupacion INT UNSIGNED NOT NULL,
 
-    CONSTRAINT pk_ocupa PRIMARY KEY (tipo_ocupante, id_espacio),
-
-    CONSTRAINT fk_ocupa_ocupante FOREIGN KEY (tipo_ocupante) REFERENCES ocupante (tipo_ocupante) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT fk_ocupa_espacio  FOREIGN KEY (id_espacio)    REFERENCES espacio (id_espacio)     ON DELETE CASCADE ON UPDATE CASCADE
-
+    FOREIGN KEY (tipo_ocupante) REFERENCES ocupante(tipo_ocupante) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_espacio) REFERENCES espacio(id_espacio) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- ---------------------------------------------------------------------------------------------------
@@ -229,6 +224,12 @@ INSERT INTO funcionalidad (id_func, nom_func, desc_func) VALUES
     (5, 'ESPACIO', 'Acciones especificas para un espacio'),
     (6, 'TEST', 'Acciones especificas para unas pruebas');
 
+INSERT INTO ocupante (tipo_ocupante) VALUES
+    ('Docente'),
+    ('Investigador'),
+    ('Externo'),
+    ('Administración');
+
 INSERT INTO tiene_permiso (id_grupo, id_accion, id_func) VALUES
     -- ADMIN
     (1, 1, 1), (1, 1, 2), (1, 1, 3), (1, 1, 4), (1, 1, 5), (1, 1, 6),
@@ -247,3 +248,56 @@ INSERT INTO tiene_permiso (id_grupo, id_accion, id_func) VALUES
     (3, 5, 2), (3, 5, 3), (3, 5, 4), (3, 5, 5),
     (3, 6, 2), (3, 6, 3), (3, 6, 4), (3, 6, 5),
     (3, 7, 1);
+
+-- =================================================
+--              INFRAESTRUCTURA
+-- =================================================
+INSERT INTO edificio (id_edificio, nom_edificio, dir_edificio, tel_edificio, anho_acad_edificio) VALUES
+    (29,  'Edificio 3',  'Hola',        '123456789', '2029-2030'),
+    (31,  'Edificio 3',  'Hola',        '123456789', '2030-2031'),
+    (32,  'David',       'asasasasasa', '123456789', '2026-2027'),
+    (33,  'asasasa',     'zdsdsd',      '122222222', '2026-2027'),
+    (34,  'asasasa',     'zdsdsd',      '122222222', '2027-2028'),
+    (35,  'Edificio 2',  'hasash',      '123456789', '2029-2030'),
+    (83,  'asasasa',     'zdsdsd',      '122222222', '2028-2029'),
+    (167, 'Edificio 3',  'Hola',        '123456789', '2031-2032'),
+    (168, 'Edificio 3',  'Hola',        '123456789', '2040-2041'),
+    (169, 'Edificio 2',  'hasash',      '123456789', '2040-2041'),
+    (181, 'Edificiooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo', 'asas', '', '2026-2027'),
+    (182, 'Edificio 3',  'Hola',        '123456789', '2031-2032'),
+    (183, 'David',       'asasasasasa', '123456789', '2027-2028');
+
+INSERT INTO planta (id_edificio, id_planta, nom_planta, superf_total, superf_usable, anho_acad_planta) VALUES
+    (29,  1, 'asasas',   12.00,    11.76,   '2029-2030'),
+    (29,  2, 'asasa',    12121.00, 1212.00, '2029-2030'),
+    (29,  3, 'planta 3', 12.00,    12.00,   '2029-2030'),
+    (31,  1, 'asassa',   1212.00,  12.00,   '2030-2031'),
+    (32,  1, 'asasas',   1212.00,  12.00,   '2026-2027'),
+    (181, 1, 'asassa',   12.00,    12.00,   '2026-2027'),
+    (183, 1, 'asasas',   1212.00,  12.00,   '2027-2028');
+
+INSERT INTO facultad (id_facultad, nom_facultad, anho_acad_facultad) VALUES
+    (234, 'Facultad',   '2026-2027'),
+    (235, 'Facultadd',  '2026-2027'),
+    (236, 'Facultaddd', '2026-2027'),
+    (237, 'Facultadd',  '2027-2028'),
+    (238, 'Facultadd',  '2028-2029'),
+    (239, 'Facultad',   '2027-2028'),
+    (240, 'Facultadd',  '2027-2028'),
+    (241, 'Facultaddd', '2027-2028'),
+    (242, 'Facultadd',  '2029-2030'),
+    (243, 'Facultadd',  '2029-2030'),
+    (244, 'Facultad',   '2027-2028'),
+    (245, 'Facultadd',  '2027-2028'),
+    (246, 'Facultaddd', '2027-2028'),
+    (247, 'Facultadd',  '2040-2041'),
+    (248, 'Facultad',   '2040-2041'),
+    (249, 'Facultadd',  '2040-2041'),
+    (250, 'Facultadd',  '2042-2043'),
+    (251, 'Facultad',   '2042-2043'),
+    (252, 'Facultadd',  '2042-2043');
+
+-- Gestores de edificio (en el hosting estaban como usuario.id_edificio)
+INSERT INTO gestor_edificio (id_edificio, id_usuario, anho_acad_edificio) VALUES
+    (183, 551, '2027-2028'),
+    (83,  568, '2028-2029');

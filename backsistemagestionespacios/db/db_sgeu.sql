@@ -178,23 +178,18 @@ CREATE TABLE espacio (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 CREATE TABLE ocupante (
-    tipo_ocupante       VARCHAR(50)  NOT NULL,
-    hrs_ocupacion       DECIMAL(5,2) NOT NULL,
-    num_dias_ocupacion  INT UNSIGNED NOT NULL,
-
-    CONSTRAINT pk_ocupante PRIMARY KEY (tipo_ocupante)
-
+    tipo_ocupante VARCHAR(50) PRIMARY KEY
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 CREATE TABLE ocupa (
-    tipo_ocupante   VARCHAR(50)  NOT NULL,
-    id_espacio      INT UNSIGNED NOT NULL,
+    id_ocupa INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    tipo_ocupante VARCHAR(50) NOT NULL,
+    id_espacio INT UNSIGNED NOT NULL,
+    hrs_ocupacion DECIMAL(5,2) NOT NULL,
+    num_dias_ocupacion INT UNSIGNED NOT NULL,
 
-    CONSTRAINT pk_ocupa PRIMARY KEY (tipo_ocupante, id_espacio),
-
-    CONSTRAINT fk_ocupa_ocupante FOREIGN KEY (tipo_ocupante) REFERENCES ocupante (tipo_ocupante) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT fk_ocupa_espacio  FOREIGN KEY (id_espacio)    REFERENCES espacio (id_espacio)     ON DELETE CASCADE ON UPDATE CASCADE
-
+    FOREIGN KEY (tipo_ocupante) REFERENCES ocupante(tipo_ocupante) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (id_espacio) REFERENCES espacio(id_espacio) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- ---------------------------------------------------------------------------------------------------
@@ -228,6 +223,12 @@ INSERT INTO funcionalidad (id_func, nom_func, desc_func) VALUES
     (4, 'PLANTA', 'Acciones especificas para una planta'),
     (5, 'ESPACIO', 'Acciones especificas para un espacio'),
     (6, 'TEST', 'Acciones especificas para unas pruebas');
+
+INSERT INTO ocupante (tipo_ocupante) VALUES
+    ('Docente'),
+    ('Investigador'),
+    ('Externo'),
+    ('Administración');
 
 INSERT INTO tiene_permiso (id_grupo, id_accion, id_func) VALUES
     -- ADMIN

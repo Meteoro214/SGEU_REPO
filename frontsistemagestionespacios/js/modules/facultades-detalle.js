@@ -203,7 +203,6 @@ async function cargarDetalleFacultad() {
         await cargarEspaciosFacultad(facultad.id_facultad);
 
     } catch (error) {
-        console.error("Error al cargar el detalle de la facultad:", error);
 
         const mensaje = error.message === "ACCESO_DENEGADO_KO"
             ? "facultades.errors.noPermissionView"
@@ -256,7 +255,6 @@ async function cargarEspaciosFacultad(idFacultad) {
         renderizarEspaciosAsociados(espaciosActuales);
 
     } catch (error) {
-        console.error("Error al cargar los espacios de la facultad:", error);
 
         espaciosActuales = [];
         lista.innerHTML = "";
@@ -501,7 +499,6 @@ async function guardarEdicion(event) {
         document.getElementById("faculty-detail-content").hidden = false;
 
     } catch (error) {
-        console.error("Error al editar la facultad:", error);
 
         let textoError = traducir("facultades.errors.save");
 

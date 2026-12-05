@@ -608,7 +608,7 @@
     cursor: pointer;
 }
 
-.buildings-pagination button:hover:not(:disabled) {
+.buildings-pagination button:hover:not(:disabled):not(.active) {
     border-color: var(--primary);
     color: var(--primary);
 }

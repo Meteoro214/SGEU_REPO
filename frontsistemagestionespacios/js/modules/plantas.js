@@ -95,7 +95,6 @@ function configurarModales() {
     );
 
     if (!window.SGEU?.crearModal) {
-        console.error("No se ha cargado correctamente modal.js");
         return;
     }
 
@@ -286,8 +285,7 @@ async function cargarPlantas() {
 
         mostrarMensaje("");
     } catch (error) {
-        console.error("Error al cargar plantas:", error);
-
+      
         mostrarMensaje(
             traducir("plantas.errors.load"),
             "error"
@@ -1389,7 +1387,6 @@ async function guardarPlanta(evento) {
         );
 
     } catch (error) {
-        console.error("Error al guardar planta:", error);
 
         mostrarMensajeFormulario(
             traducir("plantas.errors.save")
@@ -1533,8 +1530,7 @@ async function eliminarPlanta() {
         );
 
     } catch (error) {
-        console.error("Error al eliminar planta:", error);
-
+     
         const mensaje = document.getElementById(
             "plants-feedback-text"
         );

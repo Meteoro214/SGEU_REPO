@@ -3,7 +3,7 @@
  * Las fixtures creadas por este archivo usan identificadores QA y se eliminan al terminar.
  */
 let _sufijoContador = 0;
-let tokenAdmin = '';
+let tokenAdmin = sessionStorage.getItem("sgeu_token");
 
 /**
  * Genera un sufijo numérico para evitar colisiones entre ejecuciones.
@@ -33,18 +33,7 @@ async function crear(entidad, payload) {
  * @returns {Promise<object>} Identificadores de las fixtures creadas.
  */
 async function prepararFixtures(nombreEntidad) {
-    const login = await apiPost('usuario', 'LOGIN', {
-        email: 'admin@uvigo.es',
-        pass: 'admin',
-        db_mode: "TEST"
-    });
-
-
-    if (!login.ok || !login.resource || !login.resource.token) {
-        throw new Error(login.code || 'No se pudo obtener el token para las pruebas backend');
-    }
-    tokenAdmin = login.resource.token;
-
+   
     // Estos IDs pertenecen a los datos semilla definidos en db_sgeu.sql.
     // Solo se crean datos QA que puedan editarse y eliminarse sin tocar la semilla
     const grupos = {
@@ -734,13 +723,7 @@ async function compararConBackend(nombreEntidad, accion, fixtures, overrides, re
             token: tokenPeticion,
             db_mode: "TEST"
         });
-
-        if (nombreEntidad === 'espacio' && accion === 'EDIT') {
-            console.log('[DEBUG ESPACIO EDIT]', {
-                payload: { ...payload },
-                respuesta: res
-            });
-}
+        
         const backendOk = res.ok === true;
         const backendCode = res.code || '';
         // Comprobamos que la petición sea correcta.
@@ -929,16 +912,13 @@ async function limpiarFixtures(filasExtra, fixtures) {
             db_mode: "TEST"
         });
         if (!res.ok) {
-            console.error('Limpieza de fixtures QA falló:', res.code);
             return { borradas: [], omitidas: filas.map((fila) => `${fila.tabla}: ${res.code}`) };
         }
         if (!res.resource || !Array.isArray(res.resource.borradas) || !Array.isArray(res.resource.omitidas)) {
-            console.error('Limpieza de fixtures QA devolvió una respuesta inválida:', res);
             return { borradas: [], omitidas: ['Respuesta inválida de qa_cleanup'] };
         }
         return res.resource;
     } catch (e) {
-        console.error('Limpieza de fixtures QA falló:', e);
         return { borradas: [], omitidas: filas.map((fila) => `${fila.tabla}: ${e.message}`) };
     }
 }

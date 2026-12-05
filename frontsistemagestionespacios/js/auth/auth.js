@@ -226,7 +226,6 @@ if (loginForm && loginMessage) {
 
         } catch (error) {
 
-            console.error('Error en el inicio de sesión:', error);
             mostrarErrorFormulario(loginMessage, traducir("login.SERVER_ERROR"));
 
         } finally {
@@ -437,7 +436,6 @@ if (requestForm && requestMessage) {
 
         } catch (error) {
 
-            console.error('Error en el envio de registro:', error);
             mostrarErrorFormulario(requestMessage, traducir("login.SERVER_ERROR"));
 
         } finally {

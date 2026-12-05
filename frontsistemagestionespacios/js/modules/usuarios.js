@@ -88,7 +88,6 @@ function iniciarUsuarios() {
 
 
     if (!tabla) {
-        console.error('No se ha encontrado la tabla de usuarios.');
         return;
     }
 
@@ -362,7 +361,6 @@ function iniciarUsuarios() {
 
         } catch (error) {
 
-            console.error('Error al cargar usuarios:', error);
 
             usuarios = [];
 
@@ -633,7 +631,6 @@ function iniciarUsuarios() {
 
         } catch (error) {
 
-            console.error('Error al editar usuario:', error);
 
             if (mensajeModal) {
                 mensajeModal.textContent =
@@ -1168,7 +1165,6 @@ function iniciarUsuarios() {
 
             } catch (error) {
 
-                console.error('Error al aceptar solicitud:', error);
 
                 mostrarMensaje(
                     traducir('usuarios.messages.acceptError')
@@ -1217,7 +1213,6 @@ function iniciarUsuarios() {
 
             } catch (error) {
 
-                console.error('Error al rechazar solicitud:', error);
 
                 mostrarMensaje(
                     traducir('usuarios.messages.rejectError')
@@ -1266,8 +1261,7 @@ function iniciarUsuarios() {
 
             } catch (error) {
 
-                console.error('Error al eliminar usuario:', error);
-
+             
                 mostrarMensaje(
                     traducir('usuarios.messages.deleteError')
                         .replace('{error}', error.message),
@@ -1359,7 +1353,7 @@ function iniciarUsuarios() {
                     solicitudesSeleccionadas.delete(usuario.id);
 
                 } catch (error) {
-                    console.error(
+                    .error(
                         `Error al eliminar la solicitud ${usuario.id}:`,
                         error
                     );
@@ -1482,10 +1476,6 @@ function iniciarUsuarios() {
         );
 
         if (!usuarioEncontrado) {
-            console.warn(
-                'No se ha encontrado el usuario solicitado:',
-                idUsuarioURL
-            );
             return;
         }
 
@@ -1551,10 +1541,7 @@ function mostrarFeedbackModal({
         !botonConfirmar ||
         !botonCancelar
     ) {
-        console.error(
-            'No se han encontrado todos los elementos del modal de confirmación.'
-        );
-
+     
         return Promise.resolve(false);
     }
 
@@ -1644,9 +1631,6 @@ function configurarFeedbackModal() {
     const modal = document.getElementById('users-feedback-modal');
 
     if (!modal) {
-        console.warn(
-            'No se ha encontrado el modal personalizado de confirmación.'
-        );
         return;
     }
 
@@ -1662,9 +1646,6 @@ function configurarFeedbackModal() {
 
 
     if (!botonConfirmar || !botonCancelar) {
-        console.error(
-            'Faltan los botones del modal de confirmación.'
-        );
         return;
     }
 

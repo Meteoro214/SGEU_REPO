@@ -194,88 +194,108 @@ abstract class appServiceBase
 			}
 		}
 
-		//todo Permisos específicos para la gestión de espacios.
-
-		// Permisos específicos para la gestión de espacios.
+		//Permisos específicos para la gestión de espacios.
 		if ($nombreFuncionalidad === 'ESPACIO') {
 
-			// La consulta del catálogo utiliza el permiso SEARCH de ESPACIO.
 			if ($accionNombre === 'SEARCH_TIPOS_OCUPANTE') {
 				$accionNombre = 'SEARCH';
 			}
 
-			// Solo ADMIN puede crear espacios.
-			if ($accionNombre === 'ADD' && $idGrupoUsuario !== 1) {
-				return array(
-					'ok' => false,
-					'code' => 'ACCESO_DENEGADO_KO',
-					'message' => 'Solo el administrador puede crear espacios.'
-				);
-			}
+			if (
+				$idGrupoUsuario === 2 &&
+				in_array($accionNombre, ['EDIT', 'DELETE'])
+			) {
+				$idEspacio = isset($_POST['id_espacio'])
+					? intval($_POST['id_espacio']) : 0;
 
-			// EDIT y DELETE: solo ADMIN o el gestor responsable.
-			if (in_array($accionNombre, ['EDIT', 'DELETE'])) {
-
-				// Los usuarios que no sean ADMIN ni GESTOR no pueden gestionar espacios.
-				if (!in_array($idGrupoUsuario, [1, 2])) {
+				if ($idEspacio <= 0 || $idUsuarioToken === null) {
 					return array(
 						'ok' => false,
 						'code' => 'ACCESO_DENEGADO_KO',
-						'message' => 'No tienes permiso para gestionar espacios.'
+						'message' => 'No se ha indicado un espacio válido.'
 					);
 				}
 
-				// ADMIN conserva sus permisos generales.
-				if ($idGrupoUsuario === 2) {
-
-					$idEspacio = isset($_POST['id_espacio'])
-						? intval($_POST['id_espacio'])
-						: 0;
-
-					if ($idEspacio <= 0 || $idUsuarioToken === null) {
-						return array(
-							'ok' => false,
-							'code' => 'ACCESO_DENEGADO_KO',
-							'message' => 'No se ha indicado un espacio válido.'
-						);
-					}
-
-					include_once './base/mapping.php';
-
-					$mapEspacio = new mapping('espacio');
-
-					$sqlEspacio = "
+				include_once './base/mapping.php';
+				$mapEspacio = new mapping('espacio');
+				$sqlEspacio = "
                 SELECT id_espacio
                 FROM espacio
                 WHERE id_espacio = $idEspacio
                   AND id_gestor = $idUsuarioToken
                 LIMIT 1
-            ";
+				";
+				$resultadoEspacio = $mapEspacio->lanzarqueryconresults($sqlEspacio);
 
-					$resultadoEspacio = $mapEspacio->lanzarqueryconresults(
-						$sqlEspacio
+				if (!$resultadoEspacio['ok']) {
+					return array(
+						'ok' => false,
+						'code' => 'ERROR_VERIFICAR_ASIGNACION_KO',
+						'message' => 'No se pudo comprobar la asignación del gestor.'
 					);
-
-					if (!$resultadoEspacio['ok']) {
-						return array(
-							'ok' => false,
-							'code' => 'ERROR_VERIFICAR_ASIGNACION_KO',
-							'message' => 'No se pudo comprobar la asignación del espacio.'
-						);
-					}
-
-					if (empty($resultadoEspacio['resource'])) {
-						return array(
-							'ok' => false,
-							'code' => 'ACCESO_DENEGADO_KO',
-							'message' => 'No tienes asignado este espacio.'
-						);
-					}
-
-					// El gestor necesita el permiso MANAGE para ESPACIO.
-					$accionNombre = 'MANAGE';
 				}
+				if (empty($resultadoEspacio['resource'])) {
+					return array(
+						'ok' => false,
+						'code' => 'ACCESO_DENEGADO_KO',
+						'message' => 'No tienes asignado este espacio.'
+					);
+				}
+
+				$accionNombre = 'MANAGE';
 			}
+
+
+			if ($idGrupoUsuario === 2 && $accionNombre === 'ADD') {
+				$idEdificio = isset($_POST['id_edificio'])
+					? intval($_POST['id_edificio']) : 0;
+
+				if ($idEdificio <= 0 || $idUsuarioToken === null) {
+					return array(
+						'ok' => false,
+						'code' => 'ACCESO_DENEGADO_KO',
+						'message' => 'No se ha indicado un edificio válido.'
+					);
+				}
+
+				include_once './base/mapping.php';
+				$mapGestor = new mapping('gestor_edificio');
+
+				$sqlAsignacion = "
+						SELECT 1
+						FROM edificio e
+						INNER JOIN gestor_edificio ge
+							ON ge.id_edificio = e.id_edificio
+							AND ge.anho_acad_edificio = e.anho_acad_edificio
+						WHERE e.id_edificio = $idEdificio
+							AND ge.id_usuario = $idUsuarioToken
+						LIMIT 1
+					";
+
+				$resultadoAsignacion = $mapGestor->lanzarqueryconresults(
+					$sqlAsignacion
+				);
+
+				if (!$resultadoAsignacion['ok']) {
+					return array(
+						'ok' => false,
+						'code' => 'ERROR_VERIFICAR_ASIGNACION_KO',
+						'message' => 'No se pudo comprobar la asignación del gestor.'
+					);
+				}
+
+				if (empty($resultadoAsignacion['resource'])) {
+					return array(
+						'ok' => false,
+						'code' => 'ACCESO_DENEGADO_KO',
+						'message' => 'No tienes asignado este edificio.'
+					);
+				}
+
+				$accionNombre = 'MANAGE';
+
+			}
+
 		}
 
 
@@ -307,8 +327,7 @@ abstract class appServiceBase
 
 	}
 
-	function ejecutar($skip = false)
-	{
+	function ejecutar($skip = false){
 
 		$permisoValido = $this->verificarPermisos();
 		if ($skip === false and $permisoValido !== true) {
@@ -344,8 +363,7 @@ abstract class appServiceBase
 	 * @param mixed $entidad
 	 * @return object
 	 */
-	function crearModelOne($entidad)
-	{
+	function crearModelOne($entidad){
 		$entidadbase = $entidad;
 		include_once './app/' . $entidadbase . '/' . $entidadbase . '_MODEL.php';
 		$entidadbase = $entidadbase . '_MODEL';
@@ -356,8 +374,7 @@ abstract class appServiceBase
 		return $this->entidad;
 	}
 
-	function rellenaModel(&$obj_entidad, $listaAtributos, $listaAtributosSelect)
-	{
+	function rellenaModel(&$obj_entidad, $listaAtributos, $listaAtributosSelect){
 
 		$objeto = $obj_entidad;
 
@@ -403,8 +420,7 @@ abstract class appServiceBase
 	/**
 	 * Para ADD EDIT o DELETE, comprueba los valores que no sean nulos
 	 */
-	function comprobarnulos()
-	{
+	function comprobarnulos(){
 
 		if (in_array($_POST['action'], ['SEARCH', 'SEARCH_BY', 'GLOBAL_SEARCH', 'SEARCH_TIPOS_OCUPANTE'])) {
 		} else {
@@ -423,8 +439,7 @@ abstract class appServiceBase
 
 	}
 
-	function reactivarRegistro($campoActivo)
-	{
+	function reactivarRegistro($campoActivo){
 		$this->modelo->foraneas = [];
 		$resultado = $this->modelo->SEARCH_BY();
 
@@ -453,8 +468,7 @@ abstract class appServiceBase
 		return $res;
 	}
 
-	function obtenerDatosToken()
-	{
+	function obtenerDatosToken(){
 		include_once './base/JWT/token.php';
 		$token = isset($_POST['token']) ? $_POST['token'] : '';
 

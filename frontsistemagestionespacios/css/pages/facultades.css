@@ -469,7 +469,7 @@
     cursor: pointer;
 }
 
-.faculties-pagination button:hover:not(:disabled) {
+.faculties-pagination button:hover:not(.active) {
     border-color: var(--primary);
     color: var(--primary);
 }

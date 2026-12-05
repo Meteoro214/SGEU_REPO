@@ -19,13 +19,17 @@ class busqueda_MODEL extends mappingBase {
         $resultados = array(
             'usuarios' => array(),
             'facultades' => array(),
-            'edificios' => array()
+            'edificios' => array(),
+            'plantas' => array(),
+            'espacios' => array()
         );
 
         $permisos = array(
             'usuarios' => 'USER',
             'facultades' => 'FACULTAD',
             'edificios' => 'EDIFICIO',
+            'plantas' => 'PLANTA',
+            'espacios' => 'ESPACIO'
         );
 
         foreach ($permisos as $clave => $funcionalidad) {
@@ -47,7 +51,14 @@ class busqueda_MODEL extends mappingBase {
                 case 'edificios':
                     $resultados['edificios'] = $this->buscarEdificios($texto,$id);
                     break;
-                
+
+                case 'plantas':
+                    $resultados['plantas'] = $this->buscarPlantas($texto,$id);
+                    break;
+
+                case 'espacios':
+                    $resultados['espacios'] = $this->buscarEspacios($texto,$id);
+                    break;
             }
         }
 
@@ -181,6 +192,75 @@ class busqueda_MODEL extends mappingBase {
 
         return $this->consultar('edificio', $sql);
     }
+
+    /**
+     * Búsqueda de plantas.
+     * La clave de una planta está formada por id_edificio e id_planta.
+     */
+    private function buscarPlantas($texto, $idUsuario = null) {
+        $patron = $this->prepararTexto($texto);
+        $limite = intval($this->limite);
+
+        $sql = "SELECT
+                    p.id_edificio,
+                    p.id_planta,
+                    p.nom_planta
+                FROM planta p
+                INNER JOIN edificio e ON e.id_edificio = p.id_edificio
+                WHERE p.nom_planta LIKE {$patron}";
+
+        if ($idUsuario !== null) {
+            $idUsuarioInt = intval($idUsuario);
+            $sql .= " AND EXISTS (
+                SELECT 1
+                FROM gestor_edificio ge
+                WHERE ge.id_edificio = e.id_edificio
+                AND ge.anho_acad_edificio = e.anho_acad_edificio
+                AND ge.anho_acad_edificio = p.anho_acad_planta
+                AND ge.id_usuario = {$idUsuarioInt}
+            )";
+        }
+        $sql .= " ORDER BY p.nom_planta LIMIT {$limite}";
+
+        return $this->consultar('planta', $sql);
+    }
+
+    /**
+     * Búsqueda de espacios.
+     */
+    private function buscarEspacios($texto, $idUsuario = null) {
+        $patron = $this->prepararTexto($texto);
+        $limite = intval($this->limite);
+        $sql = "SELECT
+                    s.id_espacio,
+                    s.nom_espacio,
+                    s.num_invent_espacio,
+                    s.cat_espacio,
+                    s.id_edificio,
+                    s.id_planta
+                FROM espacio s
+                INNER JOIN edificio e ON e.id_edificio = s.id_edificio
+                WHERE (
+                    s.nom_espacio LIKE {$patron}
+                    OR s.num_invent_espacio LIKE {$patron}
+                    OR s.cat_espacio LIKE {$patron}
+                )";
+        if ($idUsuario !== null) {
+            $idUsuarioInt = intval($idUsuario);
+            $sql .= " AND EXISTS (
+                SELECT 1
+                FROM gestor_edificio ge
+                WHERE ge.id_edificio = e.id_edificio
+                AND ge.anho_acad_edificio = e.anho_acad_edificio
+                AND ge.anho_acad_edificio = s.anho_acad_espacio
+                AND ge.id_usuario = {$idUsuarioInt}
+            )";
+        }
+
+        $sql .= " ORDER BY s.nom_espacio LIMIT {$limite}";
+        return $this->consultar('espacio', $sql);
+    }
+
 
     /**
      * Ejecuta una consulta preparada y devuelve sus filas (o array vacío si no hay resultados).

@@ -1,6 +1,527 @@
 <!--
   Archivo: espacios.html
-  Descripción: Página de gestión de espacios universitarios.
-  Permite consultar y gestionar los espacios físicos,
-  su ubicación, características y estado.
+  Descripción: Página de gestión de espacios.
+  Permite consultar y gestionar los espacios de los edificios
+  del Sistema de Gestión de Espacios Universitarios.
 -->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="espacios.pageTitle"></title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components/app-layout.css">
+    <link rel="stylesheet" href="../css/components/tables.css">
+    <link rel="stylesheet" href="../css/pages/espacios.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Scripts comunes -->
+    <script type="module" src="../js/common/navigation.js" defer></script>
+    <script src="../js/common/icons.js" defer></script>
+    <script src="../js/common/modal.js" defer></script>
+
+    <!-- Internacionalización -->
+    <script type="module" src="../js/i18n/i18n.js"></script>
+
+    <!-- Lógica de espacios -->
+    <script type="module" src="../js/modules/espacios.js" defer></script>
+</head>
+
+<body data-page="espacios">
+
+    <div class="app-layout">
+
+        <aside class="app-sidebar" id="app-sidebar"></aside>
+
+        <div class="app-main">
+
+            <header class="app-topbar"></header>
+
+            <main class="app-content spaces-page">
+
+                <!-- CABECERA -->
+                <section class="spaces-header">
+
+                    <div class="page-header-info">
+
+                        <nav class="breadcrumb" aria-label="Ruta de navegación">
+                            <ol>
+                                <li>
+                                    <a href="bienvenida.html" data-i18n="common.appName"></a>
+                                </li>
+
+                                <li>
+                                    <span data-icon="chevron" aria-hidden="true"></span>
+                                    <span aria-current="page" data-i18n="espacios.title"></span>
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <div class="spaces-title-wrapper">
+
+                            <div class="spaces-title-icon">
+                                <span data-icon="space" aria-hidden="true"></span>
+                            </div>
+
+                            <div class="spaces-title-text">
+                                <h1 data-i18n="espacios.title"></h1>
+
+                                <p data-i18n="espacios.description"></p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="page-header-actions">
+
+                        <button type="button" id="spaces-new-button" class="btn btn-primary" data-require="ADMIN | GESTOR">
+                            <span data-icon="plus" aria-hidden="true"></span>
+                            <span data-i18n="espacios.newButton"></span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTENIDO -->
+                <section class="spaces-content">
+
+                    <!-- BÚSQUEDA Y FILTROS -->
+                    <div class="spaces-toolbar">
+
+                        <!-- Búsqueda -->
+                        <div class="spaces-search">
+
+                            <label for="spaces-search" data-i18n="espacios.search"></label>
+
+                            <div class="input-wrap">
+
+                                <span data-icon="search" aria-hidden="true"></span>
+
+                                <input type="search" id="spaces-search" class="field-input"
+                                    placeholder="Buscar por nombre de espacio, edificio o planta..."
+                                    data-i18n-ph="espacios.searchPlaceholder" autocomplete="off">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Acciones de la barra -->
+                        <div class="spaces-toolbar-actions">
+
+                            <button type="button" id="spaces-filter-toggle" class="spaces-filter-button"
+                                aria-expanded="false" aria-controls="spaces-filter-panel">
+                                <span data-icon="filter" aria-hidden="true"></span>
+                                <span data-i18n="common.filter"></span>
+                            </button>
+
+                            <p id="spaces-count" aria-live="polite"></p>
+
+                        </div>
+
+
+                        <!-- Panel desplegable -->
+                        <div id="spaces-filter-panel" class="spaces-filter-panel" hidden>
+
+                            <div class="spaces-filter">
+
+                                <label for="spaces-building-filter" data-i18n="espacios.filter.building"></label>
+
+                                <select id="spaces-building-filter" class="field-input">
+                                    <option value="" data-i18n="espacios.filter.allBuildings"></option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="spaces-filter">
+
+                                <label for="spaces-floor-filter" data-i18n="espacios.filter.floor"></label>
+
+                                <select id="spaces-floor-filter" class="field-input" disabled>
+                                    <option value="" data-i18n="espacios.filter.allFloors"></option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="spaces-filter">
+
+                                <label for="spaces-category-filter" data-i18n="espacios.filter.category"></label>
+
+                                <select id="spaces-category-filter" class="field-input">
+                                    <option value="" data-i18n="espacios.filter.allCategories"></option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="spaces-filter">
+
+                                <label for="spaces-year-filter" data-i18n="espacios.filter.academicYear"></label>
+
+                                <select id="spaces-year-filter" class="field-input">
+                                    <option value="" data-i18n="espacios.filter.allYears"></option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="spaces-filter-actions">
+
+                                <button type="button" id="spaces-filter-reset" class="btn"
+                                    data-i18n="espacios.filter.clearFilters"></button>
+
+                                <button type="button" id="spaces-filter-apply" class="btn btn-primary"
+                                    data-i18n="espacios.filter.applyFilters"></button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MENSAJES -->
+                    <p id="spaces-message" class="spaces-message" role="status" aria-live="polite" hidden></p>
+
+
+                    <!-- TABLA -->
+                    <div class="spaces-table-container table-container">
+
+                        <table class="spaces-table data-table align-custom">
+
+
+                            <thead>
+                                <tr>
+                                    <th scope="col" data-i18n="espacios.table.id">
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.buildingId">
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.floorId">
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.name">
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.building">
+                                        
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.floor">
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.category">
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.academicYear">
+                                    </th>
+
+                                    <th scope="col" data-i18n="espacios.table.actions">
+                                    </th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody id="spaces-table-body">
+                                <!-- Los espacios se generan desde espacios.js -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- ESTADO VACÍO -->
+                    <div id="spaces-empty" class="spaces-empty" hidden>
+
+                        <span data-icon="space" aria-hidden="true"></span>
+
+                        <h2 data-i18n="espacios.emptyTitle">
+                        </h2>
+
+                        <p data-i18n="espacios.empty">
+                        </p>
+
+                    </div>
+
+
+                    <!-- PAGINACIÓN -->
+                    <nav id="spaces-pagination" class="spaces-pagination" aria-label="Paginación de espacios"></nav>
+
+                </section>
+
+            </main>
+
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         MODAL DE CREACIÓN Y EDICIÓN DE ESPACIOS
+         ===================================================== -->
+
+    <div id="spaces-modal" class="spaces-modal" role="dialog" aria-modal="true" aria-labelledby="spaces-modal-title"
+        aria-describedby="spaces-modal-description" hidden>
+
+        <div class="spaces-modal-overlay" data-modal-close></div>
+
+        <div class="spaces-modal-content">
+
+            <!-- CABECERA -->
+            <div class="spaces-modal-header">
+
+                <div>
+
+                    <h2 id="spaces-modal-title" data-i18n="espacios.modal.newTitle">
+                    </h2>
+
+                    <p id="spaces-modal-description" data-i18n="espacios.modal.newDescription">
+                    </p>
+
+                </div>
+
+                <button type="button" class="spaces-modal-close" data-modal-close aria-label="Cerrar">
+                    <span data-icon="close" aria-hidden="true"></span>
+                </button>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form id="spaces-form" novalidate>
+
+                <input type="hidden" id="spaces-id">
+
+                <div class="spaces-modal-body">
+
+                    <div class="spaces-form-grid">
+
+                        <!-- IDENTIFICADOR: SOLO EDICIÓN -->
+                        <div class="spaces-form-group" id="spaces-id-group" hidden>
+
+                            <label for="spaces-id-display" data-i18n="espacios.form.id">
+                            </label>
+
+                            <input type="text" id="spaces-id-display" class="field-input" disabled>
+
+                        </div>
+
+
+                        <!-- EDIFICIO -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-building" data-i18n="espacios.form.building">
+                            </label>
+
+                            <select id="spaces-building" class="field-input">
+                                <option value="" data-i18n="espacios.form.selectBuilding">
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- PLANTA -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-floor" data-i18n="espacios.form.floor">
+                            </label>
+
+                            <select id="spaces-floor" class="field-input" disabled>
+                                <option value="" data-i18n="espacios.form.selectFloor">
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- NOMBRE -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-name" data-i18n="espacios.form.name">
+                            </label>
+
+                            <input type="text" id="spaces-name" class="field-input" maxlength="100" autocomplete="off">
+
+                        </div>
+
+
+                        <!-- CATEGORÍA -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-category" data-i18n="espacios.form.category">
+                            </label>
+
+                            <select id="spaces-category" class="field-input">
+                                <option value="" data-i18n="espacios.form.selectCategory">
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- AÑO ACADÉMICO -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-academic-year" data-i18n="espacios.form.academicYear">
+                            </label>
+
+                            <input type="text" id="spaces-academic-year" class="field-input" disabled>
+
+                            <p class="spaces-field-help" data-i18n="espacios.form.academicYearHelp">
+                            </p>
+
+                        </div>
+
+
+                        <!-- SUPERFICIE -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-surface" data-i18n="espacios.form.surface">
+                            </label>
+
+                            <input type="number" id="spaces-surface" class="field-input" min="0.01" step="0.01">
+
+                        </div>
+
+
+                        <!-- INVENTARIO -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-inventory" data-i18n="espacios.form.inventory">
+                            </label>
+
+                            <input type="text" id="spaces-inventory" class="field-input">
+
+                        </div>
+
+
+                        <!-- AFORO -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-capacity" data-i18n="espacios.form.capacity">
+                            </label>
+
+                            <input type="number" id="spaces-capacity" class="field-input" min="0" step="1">
+
+                        </div>
+
+
+                        <!-- FACULTAD -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-faculty" data-i18n="espacios.form.faculty">
+                            </label>
+
+                            <select id="spaces-faculty" class="field-input">
+                                <option value="" data-i18n="espacios.form.noFaculty">
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- GESTOR -->
+                        <div class="spaces-form-group">
+
+                            <label for="spaces-manager" data-i18n="espacios.form.manager">
+                            </label>
+
+                            <select id="spaces-manager" class="field-input">
+                                <option value="" data-i18n="espacios.form.noManager">
+                                </option>
+                            </select>
+
+                            <p class="spaces-field-help" data-i18n="espacios.form.managerHelp">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MENSAJE DEL FORMULARIO -->
+                    <p id="spaces-modal-message" class="spaces-message" role="alert" aria-live="assertive" hidden></p>
+
+                </div>
+
+
+                <!-- PIE -->
+                <div class="spaces-modal-footer">
+
+                    <button type="button" class="btn" data-modal-close>
+                        <span data-i18n="common.cancel"></span>
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="spaces-save-button">
+                        <span data-i18n="common.save"></span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MODAL DE CONFIRMACIÓN Y MENSAJES
+         ===================================================== -->
+
+    <div id="spaces-feedback-modal" class="spaces-feedback-modal" hidden>
+
+        <div class="spaces-feedback-overlay"></div>
+
+        <section class="spaces-feedback-content" role="dialog" aria-modal="true" aria-labelledby="spaces-feedback-title"
+            aria-describedby="spaces-feedback-text">
+
+            <div class="spaces-feedback-icon" id="spaces-feedback-icon">
+                <span data-icon="warning" aria-hidden="true"></span>
+            </div>
+
+            <div class="spaces-feedback-header">
+
+                <h2 id="spaces-feedback-title">
+                    <span data-i18n="espacios.confirmations.title"></span>
+                </h2>
+
+                <p id="spaces-feedback-text">
+                    <span data-i18n="espacios.confirmations.deleteMessage"></span>
+                </p>
+
+            </div>
+
+            <div class="spaces-feedback-actions">
+
+                <button type="button" class="btn" id="spaces-feedback-cancel">
+                    <span data-i18n="common.cancel"></span>
+                </button>
+
+                <button type="button" class="btn btn-primary" id="spaces-feedback-confirm">
+                    <span data-i18n="common.confirm"></span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>
