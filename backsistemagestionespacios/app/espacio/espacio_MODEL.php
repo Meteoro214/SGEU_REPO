@@ -37,10 +37,22 @@ class espacio_MODEL extends modelBase {
         // Construir las condiciones.
         $condiciones = $map->construirCondicionesWhereLIKE($filtros);
 
-        // Consulta principal.
+        // Consulta principal con información del edificio y la planta.
         $consultaBase = "
-            SELECT *
-            FROM espacio
+            SELECT
+                e.*,
+                (
+                    SELECT ed.nom_edificio
+                    FROM edificio ed
+                    WHERE ed.id_edificio = e.id_edificio
+                ) AS nom_edificio,
+                (
+                    SELECT p.nom_planta
+                    FROM planta p
+                    WHERE p.id_edificio = e.id_edificio
+                    AND p.id_planta = e.id_planta
+                ) AS nom_planta
+            FROM espacio e
             WHERE $condiciones
         ";
 

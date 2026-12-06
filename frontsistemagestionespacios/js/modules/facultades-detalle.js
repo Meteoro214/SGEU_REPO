@@ -139,7 +139,7 @@ function validarAnhoDetalle() {
     const anhoFin = Number(coincidencia[2]);
     const anhoActual = new Date().getFullYear();
     if (anhoInicio < anhoActual) {
-                mostrarErrorCampo(
+        mostrarErrorCampo(
             input,
             traducir("facultades.validation.academicYearMin")
         );
@@ -199,7 +199,7 @@ async function cargarDetalleFacultad() {
         facultadActual = facultad;
 
         renderizarDetalleFacultad(facultad);
-        
+
         await cargarEspaciosFacultad(facultad.id_facultad);
 
     } catch (error) {
@@ -300,18 +300,31 @@ function renderizarEspaciosAsociados(espacios) {
 
         const categoria = document.createElement("p");
         categoria.className = "faculty-detail-space-category";
-        categoria.textContent = espacio.cat_espacio || "—";
-
+        categoria.textContent = espacio.cat_espacio
+            ? traducir(`espacios.detail.categories.${espacio.cat_espacio}`)
+            : "—";
         const datos = document.createElement("div");
         datos.className = "faculty-detail-space-data";
 
         datos.append(
             crearDatoEspacioFacultad(
-                "Superficie",
+                traducir("facultades.table.academicYear"),
+                espacio.anho_acad_espacio
+            ),
+            crearDatoEspacioFacultad(
+                traducir("edificios.table.name"),
+                espacio.nom_edificio
+            ),
+            crearDatoEspacioFacultad(
+                traducir("plantas.table.name"),
+                espacio.nom_planta
+            ),
+            crearDatoEspacioFacultad(
+                traducir("plantas.form.surface"),
                 formatearSuperficieEspacio(espacio.superf_espacio)
             ),
             crearDatoEspacioFacultad(
-                "Capacidad máxima",
+                traducir("espacios.detail.maxCapacity"),
                 espacio.num_ocupantes_max ?? "—"
             )
         );
@@ -320,7 +333,7 @@ function renderizarEspaciosAsociados(espacios) {
         pie.className = "faculty-detail-space-card-footer";
 
         const textoVer = document.createElement("span");
-        textoVer.textContent = "Ver detalles";
+        textoVer.textContent = traducir("common.viewDetails");
 
         const flecha = document.createElement("span");
         flecha.dataset.icon = "arrow";
@@ -587,7 +600,7 @@ function renderizarDetalleFacultad(facultad) {
 ========================================================= */
 
 function mostrarError(clave) {
-    
+
     claveErrorActual = clave;
     const mensaje = traducir(clave);
 
