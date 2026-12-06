@@ -5,30 +5,33 @@ include_once './base/appServiceBase.php';
 include_once './base/mapping.php';
 include_once './base/JWT/token.php';
 
-class edificio_SERVICE extends appServiceBase{
+class edificio_SERVICE extends appServiceBase
+{
 
 	public $modelo;
 
 	//METODOS
 
-	function __construct(){
+	function __construct()
+	{
 
 		parent::__construct();
 
 	}
 
-	function inicializarRest(){
+	function inicializarRest()
+	{
 
-		$this->listaAtributos = array('id_edificio','nom_edificio','dir_edificio','tel_edificio','anho_acad_edificio');
+		$this->listaAtributos = array('id_edificio', 'nom_edificio', 'dir_edificio', 'tel_edificio', 'anho_acad_edificio');
 
-		$this->listaAtributosSelect = array('id_edificio','nom_edificio','dir_edificio','tel_edificio','anho_acad_edificio');
+		$this->listaAtributosSelect = array('id_edificio', 'nom_edificio', 'dir_edificio', 'tel_edificio', 'anho_acad_edificio');
 
 		$this->notnull = array(
-						'ADD' => array('nom_edificio','dir_edificio','anho_acad_edificio'),
-						'EDIT' => array('nom_edificio','dir_edificio','anho_acad_edificio'),
-						'DELETE' => array('id_edificio'),
-    					'DUPLICAR' => array('anho_acad_edificio')
-						);
+			'ADD' => array('nom_edificio', 'dir_edificio', 'anho_acad_edificio'),
+			'EDIT' => array('nom_edificio', 'dir_edificio', 'anho_acad_edificio'),
+			'DELETE' => array('id_edificio'),
+			'DUPLICAR' => array('anho_acad_edificio')
+		);
 
 		$this->modelo = $this->crearModelOne('edificio');
 	}
@@ -37,21 +40,22 @@ class edificio_SERVICE extends appServiceBase{
 	 * Duplica edificios y copia sus gestores a las nuevas copias.
 	 * Toda la operación se realiza dentro de una única transacción.
 	 */
-	function DUPLICAR() {
+	function DUPLICAR()
+	{
 
 		$ids = $_POST['edificios'] ?? array();
 
 		// El frontend serializa los arrays como JSON.
 		if (is_string($ids)) {
-    		$ids = json_decode($ids);
+			$ids = json_decode($ids);
 
-    		if (json_last_error() !== JSON_ERROR_NONE || !is_array($ids)) {
-        		return array(
-            		'ok' => false,
-            		'code' => 'EDIFICIOS_SELECCION_KO',
-            		'message' => 'Debes seleccionar al menos un edificio.'
-        		);
-    		}
+			if (json_last_error() !== JSON_ERROR_NONE || !is_array($ids)) {
+				return array(
+					'ok' => false,
+					'code' => 'EDIFICIOS_SELECCION_KO',
+					'message' => 'Debes seleccionar al menos un edificio.'
+				);
+			}
 		}
 
 		if (!is_array($ids) || empty($ids)) {
@@ -108,8 +112,9 @@ class edificio_SERVICE extends appServiceBase{
 		$mapEdificio = new mapping('edificio');
 		$mapGestorEdificio = new mapping('gestor_edificio');
 		$mapPlanta = new mapping('planta');
+		$mapEspacio = new mapping('espacio');
 
-		
+
 		$idsSQL = implode(',', $idsValidados);
 		$anhoDestinoSQL = addslashes($anhoDestino);
 		$creados = array();
@@ -142,7 +147,7 @@ class edificio_SERVICE extends appServiceBase{
 				throw new Exception($detalle);
 			}
 			$originales = is_array($resOriginales['resource']) ? $resOriginales['resource'] : array();
-	
+
 			// Comprobar que existen todos los edificios seleccionados.
 			if (count($originales) !== count($idsValidados)) {
 				$mapEdificio->lanzarquery("ROLLBACK");
@@ -169,7 +174,7 @@ class edificio_SERVICE extends appServiceBase{
 						'code' => 'ANHO_ORIGEN_INVALIDO_KO'
 					);
 				}
-				
+
 				$inicioOrigen = intval($origen[1]);
 				$finOrigen = intval($origen[2]);
 				if (
@@ -195,7 +200,7 @@ class edificio_SERVICE extends appServiceBase{
 					'code' => 'ANHO_DESTINO_NO_POSTERIOR_KO',
 					'message' => 'El año destino debe ser posterior al año de origen más reciente.'
 				);
-			}	
+			}
 
 			//Comprobar conflictos de gestores antes de duplicar.
 			$sqlConflictos = "
@@ -247,7 +252,7 @@ class edificio_SERVICE extends appServiceBase{
 
 				$conflictos[] = array(
 					'id_usuario' => intval($filaConflicto['id_usuario']),
-					'nombre' => trim($filaConflicto['nom_usuario'].' '.$filaConflicto['apell_usuario']),
+					'nombre' => trim($filaConflicto['nom_usuario'] . ' ' . $filaConflicto['apell_usuario']),
 					'motivo' => implode(' y ', $motivos)
 				);
 			}
@@ -257,14 +262,14 @@ class edificio_SERVICE extends appServiceBase{
 
 				$mensajes = array();
 				foreach ($conflictos as $conflicto) {
-					$mensajes[] = $conflicto['nombre'].': '.$conflicto['motivo'];
+					$mensajes[] = $conflicto['nombre'] . ': ' . $conflicto['motivo'];
 				}
 
 				return array(
 					'ok' => false,
 					'code' => 'GESTORES_CONFLICTO_DUPLICACION_KO',
 					'message' => 'No se pueden duplicar los edificios por los siguientes conflictos: ' .
-						implode('; ', $mensajes).'.'
+						implode('; ', $mensajes) . '.'
 				);
 			}
 
@@ -293,7 +298,7 @@ class edificio_SERVICE extends appServiceBase{
 						'{$anhoDestinoSQL}'
 					)
 				";
-				
+
 				$resInsertEdificio = $mapEdificio->lanzarquery($sqlInsertEdificio);
 				if (!$resInsertEdificio['ok']) {
 					$detalle = is_string($resInsertEdificio['resource']) ? $resInsertEdificio['resource'] : 'Error al insertar el edificio duplicado.';
@@ -308,7 +313,7 @@ class edificio_SERVICE extends appServiceBase{
 						'No se pudo obtener el identificador del edificio nuevo.'
 					);
 				}
-				
+
 				// Duplicar las plantas del edificio original.
 				$sqlDuplicarPlantas = "
 					INSERT INTO planta (
@@ -328,14 +333,53 @@ class edificio_SERVICE extends appServiceBase{
 						'{$anhoDestinoSQL}'
 					FROM planta
 					WHERE id_edificio = {$idOriginal}
-				";				
-				
+				";
+
 				$resPlantas = $mapPlanta->lanzarquery($sqlDuplicarPlantas);
 
 				if (!$resPlantas['ok']) {
 					$detalle = is_string($resPlantas['resource']) ? $resPlantas['resource'] : 'Error al duplicar las plantas.';
 					throw new Exception($detalle);
-				}				
+				}
+
+				// Duplicar los espacios del edificio original.
+				$sqlDuplicarEspacios = "
+    INSERT INTO espacio (
+        nom_espacio,
+        superf_espacio,
+        num_invent_espacio,
+        num_ocupantes_max,
+        cat_espacio,
+        anho_acad_espacio,
+        id_edificio,
+        id_planta,
+        id_facultad,
+        id_gestor
+    )
+    SELECT
+        nom_espacio,
+        superf_espacio,
+        num_invent_espacio,
+        num_ocupantes_max,
+        cat_espacio,
+        '{$anhoDestinoSQL}',
+        {$idNuevo},
+        id_planta,
+        id_facultad,
+        id_gestor
+    FROM espacio
+    WHERE id_edificio = {$idOriginal}
+";
+
+				$resEspacios = $mapEspacio->lanzarquery($sqlDuplicarEspacios);
+
+				if (!$resEspacios['ok']) {
+					$detalle = is_string($resEspacios['resource'])
+						? $resEspacios['resource']
+						: 'Error al duplicar los espacios.';
+
+					throw new Exception($detalle);
+				}
 
 				// Copiar las asignaciones de gestores del edificio original.
 				$sqlDuplicarGestores = "
@@ -358,7 +402,7 @@ class edificio_SERVICE extends appServiceBase{
 					$detalle = is_string($resGestores['resource']) ? $resGestores['resource'] : 'Error al copiar los gestores.';
 					throw new Exception($detalle);
 				}
-				
+
 				$creados[] = array(
 					'id_edificio' => $idNuevo,
 					'nom_edificio' => $nombre,
@@ -374,13 +418,13 @@ class edificio_SERVICE extends appServiceBase{
 				throw new Exception('No se pudo confirmar la transacción.');
 			}
 			$transaccionActiva = false;
-			
+
 			return array(
 				'ok' => true,
 				'code' => 'EDIFICIOS_DUPLICADOS_OK',
 				'resource' => $creados
-			);		
-			} catch (Throwable $e) {
+			);
+		} catch (Throwable $e) {
 
 			if ($transaccionActiva) {
 				$mapEdificio->lanzarquery("ROLLBACK");
@@ -395,22 +439,23 @@ class edificio_SERVICE extends appServiceBase{
 	}
 
 	//valida los gestores del edificio
-	function validarGestores($idEdificio, $anhoAcademico) {
+	function validarGestores($idEdificio, $anhoAcademico)
+	{
 
 		$datos = $_POST['gestores'] ?? array();
 
 		// El frontend puede enviar los gestores como JSON.
 		if (is_string($datos)) {
-    		$datos = json_decode($datos);
+			$datos = json_decode($datos);
 
-    		if (json_last_error() !== JSON_ERROR_NONE || !is_array($datos)) {
-        		return array('ok' => false, 'code' => 'GESTORES_INVALIDOS');
-    		}
-        }
+			if (json_last_error() !== JSON_ERROR_NONE || !is_array($datos)) {
+				return array('ok' => false, 'code' => 'GESTORES_INVALIDOS');
+			}
+		}
 
 		// Comprobar que los datos son un array.
 		if (!is_array($datos)) {
-    		return array('ok' => false, 'code' => 'GESTORES_INVALIDOS');
+			return array('ok' => false, 'code' => 'GESTORES_INVALIDOS');
 		}
 
 		$ids = array();
@@ -487,7 +532,8 @@ class edificio_SERVICE extends appServiceBase{
 
 	// Modifica los gestores del edificio.
 	// La transacción la controla ADD() o EDIT().
-	function guardarGestores($idEdificio, $anhoAcademico, $idsGestores) {
+	function guardarGestores($idEdificio, $anhoAcademico, $idsGestores)
+	{
 
 		$map = new mapping('gestor_edificio');
 
@@ -538,11 +584,11 @@ class edificio_SERVICE extends appServiceBase{
 				DELETE FROM gestor_edificio
 				WHERE id_edificio = $idEdificio
 				AND anho_acad_edificio = '$anhoAcademico'
-				".(
-					!empty($idsSQL)
-						? "AND id_usuario NOT IN ($idsSQL)"
-						: ""
-				);
+				" . (
+				!empty($idsSQL)
+				? "AND id_usuario NOT IN ($idsSQL)"
+				: ""
+			);
 
 			$res = $map->lanzarquery($sqlEliminar);
 
@@ -598,7 +644,8 @@ class edificio_SERVICE extends appServiceBase{
 		}
 	}
 
-	function ADD() {
+	function ADD()
+	{
 
 		$anhoAcademico = $_POST['anho_acad_edificio'] ?? '';
 
@@ -684,7 +731,8 @@ class edificio_SERVICE extends appServiceBase{
 		}
 	}
 
-	function EDIT() {
+	function EDIT()
+	{
 
 		$datosToken = $this->obtenerDatosToken();
 		$idGrupo = intval($datosToken["data"]->id_grupo);
@@ -812,7 +860,8 @@ class edificio_SERVICE extends appServiceBase{
 		}
 	}
 
-	function DELETE() {
+	function DELETE()
+	{
 		$idEdificio = isset($_POST['id_edificio'])
 			? filter_var($_POST['id_edificio'], FILTER_VALIDATE_INT)
 			: false;
@@ -867,7 +916,7 @@ class edificio_SERVICE extends appServiceBase{
 					'message' => 'El edificio que intentas eliminar no existe.'
 				);
 			}
-			
+
 			//Eliminar primero los espacios del edificio.
 			$resEspacios = $mapEspacio->lanzarquery("
 				DELETE FROM espacio
@@ -889,7 +938,7 @@ class edificio_SERVICE extends appServiceBase{
 				$detalle = is_string($resPlantas['resource']) ? $resPlantas['resource'] : 'Error al eliminar las plantas del edificio.';
 				throw new Exception($detalle);
 			}
-			
+
 			//Eliminar finalmente el edificio.
 			// Las asignaciones de gestores se eliminan mediante ON DELETE CASCADE.
 			$resEdificio = $mapEdificio->lanzarquery("
@@ -928,7 +977,8 @@ class edificio_SERVICE extends appServiceBase{
 		}
 	}
 
-	function SEARCH() {
+	function SEARCH()
+	{
 		$resultado = $this->modelo->SEARCH();
 
 		if (
