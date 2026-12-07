@@ -112,6 +112,7 @@ export function mostrarErrorCampo(input, mensaje) {
     }
 
     feedback.textContent = mensaje || 'El valor introducido no es válido.';
+    feedback.hidden = false;
     feedback.style.display = 'block';
 }
 
